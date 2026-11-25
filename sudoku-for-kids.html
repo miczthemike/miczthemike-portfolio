@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sudoku for Kids · Fun Logic Puzzle</title>
+<style>
+  :root{
+    --ink:#243b6b;
+    --soft:#5a6f9e;
+    --line:#d8e4f8;
+    --blue:#4d8df6;
+    --purple:#8b6cf0;
+    --pink:#ff7eb6;
+    --green:#39c98a;
+    --yellow:#ffc93c;
+    --given:#eaf2ff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Comic Sans MS','Chalkboard SE','Segoe UI',system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#bfe3ff 0%,#e6f4ff 38%,#f3fff7 100%);
+    min-height:100%;
+    overflow-x:hidden;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .cloud{position:fixed; background:#fff; border-radius:50%; opacity:.75; z-index:0; pointer-events:none;}
+  .cloud:before,.cloud:after{content:''; position:absolute; background:#fff; border-radius:50%;}
+  .c1{width:120px;height:46px;top:9%;left:-140px; animation:drift 58s linear infinite;}
+  .c1:before{width:60px;height:60px;top:-26px;left:18px;} .c1:after{width:44px;height:44px;top:-18px;left:63px;}
+  .c2{width:90px;height:34px;top:22%;left:-120px; animation:drift 74s linear infinite 8s; opacity:.6;}
+  .c2:before{width:46px;height:46px;top:-20px;left:14px;} .c2:after{width:34px;height:34px;top:-13px;left:49px;}
+  .c3{width:140px;height:52px;top:5%;left:-180px; animation:drift 90s linear infinite 20s; opacity:.5;}
+  .c3:before{width:70px;height:70px;top:-31px;left:20px;} .c3:after{width:52px;height:52px;top:-23px;left:74px;}
+  @keyframes drift{to{transform:translateX(130vw);}}
+
+  .wrap{position:relative; z-index:1; max-width:760px; margin:0 auto; padding:16px 14px 40px;}
+
+  header{display:flex; align-items:center; gap:12px; justify-content:space-between; margin-bottom:10px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));
+        display:grid;place-items:center;font-size:26px;box-shadow:0 6px 0 #3f6cc4, 0 10px 18px rgba(63,108,196,.25);}
+  h1{font-size:clamp(17px,4.4vw,24px); margin:0; line-height:1.05; letter-spacing:.2px;}
+  h1 span{color:var(--purple);}
+  .stars{background:#fff; border-radius:999px; padding:7px 13px; font-size:15px; box-shadow:0 3px 0 #d9e5f8; white-space:nowrap;}
+
+  .mascot-row{display:flex; align-items:flex-end; gap:10px; margin:6px 2px 12px;}
+  .mascot{font-size:38px; line-height:1; filter:drop-shadow(0 4px 6px rgba(0,0,0,.12)); animation:bob 2.6s ease-in-out infinite; flex:0 0 auto;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-6px) rotate(2deg);}}
+  .bubble{position:relative; background:#fff; border-radius:16px; padding:9px 13px; font-size:14.5px; color:var(--soft);
+          box-shadow:0 3px 0 #dbe8fb; flex:1; min-height:40px; display:flex; align-items:center;}
+  .bubble:before{content:''; position:absolute; left:-7px; bottom:12px; width:14px; height:14px; background:#fff; transform:rotate(45deg); border-radius:3px;}
+
+  .settings{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; justify-content:center;}
+  .seg{display:flex; background:#fff; border-radius:14px; padding:4px; box-shadow:0 3px 0 #dde8fa; gap:3px;}
+  .seg button{border:0; background:transparent; font-family:inherit; font-size:13.5px; color:var(--soft);
+              padding:7px 11px; border-radius:10px; cursor:pointer; font-weight:700;}
+  .seg button.on{background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; box-shadow:0 2px 6px rgba(77,141,246,.4);}
+  .seg button:active{transform:translateY(1px);}
+
+  .board-shell{position:relative; background:#fff; border-radius:26px; padding:12px; box-shadow:0 8px 0 #d9e6fa, 0 18px 30px rgba(40,70,140,.13);}
+  .board-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 6px 10px; font-size:13.5px; color:var(--soft);}
+  .board-top b{color:var(--ink);}
+  #board{display:grid; gap:0; border:3px solid #b9cdf0; border-radius:16px; overflow:hidden; background:#fff;
+         width:min(100%,56vh); aspect-ratio:1/1; touch-action:manipulation; margin:0 auto;}
+  .cell{
+    position:relative; display:grid; place-items:center; cursor:pointer;
+    font-weight:800; color:var(--ink); background:#fff; padding:0;
+    font-size:clamp(20px,7.2vw,36px); transition:background .12s ease;
+    border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .cell.given{background:var(--given); color:#2c4d8f;}
+  .cell.peer{background:#f2f8ff;}
+  .cell.given.peer{background:#dceafe;}
+  .cell.same{background:#fff4c9;}
+  .cell.given.same{background:#ffeaa0;}
+  .cell.sel{background:#dcebff; box-shadow:inset 0 0 0 3px var(--blue);}
+  .cell.hint{color:#b7791f;}
+  .cell.user{color:var(--purple);}
+  .cell.conflict{color:#e5484d; background:#ffe9e9;}
+  .cell.pop{animation:pop .22s ease;}
+  @keyframes pop{0%{transform:scale(.6);}70%{transform:scale(1.12);}100%{transform:scale(1);}}
+  .cell.shake{animation:shake .38s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-4px);}40%{transform:translateX(4px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
+
+  .pad{display:grid; gap:8px; margin-top:12px;}
+  .num{
+    position:relative; border:0; font-family:inherit; font-weight:800; cursor:pointer;
+    background:linear-gradient(180deg,#ffffff,#eef5ff); color:var(--ink);
+    border-radius:16px; padding:10px 4px; font-size:clamp(20px,6.4vw,30px);
+    box-shadow:0 4px 0 #cddff7; transition:transform .07s ease, box-shadow .07s ease;
+  }
+  .num .left{position:absolute; top:4px; right:7px; font-size:10.5px; color:#93a7c9; font-weight:700;}
+  .num:active{transform:translateY(3px); box-shadow:0 1px 0 #cddff7;}
+  .num.dim{opacity:.45;}
+  .num:disabled{cursor:default;}
+
+  .tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; justify-content:center;}
+  .tool{
+    border:0; font-family:inherit; font-weight:800; font-size:14px; cursor:pointer;
+    padding:11px 15px; border-radius:16px; color:#fff; display:flex; align-items:center; gap:6px;
+    box-shadow:0 4px 0 rgba(0,0,0,.16); transition:transform .07s ease, box-shadow .07s ease;
+  }
+  .tool:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.16);}
+  .tool.blue{background:linear-gradient(180deg,#6aa1ff,#4d8df6);}
+  .tool.purple{background:linear-gradient(180deg,#a58bfa,#8b6cf0);}
+  .tool.green{background:linear-gradient(180deg,#54d79b,#39c98a);}
+  .tool.pink{background:linear-gradient(180deg,#ff96c4,#ff7eb6);}
+  .tool.grey{background:linear-gradient(180deg,#c3d3ea,#a9bcd9); color:#334a72;}
+  .tool:disabled{opacity:.5; cursor:default;}
+
+  details.how{margin-top:14px; background:#fff; border-radius:18px; padding:4px 14px; box-shadow:0 3px 0 #dde8fa;}
+  details.how summary{cursor:pointer; font-weight:800; font-size:14px; padding:11px 0; color:var(--soft);}
+  details.how p{margin:0 0 12px; font-size:13.5px; color:var(--soft); line-height:1.5;}
+
+  .overlay{position:fixed; inset:0; background:rgba(24,44,80,.45); display:none; place-items:center; padding:20px; z-index:30;}
+  .overlay.show{display:grid;}
+  .win{background:#fff; border-radius:28px; padding:24px 20px; max-width:340px; width:100%; text-align:center;
+       box-shadow:0 22px 50px rgba(20,40,80,.3); animation:pop .35s ease;}
+  .win .big{font-size:58px; line-height:1;}
+  .win h2{margin:8px 0 4px; font-size:23px;}
+  .win p{margin:6px 0 16px; color:var(--soft); font-size:14px;}
+  .win .row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  #confetti{position:fixed; inset:0; pointer-events:none; z-index:40; display:none;}
+
+  footer{text-align:center; margin-top:18px; font-size:11.5px; color:#8ea2c4;}
+  @media (min-width:640px){
+    .board-shell{padding:16px;}
+    .tool{font-size:15px; padding:12px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">🧩</div>
+      <h1>Sudoku <span>for Kids</span></h1>
+    </div>
+    <div class="stars" id="stars" aria-label="Stars earned">⭐ <span id="starCount">0</span></div>
+  </header>
+
+  <div class="mascot-row">
+    <div class="mascot" id="mascot">🦊</div>
+    <div class="bubble" id="bubble">Hi! Let's play Sudoku. Pick a square, then tap a number.</div>
+  </div>
+
+  <div class="settings" role="group" aria-label="Game settings">
+    <div class="seg" id="segSize">
+      <button type="button" data-n="4" class="on">4 × 4</button>
+      <button type="button" data-n="6">6 × 6</button>
+    </div>
+    <div class="seg" id="segMode">
+      <button type="button" data-mode="numbers" class="on">123</button>
+      <button type="button" data-mode="emoji">🐶🐱</button>
+    </div>
+    <div class="seg" id="segLevel">
+      <button type="button" data-level="easy" class="on">Easy</button>
+      <button type="button" data-level="medium">Medium</button>
+    </div>
+  </div>
+
+  <div class="board-shell">
+    <div class="board-top">
+      <div>⏱ <b id="timer">00:00</b></div>
+      <div id="progress">0 / 16 filled</div>
+      <div>💡 <b id="hintCount">3</b></div>
+    </div>
+    <div id="board" role="grid" aria-label="Sudoku board"></div>
+
+    <div class="pad" id="pad" role="group" aria-label="Number pad"></div>
+
+    <div class="tools">
+      <button type="button" class="tool purple" id="btnUndo">↩ Undo</button>
+      <button type="button" class="tool grey" id="btnErase">🧽 Erase</button>
+      <button type="button" class="tool green" id="btnCheck">✅ Check</button>
+      <button type="button" class="tool pink" id="btnHint">💡 Hint</button>
+      <button type="button" class="tool blue" id="btnNew">🔄 New</button>
+      <button type="button" class="tool grey" id="btnSound" aria-pressed="true">🔊</button>
+    </div>
+  </div>
+
+  <details class="how">
+    <summary>❓ How do I play?</summary>
+    <p><b>4 × 4:</b> put 1, 2, 3 and 4 in every row, every column, and every little 2 × 2 box — each one only once.</p>
+    <p><b>6 × 6:</b> use 1 to 6. Each row, column and 2 × 3 box needs every number exactly once.</p>
+    <p>Tap a white square to pick it, then tap a number. Blue squares are a hint from the puzzle — you can't change those. Stuck? Use a 💡 Hint. Have fun!</p>
+  </details>
+
+  <footer>Made for young puzzle lovers · works offline · 🦊</footer>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<div class="overlay" id="overlay">
+  <div class="win">
+    <div class="big" id="winEmoji">🏆</div>
+    <h2 id="winTitle">You did it!</h2>
+    <p id="winText">Great job! You earned a star.</p>
+    <div class="row">
+      <button type="button" class="tool green" id="btnAgain">Play again</button>
+      <button type="button" class="tool blue" id="btnNext">Next puzzle</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+var SHAPES = { 4:{n:4, boxR:2, boxC:2}, 6:{n:6, boxR:2, boxC:3} };
+var CLUES  = { 4:{easy:10, medium:8}, 6:{easy:20, medium:16} };
+var EMOJI  = { 4:['🐶','🐱','🐰','🐼'], 6:['🍎','🍌','🍇','🍓','🍊','🍉'] };
+var PRAISE = ['Nice one!','You are on fire! 🔥','Great thinking!','Super!','That fits perfectly!','Brain power! 💪','Wonderful!'];
+var ENCOURAGE = ['Almost! Try another one.','Not quite — you can do it!','Hmm, look at the row again.','So close! Take another look.'];
+
+function rnd(n){ return Math.floor(Math.random()*n); }
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function range(n){ var r=[]; for(var i=0;i<n;i++) r.push(i); return r; }
+
+function generateSolution(n, boxR, boxC){
+  var base = range(n).map(function(r){
+    return range(n).map(function(c){ return (boxC*r + Math.floor(r/boxR) + c) % n; });
+  });
+  var bands = [];
+  for(var b=0;b<n/boxR;b++){
+    bands.push(shuffle(range(boxR).map(function(i){ return b*boxR+i; })));
+  }
+  var rows = shuffle(bands).reduce(function(a,x){ return a.concat(x); }, []);
+  var stacks = [];
+  for(var s=0;s<n/boxC;s++){
+    stacks.push(shuffle(range(boxC).map(function(i){ return s*boxC+i; })));
+  }
+  var cols = shuffle(stacks).reduce(function(a,x){ return a.concat(x); }, []);
+  var digits = shuffle(range(n).map(function(i){ return i+1; }));
+  return rows.map(function(r){ return cols.map(function(c){ return digits[base[r][c]]; }); });
+}
+
+function candidates(grid, n, boxR, boxC, r, c){
+  var used = {}, i, j, br, bc;
+  for(i=0;i<n;i++){ used[grid[r][i]] = 1; used[grid[i][c]] = 1; }
+  br = Math.floor(r/boxR)*boxR; bc = Math.floor(c/boxC)*boxC;
+  for(i=0;i<boxR;i++) for(j=0;j<boxC;j++) used[grid[br+i][bc+j]] = 1;
+  var out = [];
+  for(var v=1;v<=n;v++) if(!used[v]) out.push(v);
+  return out;
+}
+
+function countSolutions(grid, n, boxR, boxC, limit){
+  var best = null, bestCand = null, r, c;
+  for(r=0;r<n;r++){
+    for(c=0;c<n;c++){
+      if(grid[r][c] !== 0) continue;
+      var cand = candidates(grid,n,boxR,boxC,r,c);
+      if(cand.length === 0) return 0;
+      if(!bestCand || cand.length < bestCand.length){ best=[r,c]; bestCand=cand; }
+      if(bestCand.length === 1) break;
+    }
+    if(bestCand && bestCand.length === 1) break;
+  }
+  if(best === null) return 1;
+  var total = 0;
+  r = best[0]; c = best[1];
+  for(var k=0;k<bestCand.length;k++){
+    grid[r][c] = bestCand[k];
+    total += countSolutions(grid,n,boxR,boxC,limit-total);
+    grid[r][c] = 0;
+    if(total >= limit) break;
+  }
+  return total;
+}
+
+function cloneGrid(g){ return g.map(function(row){ return row.slice(); }); }
+
+function makePuzzle(n, level){
+  var shape = SHAPES[n], boxR = shape.boxR, boxC = shape.boxC;
+  var solution = generateSolution(n, boxR, boxC);
+  var puzzle = cloneGrid(solution);
+  var target = (CLUES[n][level] || CLUES[n].easy);
+  var cells = shuffle(range(n*n));
+  var givens = n*n;
+  for(var i=0;i<cells.length;i++){
+    if(givens <= target) break;
+    var idx = cells[i], r = Math.floor(idx/n), c = idx % n;
+    if(puzzle[r][c] === 0) continue;
+    var backup = puzzle[r][c];
+    puzzle[r][c] = 0;
+    if(countSolutions(cloneGrid(puzzle), n, boxR, boxC, 2) !== 1){
+      puzzle[r][c] = backup;
+    } else {
+      givens--;
+    }
+  }
+  return { solution:solution, puzzle:puzzle, n:n, boxR:boxR, boxC:boxC };
+}
+
+var audioCtx = null;
+var store = {
+  get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+var soundOn = store.get('sdk.sound') !== 'off';
+
+function tone(freq, dur, type, when, gain){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var t0 = audioCtx.currentTime + (when || 0);
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.09, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }catch(e){}
+}
+var sfx = {
+  tap:function(){ tone(520,0.06,'sine',0,0.05); },
+  place:function(){ tone(660,.09,'triangle',0,.07); tone(880,.10,'triangle',.06,.05); },
+  oops:function(){ tone(300,.14,'sawtooth',0,.035); tone(250,.18,'sawtooth',.1,.03); },
+  hint:function(){ tone(880,.10,'sine',0,.06); tone(1180,.14,'sine',.09,.05); },
+  win:function(){ [523,659,784,1047].forEach(function(f,i){ tone(f,.28,'triangle',i*.13,.08); }); }
+};
+
+var state = {
+  n:4, boxR:2, boxC:2,
+  level:'easy',
+  mode:'numbers',
+  solution:null, givens:null, values:null,
+  hintsLeft:3, hinted:{},
+  selected:null,
+  undo:[],
+  mistakes:0,
+  elapsed:0, tick:null,
+  solved:false,
+  stars: Number(store.get('sdk.stars') || 0)
+};
+
+function $(id){ return document.getElementById(id); }
+var boardEl = $('board'), padEl = $('pad'), bubbleEl = $('bubble'), mascotEl = $('mascot');
+var timerEl = $('timer'), progressEl = $('progress'), hintEl = $('hintCount');
+var overlay = $('overlay');
+
+$('starCount').textContent = state.stars;
+
+function say(text, mood){
+  bubbleEl.textContent = text;
+  mascotEl.textContent = mood || '🦊';
+}
+
+function symbol(v){
+  if(state.mode === 'emoji') return EMOJI[state.n][v-1];
+  return String(v);
+}
+
+function fmtTime(s){
+  var m = String(Math.floor(s/60)).padStart(2,'0');
+  var ss = String(s%60).padStart(2,'0');
+  return m + ':' + ss;
+}
+
+function startTimer(){
+  clearInterval(state.tick);
+  state.elapsed = 0; timerEl.textContent = '00:00';
+  state.tick = setInterval(function(){
+    if(state.solved) return;
+    state.elapsed++;
+    timerEl.textContent = fmtTime(state.elapsed);
+  }, 1000);
+}
+
+function newGame(){
+  var made = makePuzzle(state.n, state.level);
+  state.solution = made.solution;
+  state.givens = cloneGrid(made.puzzle);
+  state.values = cloneGrid(made.puzzle);
+  state.boxR = made.boxR;
+  state.boxC = made.boxC;
+  state.hintsLeft = 3;
+  state.hinted = {};
+  state.selected = null;
+  state.undo = [];
+  state.mistakes = 0;
+  state.solved = false;
+  overlay.classList.remove('show');
+  buildBoard();
+  buildPad();
+  paint();
+  startTimer();
+  say(state.n === 4
+      ? 'Fill every row, column and 2x2 box with 1 to 4. You can do it!'
+      : 'Fill every row, column and 2x3 box with 1 to 6. Take your time!', '🦊');
+}
+
+function buildBoard(){
+  var n = state.n;
+  boardEl.innerHTML = '';
+  boardEl.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
+  for(var r=0;r<n;r++){
+    for(var c=0;c<n;c++){
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cell';
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+      cell.setAttribute('role','gridcell');
+      var br = ((c+1) % state.boxC === 0 && c < n-1) ? '3px solid #a8c1ea' : '1px solid #d8e4f8';
+      var bb = ((r+1) % state.boxR === 0 && r < n-1) ? '3px solid #a8c1ea' : '1px solid #d8e4f8';
+      cell.style.borderRight = br;
+      cell.style.borderBottom = bb;
+      (function(rr, cc){
+        cell.addEventListener('click', function(){ selectCell(rr,cc); });
+        cell.addEventListener('keydown', function(e){ onKey(e, rr, cc); });
+      })(r,c);
+      boardEl.appendChild(cell);
+    }
+  }
+}
+
+function cellAt(r,c){
+  return boardEl.children[r*state.n + c];
+}
+
+function inBox(r1,c1,r2,c2){
+  return Math.floor(r1/state.boxR) === Math.floor(r2/state.boxR) &&
+         Math.floor(c1/state.boxC) === Math.floor(c2/state.boxC);
+}
+
+function paint(){
+  var n = state.n;
+  var sel = state.selected;
+  var selVal = sel ? state.values[sel.r][sel.c] : 0;
+  var filled = 0;
+
+  for(var r=0;r<n;r++){
+    for(var c=0;c<n;c++){
+      var el = cellAt(r,c);
+      var v = state.values[r][c];
+      var given = state.givens[r][c] !== 0;
+      if(v) filled++;
+
+      el.textContent = v ? symbol(v) : '';
+      el.className = 'cell';
+      if(given) el.classList.add('given');
+      if(!given && v) el.classList.add('user');
+      if(state.hinted[r+','+c]) el.classList.add('hint');
+
+      var peer = false, same = false;
+      if(sel){
+        peer = (sel.r===r || sel.c===c || inBox(sel.r,sel.c,r,c));
+        same = selVal !== 0 && v === selVal;
+      }
+      if(peer && !(sel && sel.r===r && sel.c===c)) el.classList.add('peer');
+      if(same) el.classList.add('same');
+      if(sel && sel.r===r && sel.c===c) el.classList.add('sel');
+      if(!given && v && !isValidAt(r,c,v)) el.classList.add('conflict');
+
+      el.setAttribute('aria-label',
+        'row ' + (r+1) + ' column ' + (c+1) + (v ? ', filled' : ', empty') + (given ? ', fixed' : ''));
+    }
+  }
+
+  progressEl.textContent = filled + ' / ' + (n*n) + ' filled';
+  hintEl.textContent = state.hintsLeft;
+  $('btnHint').disabled = state.hintsLeft <= 0 || state.solved;
+  $('btnUndo').disabled = state.undo.length === 0;
+  paintPadCounts();
+}
+
+function paintPadCounts(){
+  var n = state.n;
+  var counts = new Array(n+1).join(',').split(',');
+  for(var i=0;i<=n;i++) counts[i]=0;
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+    var v = state.values[r][c];
+    if(v) counts[v]++;
+  }
+  for(var k=0;k<padEl.children.length;k++){
+    var btn = padEl.children[k];
+    var val = Number(btn.dataset.v);
+    var left = Math.max(0, n - counts[val]);
+    var badge = btn.querySelector('.left');
+    if(badge) badge.textContent = left;
+    btn.classList.toggle('dim', left === 0);
+  }
+}
+
+function buildPad(){
+  var n = state.n;
+  padEl.innerHTML = '';
+  padEl.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
+  for(var v=1;v<=n;v++){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'num';
+    btn.dataset.v = v;
+    btn.innerHTML = '<span>' + symbol(v) + '</span><span class="left"></span>';
+    btn.setAttribute('aria-label', 'place ' + v);
+    (function(val){ btn.addEventListener('click', function(){ place(val); }); })(v);
+    padEl.appendChild(btn);
+  }
+}
+
+function selectCell(r,c){
+  if(state.solved) return;
+  state.selected = {r:r, c:c};
+  sfx.tap();
+  paint();
+}
+
+function place(v){
+  if(state.solved) return;
+  if(!state.selected){ say('Pick a square first, then a number.','🦊'); return; }
+  var r = state.selected.r, c = state.selected.c;
+  if(state.givens[r][c] !== 0){
+    say('That one is fixed by the puzzle. Try a white square!','🦊');
+    sfx.oops();
+    return;
+  }
+  if(state.values[r][c] === v){ setCell(r,c,0); return; }
+  setCell(r,c,v);
+}
+
+function setCell(r,c,v){
+  state.undo.push({r:r, c:c, prev:state.values[r][c]});
+  state.values[r][c] = v;
+  delete state.hinted[r+','+c];
+
+  var el = cellAt(r,c);
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+
+  if(v) sfx.place(); else sfx.tap();
+
+  paint();
+  if(v && !isValidAt(r,c,v)){
+    state.mistakes++;
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+    sfx.oops();
+    say(ENCOURAGE[rnd(ENCOURAGE.length)], '🐣');
+    return;
+  }
+  if(isComplete()){ win(); return; }
+  if(v && Math.random() < 0.18) say(PRAISE[rnd(PRAISE.length)], '🦊');
+}
+
+function isValidAt(r,c,v){
+  var n = state.n, boxR = state.boxR, boxC = state.boxC, i, j;
+  for(i=0;i<n;i++){
+    if(i!==c && state.values[r][i]===v) return false;
+    if(i!==r && state.values[i][c]===v) return false;
+  }
+  var br = Math.floor(r/boxR)*boxR, bc = Math.floor(c/boxC)*boxC;
+  for(i=0;i<boxR;i++) for(j=0;j<boxC;j++){
+    if((br+i!==r || bc+j!==c) && state.values[br+i][bc+j]===v) return false;
+  }
+  return true;
+}
+
+function isComplete(){
+  for(var r=0;r<state.n;r++) for(var c=0;c<state.n;c++){
+    if(state.values[r][c] !== state.solution[r][c]) return false;
+  }
+  return true;
+}
+
+function win(){
+  state.solved = true;
+  clearInterval(state.tick);
+  state.stars++;
+  store.set('sdk.stars', String(state.stars));
+  $('starCount').textContent = state.stars;
+  sfx.win();
+  burstConfetti();
+  $('winEmoji').textContent = ['🏆','🌟','🎉','🥳'][rnd(4)];
+  $('winTitle').textContent = ['You did it!','Puzzle solved!','Amazing work!','Brilliant!'][rnd(4)];
+  $('winText').textContent = 'Finished in ' + fmtTime(state.elapsed) + ' - you earned a star!';
+  overlay.classList.add('show');
+  say('Amazing! You solved the whole puzzle!','🦊');
+}
+
+function undo(){
+  var last = state.undo.pop();
+  if(!last) return;
+  state.values[last.r][last.c] = last.prev;
+  sfx.tap();
+  paint();
+}
+
+function erase(){
+  if(state.solved || !state.selected) return;
+  var r = state.selected.r, c = state.selected.c;
+  if(state.givens[r][c] !== 0) return;
+  if(state.values[r][c] === 0) return;
+  setCell(r,c,0);
+}
+
+function hint(){
+  if(state.solved || state.hintsLeft <= 0) return;
+  var empties = [];
+  for(var r=0;r<state.n;r++) for(var c=0;c<state.n;c++){
+    if(state.values[r][c] !== state.solution[r][c]) empties.push([r,c]);
+  }
+  if(!empties.length) return;
+  var pick = empties[rnd(empties.length)];
+  if(state.selected){
+    var s = state.selected;
+    if(state.values[s.r][s.c] !== state.solution[s.r][s.c]) pick = [s.r, s.c];
+  }
+  var pr = pick[0], pc = pick[1];
+  state.hintsLeft--;
+  state.hinted[pr+','+pc] = true;
+  state.values[pr][pc] = state.solution[pr][pc];
+  var el = cellAt(pr,pc);
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+  sfx.hint();
+  paint();
+  say('Here is a little hint!','🦊');
+  if(isComplete()) win();
+}
+
+function check(){
+  if(state.solved) return;
+  var wrong = [], empty = false;
+  for(var r=0;r<state.n;r++) for(var c=0;c<state.n;c++){
+    var v = state.values[r][c];
+    if(!v) empty = true;
+    else if(v !== state.solution[r][c]) wrong.push([r,c]);
+  }
+  if(!wrong.length){
+    if(empty){ say('Everything so far is correct! Keep going.','🦊'); }
+    else { win(); }
+    return;
+  }
+  wrong.forEach(function(rc){
+    var el = cellAt(rc[0], rc[1]);
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+  });
+  sfx.oops();
+  say(wrong.length === 1 ? 'One square needs another look.' : 'A few squares need another look.', '🐣');
+}
+
+function onKey(e, r, c){
+  var n = state.n;
+  if(e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+    e.preventDefault();
+    var nr = r, nc = c;
+    if(e.key==='ArrowUp') nr = (r-1+n)%n;
+    if(e.key==='ArrowDown') nr = (r+1)%n;
+    if(e.key==='ArrowLeft') nc = (c-1+n)%n;
+    if(e.key==='ArrowRight') nc = (c+1)%n;
+    selectCell(nr,nc);
+    cellAt(nr,nc).focus();
+    return;
+  }
+  if(/^[1-6]$/.test(e.key)){
+    var v = Number(e.key);
+    if(v <= n){ selectCell(r,c); place(v); }
+    return;
+  }
+  if(e.key === 'Backspace' || e.key === 'Delete'){ selectCell(r,c); erase(); }
+}
+
+var canvas = $('confetti');
+var ctx2d = canvas.getContext('2d');
+var particles = [], confettiRAF = null;
+
+function burstConfetti(){
+  canvas.style.display = 'block';
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ['#4d8df6','#8b6cf0','#ff7eb6','#39c98a','#ffc93c','#ff6b6b'];
+  particles = [];
+  for(var i=0;i<150;i++){
+    particles.push({
+      x: window.innerWidth*(0.3 + Math.random()*0.4),
+      y: window.innerHeight*0.35 + Math.random()*40,
+      vx: (Math.random()-0.5)*9,
+      vy: -Math.random()*11 - 3,
+      g: 0.28 + Math.random()*0.12,
+      size: 6 + Math.random()*8,
+      rot: Math.random()*Math.PI,
+      vr: (Math.random()-0.5)*0.3,
+      color: colors[rnd(colors.length)],
+      life: 150 + rnd(70)
+    });
+  }
+  cancelAnimationFrame(confettiRAF);
+  animateConfetti();
+}
+
+function animateConfetti(){
+  ctx2d.clearRect(0,0,canvas.width,canvas.height);
+  var alive = 0;
+  for(var i=0;i<particles.length;i++){
+    var p = particles[i];
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.995;
+    p.rot += p.vr; p.life--;
+    if(p.life <= 0 || p.y > canvas.height + 30) continue;
+    alive++;
+    ctx2d.save();
+    ctx2d.translate(p.x,p.y);
+    ctx2d.rotate(p.rot);
+    ctx2d.fillStyle = p.color;
+    ctx2d.globalAlpha = Math.min(1, p.life/50);
+    ctx2d.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.65);
+    ctx2d.restore();
+  }
+  if(alive > 0) confettiRAF = requestAnimationFrame(animateConfetti);
+  else { ctx2d.clearRect(0,0,canvas.width,canvas.height); canvas.style.display='none'; }
+}
+
+window.addEventListener('resize', function(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+$('segSize').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  var kids = e.currentTarget.children;
+  for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on', kids[i]===b);
+  state.n = Number(b.dataset.n);
+  state.boxR = SHAPES[state.n].boxR;
+  state.boxC = SHAPES[state.n].boxC;
+  sfx.tap();
+  newGame();
+});
+
+$('segMode').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  var kids = e.currentTarget.children;
+  for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on', kids[i]===b);
+  state.mode = b.dataset.mode;
+  sfx.tap();
+  buildPad();
+  paint();
+  say(state.mode === 'emoji' ? 'Now the numbers are cute pictures!' : 'Back to numbers.', '🦊');
+});
+
+$('segLevel').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  var kids = e.currentTarget.children;
+  for(var i=0;i<kids.length;i++) kids[i].classList.toggle('on', kids[i]===b);
+  state.level = b.dataset.level;
+  sfx.tap();
+  newGame();
+});
+
+$('btnNew').addEventListener('click', function(){ sfx.tap(); newGame(); });
+$('btnUndo').addEventListener('click', undo);
+$('btnErase').addEventListener('click', erase);
+$('btnCheck').addEventListener('click', check);
+$('btnHint').addEventListener('click', hint);
+$('btnSound').addEventListener('click', function(e){
+  soundOn = !soundOn;
+  store.set('sdk.sound', soundOn ? 'on' : 'off');
+  e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+  e.currentTarget.setAttribute('aria-pressed', String(soundOn));
+  if(soundOn) sfx.tap();
+});
+$('btnAgain').addEventListener('click', function(){ overlay.classList.remove('show'); newGame(); });
+$('btnNext').addEventListener('click', function(){ overlay.classList.remove('show'); newGame(); });
+
+if(!soundOn) $('btnSound').textContent = '🔇';
+
+newGame();
+say('Hi! Pick a square, then tap a number. Use the hint button if you get stuck.','🦊');
+</script>
+</body>
+</html>
