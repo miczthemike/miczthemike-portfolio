@@ -13,14 +13,17 @@
     <meta property="og:url" content="https://miczthemike.online/">
     <meta property="og:title" content="Micz The Mike | IT Officer, Department Head & Developer">
     <meta property="og:description" content="IT Officer & Dept Head at PROXY Plus by The Oriental Pangasinan. Ruijie Networks, HikVision CCTV, Be-Tech Locksets, Google TV App Launcher, and Database Administration.">
-    <meta property="og:image" content="I2CS__1_.png">
+    <meta property="og:image" content="https://miczthemike.online/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Micz The Mike — IT Officer, Department Head & Developer">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://miczthemike.online/">
     <meta name="twitter:title" content="Micz The Mike | IT Officer, Department Head & Developer">
     <meta name="twitter:description" content="IT Officer & Dept Head at PROXY Plus by The Oriental Pangasinan. Ruijie Networks, HikVision CCTV, Be-Tech Locksets, Google TV App Launcher, and Database Administration.">
-    <meta property="twitter:image" content="I2CS__1_.png">
+    <meta name="twitter:image" content="https://miczthemike.online/og-image.png">
 
     <!-- Favicon & App Icons -->
     <link rel="icon" href="miczthemike.ico" type="image/x-icon">
@@ -598,7 +601,9 @@
         .profile-avatar-container img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            padding: 8px;
+            background: #0b1120;
         }
 
         .profile-avatar-placeholder {
@@ -628,6 +633,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             font-size: 0.88rem;
             padding: 8px 12px;
             border-radius: var(--radius-sm);
@@ -644,11 +650,18 @@
             gap: 6px;
         }
 
+        .meta-label {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
         .meta-val {
             color: var(--text-main);
             font-weight: 600;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85rem;
+            text-align: right;
+            min-width: 0;
         }
 
         .meta-val.highlight {
@@ -657,12 +670,12 @@
 
         /* Sections General */
         section {
-            padding: 5rem 0;
+            padding: 4rem 0;
             position: relative;
         }
 
         .section-header {
-            margin-bottom: 3.25rem;
+            margin-bottom: 2.5rem;
         }
 
         .section-subtitle {
@@ -1764,6 +1777,371 @@
             box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
         }
 
+        /* ===== UI Enhancements (2026-11) ===== */
+
+        /* Keyboard focus ring */
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+        .btn:focus-visible, .filter-btn:focus-visible, .term-chip:focus-visible {
+            box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.25);
+        }
+
+        /* Anchor jumps land below the sticky header */
+        section[id] {
+            scroll-margin-top: 70px;
+        }
+
+        /* Scroll progress bar */
+        #scroll-progress {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            transform: scaleX(0);
+            transform-origin: left center;
+            pointer-events: none;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+
+        /* Terminal chips are now buttons */
+        button.term-chip {
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.5;
+        }
+
+        /* Scroll reveal (only applied when JS adds .reveal) */
+        .reveal:not(.is-visible) {
+            opacity: 0;
+        }
+        .reveal.is-visible {
+            animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            animation-delay: var(--reveal-delay, 0ms);
+        }
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Balanced 2x2 skills grid */
+        @media (min-width: 769px) {
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .skill-group-card {
+            display: flex;
+            flex-direction: column;
+        }
+        .skill-tag-cloud {
+            align-content: flex-start;
+        }
+
+        /* Credential card helpers (replace repeated inline styles) */
+        .cert-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .cert-footnote {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .cert-card.is-collapsed {
+            display: none !important;
+        }
+        .cert-more-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .cert-more-wrap[hidden] {
+            display: none;
+        }
+
+        /* Mobile menu icons */
+        .mobile-link-icon {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        .mobile-link-chevron {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        /* Project description clamp + read more */
+        .project-desc.is-clamped {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 0;
+            margin-bottom: 0.5rem;
+        }
+        .read-more-btn {
+            align-self: flex-start;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 0;
+            margin-bottom: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .read-more-btn:hover {
+            text-decoration: underline;
+        }
+        .project-banner-icon {
+            font-size: 3.5rem;
+        }
+
+        /* Client website showcase */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .client-card {
+            --c: #38bdf8;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        .client-card:hover {
+            border-color: color-mix(in srgb, var(--c) 55%, transparent);
+            transform: translateY(-5px);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45), 0 0 30px color-mix(in srgb, var(--c) 18%, transparent);
+        }
+        .client-preview {
+            position: relative;
+            height: 120px;
+            padding: 12px 14px;
+            background:
+                radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--c) 35%, transparent), transparent 60%),
+                linear-gradient(135deg, #0f172a, #0b1120);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .client-preview-bar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .client-preview-bar span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .client-preview-url {
+            margin-left: 8px;
+            flex: 1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 999px;
+            padding: 2px 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .client-preview-icon {
+            position: absolute;
+            right: 18px;
+            bottom: 14px;
+            font-size: 2.6rem;
+            color: var(--c);
+            opacity: 0.9;
+            transition: transform 0.4s ease;
+        }
+        .client-card:hover .client-preview-icon {
+            transform: scale(1.1) rotate(-4deg);
+        }
+        .client-preview-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-width: 55%;
+        }
+        .client-preview-lines i {
+            display: block;
+            height: 7px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .client-preview-lines i:first-child {
+            width: 80%;
+            height: 10px;
+            background: color-mix(in srgb, var(--c) 55%, transparent);
+        }
+        .client-preview-lines i:nth-child(2) { width: 95%; }
+        .client-preview-lines i:nth-child(3) { width: 60%; }
+        .client-body {
+            padding: 1.35rem 1.4rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .client-category {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--c);
+            margin-bottom: 0.4rem;
+        }
+        .client-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .client-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.1rem;
+            flex: 1;
+        }
+        .client-launch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--c);
+        }
+        .client-launch i {
+            transition: transform 0.25s ease;
+        }
+        .client-card:hover .client-launch i {
+            transform: translate(3px, -3px);
+        }
+        .client-card.client-cta {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-style: dashed;
+            border-color: rgba(56, 189, 248, 0.35);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.07), rgba(129, 140, 248, 0.07));
+        }
+        @media (min-width: 769px) {
+            .client-card.client-cta {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                align-items: center;
+                gap: 0 1.5rem;
+                text-align: left;
+                padding: 1.5rem 2rem;
+            }
+            .client-cta .client-cta-icon { grid-row: span 2; margin-bottom: 0; }
+            .client-cta .client-title { margin-bottom: 0.15rem; }
+            .client-cta .client-desc { grid-column: 2; margin-bottom: 0; }
+            .client-cta .client-launch { grid-column: 3; grid-row: 1 / span 2; }
+        }
+        .client-cta .client-cta-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact & footer link rows */
+        .contact-social {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+        .social-icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .social-icon-btn:hover {
+            color: var(--primary);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+        a.gh-badge {
+            text-decoration: none;
+        }
+        a.gh-badge:hover {
+            color: var(--primary);
+            border-color: rgba(56, 189, 248, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .clients-grid { gap: 1rem; }
+            .client-preview { height: 64px; }
+            .client-preview-lines { display: none; }
+            .client-preview-icon { font-size: 1.8rem; bottom: 10px; }
+            .client-preview-url { margin-right: 44px; }
+            .client-body { padding: 1rem 1.15rem 1.15rem; }
+        }
+
+        @media (max-width: 480px) {
+            .meta-entry {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+            .meta-val {
+                text-align: left;
+            }
+        }
+
+        /* Respect reduced-motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal:not(.is-visible) {
+                opacity: 1;
+            }
+        }
+
         /* Responsive Breakpoints */
         @media (max-width: 1080px) {
             .nav-center, .status-pill {
@@ -2121,7 +2499,8 @@
                     <li><a href="#skills" class="nav-link">Skills</a></li>
                     <li><a href="#education" class="nav-link">Education</a></li>
                     <li><a href="#credentials" class="nav-link">Certifications</a></li>
-                    <li><a href="#applications" class="nav-link">Applications</a></li>
+                    <li><a href="#applications" class="nav-link">Apps</a></li>
+                    <li><a href="#clients" class="nav-link">Websites</a></li>
                     <li><a href="#terminal" class="nav-link">Terminal</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
@@ -2138,43 +2517,48 @@
                 </button>
             </div>
         </div>
+        <div id="scroll-progress" aria-hidden="true"></div>
 
         <!-- Mobile Navigation Menu -->
         <div class="mobile-menu" id="mobile-menu">
             <a href="#about" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-user-tie" style="margin-right: 10px; color: var(--primary);"></i>About Profile</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-user-tie mobile-link-icon"></i>About Profile</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#experience" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-briefcase" style="margin-right: 10px; color: var(--primary);"></i>Career History</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-briefcase mobile-link-icon"></i>Career History</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#skills" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-microchip" style="margin-right: 10px; color: var(--primary);"></i>Skills & Arsenal</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-microchip mobile-link-icon"></i>Skills & Arsenal</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#education" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-graduation-cap" style="margin-right: 10px; color: var(--primary);"></i>Education & Languages</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-graduation-cap mobile-link-icon"></i>Education & Languages</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#credentials" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-award" style="margin-right: 10px; color: var(--primary);"></i>Certifications (11)</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-award mobile-link-icon"></i>Certifications (11)</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#applications" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-tv" style="margin-right: 10px; color: var(--primary);"></i>Developed Applications</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-tv mobile-link-icon"></i>Developed Applications</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
+            </a>
+            <a href="#clients" class="nav-link mobile-link">
+                <span><i class="fa-solid fa-globe mobile-link-icon"></i>Client Websites</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#terminal" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-terminal" style="margin-right: 10px; color: var(--primary);"></i>Live Terminal</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-terminal mobile-link-icon"></i>Live Terminal</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#contact" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-paper-plane" style="margin-right: 10px; color: var(--primary);"></i>Get In Touch</span>
-                <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: var(--text-dim);"></i>
+                <span><i class="fa-solid fa-paper-plane mobile-link-icon"></i>Get In Touch</span>
+                <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#" id="mobile-pwa-install" class="nav-link mobile-link" style="border-top: 1px solid var(--border); margin-top: 6px; color: var(--primary);">
-                <span><i class="fa-solid fa-mobile-screen-button" style="margin-right: 10px; color: var(--primary);"></i>Install App (PWA)</span>
+                <span><i class="fa-solid fa-mobile-screen-button mobile-link-icon"></i>Install App (PWA)</span>
                 <i class="fa-solid fa-download" style="font-size: 0.75rem; color: var(--primary);"></i>
             </a>
         </div>
@@ -2250,7 +2634,7 @@
 
                     <div class="profile-badge-row">
                         <div class="profile-avatar-container">
-                            <img src="PROXYPlus.png" alt="PROXY Plus Brand" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img src="PROXYPlus.png" alt="PROXY Plus Brand" width="68" height="68" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <div class="profile-avatar-placeholder" style="display:none;"><i class="fa-solid fa-hotel"></i></div>
                         </div>
                         <div class="profile-badge-details">
@@ -2636,14 +3020,14 @@
                     <div>
                         <div class="cert-top-row">
                             <div class="cert-badge-thumb">
-                                <img src="I2CS__1_.png" alt="Cisco Cybersecurity Badge">
+                                <img src="I2CS__1_.png" alt="Cisco Cybersecurity Badge" loading="lazy" decoding="async">
                             </div>
                             <span class="cert-status-badge"><i class="fa-solid fa-circle-check"></i> VERIFIED</span>
                         </div>
                         <h3 class="cert-title">Introduction to Cybersecurity</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-shield-virus"></i> Cisco Networking Academy</div>
                         <p class="cert-date">Issued: 06/03/2026 • Verified Credential</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Foundational network defense, threat landscape detection, data privacy standards, and enterprise cybersecurity incident response.
                         </p>
                     </div>
@@ -2664,7 +3048,7 @@
                         <h3 class="cert-title">Ruijie Certified Network Associate (RCNA)</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-globe"></i> Ruijie Networks Co., Ltd.</div>
                         <p class="cert-date">Issued: 12/17/2025 • Verified Credential</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Enterprise network topology, Ruijie switches and wireless AP provisioning, VLAN segmentation, routing protocols, and troubleshooting.
                         </p>
                     </div>
@@ -2685,12 +3069,12 @@
                         <h3 class="cert-title">Google Analytics Certification</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-chart-line"></i> Google Skillshop</div>
                         <p class="cert-date">Issued: 09/27/2025 • Skillshop ID</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Measurement strategy, user acquisition tracking, custom conversion events, and web analytics telemetry using Google Analytics 4.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-award"></i> Skillshop Accredited
                         </span>
                     </div>
@@ -2706,12 +3090,12 @@
                         <h3 class="cert-title">AI-Powered Shopping Ads Certification</h3>
                         <div class="cert-issuer"><i class="fa-brands fa-google"></i> Google Skillshop</div>
                         <p class="cert-date">Issued: 09/26/2025 • Skillshop ID</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Machine-learning-driven digital campaign structures, automated bidding strategies, and multi-channel performance optimization.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-award"></i> Skillshop Accredited
                         </span>
                     </div>
@@ -2727,12 +3111,12 @@
                         <h3 class="cert-title">The Need for Cybersecurity and Protecting your Data and Privacy</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-building-columns"></i> DICT</div>
                         <p class="cert-date">Issued: Aug 2022 • Certificate of Attendance</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             National privacy commission standards, data privacy protection strategies, and digital hygiene practices for organizations.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
                         </span>
                     </div>
@@ -2748,12 +3132,12 @@
                         <h3 class="cert-title">Building a Convolutional Neural Network Using TensorFlow's Functional API</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-graduation-cap"></i> Mapúa University</div>
                         <p class="cert-date">Issued: Jul 2022 • Certificate of Attendance</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Deep learning image processing models, layer configurations, and neural network training utilizing TensorFlow in Python.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
                         </span>
                     </div>
@@ -2769,12 +3153,12 @@
                         <h3 class="cert-title">"Others give you WINDOWS but LINUX gives you whole HOUSE"</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-graduation-cap"></i> Mapúa University</div>
                         <p class="cert-date">Issued: Jul 2022 • Certificate of Attendance</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Advanced Linux operating system administration, kernel architectures, process management, shell scripting, and server hardening.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
                         </span>
                     </div>
@@ -2790,12 +3174,12 @@
                         <h3 class="cert-title">Cybersecurity Threats, Vulnerabilities and Attacks in the Age of Pandemic</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-graduation-cap"></i> Mapúa University</div>
                         <p class="cert-date">Issued: Jul 2022 • Certificate of Attendance</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Remote work threat vectors, phishing mitigation, zero trust architecture, and securing remote enterprise endpoints.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
                         </span>
                     </div>
@@ -2811,12 +3195,12 @@
                         <h3 class="cert-title">USAPANG CYBERSECURITY PODCAST WORKSHOP</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-building-columns"></i> DICT</div>
                         <p class="cert-date">Issued: Jun 2022 • Certificate of Attendance</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Industry panel on national threat intelligence, cyber law, and preventative defensive countermeasures.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
                         </span>
                     </div>
@@ -2832,12 +3216,12 @@
                         <h3 class="cert-title">Data Analytics with SQL for Beginners</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-laptop-code"></i> Refocus Digital Academy</div>
                         <p class="cert-date">Issued: Jun 2022 • Certificate of Attendance</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Relational querying, aggregations, JOIN operations, data cleaning, and business intelligence reporting with SQL.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
                         </span>
                     </div>
@@ -2853,16 +3237,21 @@
                         <h3 class="cert-title">Importance of Routing Between Networks</h3>
                         <div class="cert-issuer"><i class="fa-solid fa-graduation-cap"></i> Mapúa University</div>
                         <p class="cert-date">Issued: Jun 2022 • Certificate of Attendance</p>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <p class="cert-desc">
                             Inter-VLAN routing, static/dynamic route tables, subnet convergence, and packet delivery across enterprise subnets.
                         </p>
                     </div>
                     <div class="cert-card-footer">
-                        <span style="font-size: 0.82rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">
+                        <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
                         </span>
                     </div>
                 </div>
+            </div>
+            <div class="cert-more-wrap" id="cert-more-wrap" hidden>
+                <button type="button" class="btn btn-outline" id="cert-more-btn" aria-expanded="false">
+                    <i class="fa-solid fa-chevron-down"></i> <span>Show all 11 credentials</span>
+                </button>
             </div>
         </section>
 
@@ -2878,7 +3267,7 @@
                 <!-- Project 1: Hospitality Google TV Launcher (Featured) -->
                 <div class="project-card">
                     <div class="project-banner">
-                        <img src="PROXYPlus.png" alt="PROXY Plus Brand" style="object-fit: contain; padding: 20px; background: #0b1120;">
+                        <img src="PROXYPlus.png" alt="PROXY Plus Brand" loading="lazy" decoding="async" style="object-fit: contain; padding: 20px; background: #0b1120;">
                         <div class="project-banner-overlay"></div>
                         <span class="project-badge"><i class="fa-solid fa-tv"></i> GOOGLE TV HOTEL APP</span>
                     </div>
@@ -2905,7 +3294,7 @@
                 <!-- Project: PROXY Plus Centralized Digital Signage System -->
                 <div class="project-card">
                     <div class="project-banner">
-                        <div style="font-size: 3.5rem; color: #a78bfa;"><i class="fa-solid fa-photo-film"></i></div>
+                        <div class="project-banner-icon" style="color: #a78bfa;"><i class="fa-solid fa-photo-film"></i></div>
                         <div class="project-banner-overlay"></div>
                         <span class="project-badge"><i class="fa-solid fa-display"></i> ANDROID TV SIGNAGE</span>
                     </div>
@@ -2932,7 +3321,7 @@
                 <!-- Project: PROXY Plus IT Inventory & Equipment Tracker -->
                 <div class="project-card">
                     <div class="project-banner">
-                        <div style="font-size: 3.5rem; color: #38bdf8;"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <div class="project-banner-icon" style="color: #38bdf8;"><i class="fa-solid fa-boxes-stacked"></i></div>
                         <div class="project-banner-overlay"></div>
                         <span class="project-badge"><i class="fa-solid fa-warehouse"></i> IT INVENTORY SYSTEM</span>
                     </div>
@@ -2959,7 +3348,7 @@
                 <!-- Ongoing Project: HandyMen Home Services Marketplace -->
                 <div class="project-card">
                     <div class="project-banner">
-                        <div style="font-size: 3.5rem; color: #fb923c;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <div class="project-banner-icon" style="color: #fb923c;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
                         <div class="project-banner-overlay"></div>
                         <span class="project-badge" style="color: #fbbf24; border-color: rgba(251, 191, 36, 0.4);"><i class="fa-solid fa-spinner"></i> ONGOING PROJECT</span>
                     </div>
@@ -2987,7 +3376,7 @@
                 <!-- Project 2: HerzGang Race -->
                 <div class="project-card">
                     <div class="project-banner">
-                        <img src="photo_2026-05-30_19-18-49.jpg" alt="HerzGang Race Game Preview" onerror="this.src='photo_2026-05-30_19-18-49.gif'">
+                        <img src="photo_2026-05-30_19-18-49.jpg" alt="HerzGang Race Game Preview" loading="lazy" decoding="async" onerror="this.src='photo_2026-05-30_19-18-49.gif'">
                         <div class="project-banner-overlay"></div>
                         <span class="project-badge"><i class="fa-solid fa-flag-checkered"></i> LIVE WEB GAME</span>
                     </div>
@@ -3014,7 +3403,7 @@
                 <!-- Project 3: Spin & Win Premium Wheel -->
                 <div class="project-card">
                     <div class="project-banner">
-                        <div style="font-size: 3.5rem; color: #f59e0b;"><i class="fa-solid fa-dharmachakra"></i></div>
+                        <div class="project-banner-icon" style="color: #f59e0b;"><i class="fa-solid fa-dharmachakra"></i></div>
                         <div class="project-banner-overlay"></div>
                         <span class="project-badge"><i class="fa-solid fa-star"></i> INTERACTIVE</span>
                     </div>
@@ -3043,7 +3432,7 @@
                 <!-- Project 4: Royal Rumble Simulation Extreme -->
                 <div class="project-card">
                     <div class="project-banner">
-                        <div style="font-size: 3.5rem; color: #ef4444;"><i class="fa-solid fa-hand-fist"></i></div>
+                        <div class="project-banner-icon" style="color: #ef4444;"><i class="fa-solid fa-hand-fist"></i></div>
                         <div class="project-banner-overlay"></div>
                         <span class="project-badge"><i class="fa-solid fa-gamepad"></i> SIMULATION</span>
                     </div>
@@ -3064,6 +3453,128 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Project: Sudoku for Kids -->
+                <div class="project-card">
+                    <div class="project-banner">
+                        <div class="project-banner-icon" style="color: #34d399;"><i class="fa-solid fa-table-cells"></i></div>
+                        <div class="project-banner-overlay"></div>
+                        <span class="project-badge"><i class="fa-solid fa-puzzle-piece"></i> PUZZLE GAME</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Sudoku for Kids</h3>
+                        <p class="project-desc">
+                            A colorful, kid-friendly Sudoku logic puzzle with Easy and Medium difficulty, gentle hints, undo, and a play timer. Designed to make number logic approachable for young players on phones, tablets, and desktops.
+                        </p>
+                        <div class="project-tags">
+                            <span class="p-tag">Logic Puzzle</span>
+                            <span class="p-tag">Hints &amp; Undo</span>
+                            <span class="p-tag">Kid-Friendly UI</span>
+                            <span class="p-tag">Responsive</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="./sudoku-for-kids.html" class="btn btn-sm btn-primary" target="_blank" rel="noopener">
+                                <i class="fa-solid fa-play"></i> Play Sudoku
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Website Showcase -->
+        <section id="clients">
+            <div class="section-header">
+                <div class="section-subtitle"><i class="fa-solid fa-globe"></i> CLIENT WEBSITES</div>
+                <h2 class="section-title">Commercial Website Demos</h2>
+                <p class="section-desc">Responsive, conversion-focused websites built for real business categories, from healthcare and education to hospitality, dining, energy, and enterprise.</p>
+            </div>
+
+            <div class="clients-grid">
+                <a href="carepoint-pharmacy/" class="client-card" style="--c: #22d3ee;" target="_blank" rel="noopener">
+                    <div class="client-preview" aria-hidden="true">
+                        <div class="client-preview-bar"><span></span><span></span><span></span><div class="client-preview-url">miczthemike.online/carepoint-pharmacy</div></div>
+                        <div class="client-preview-lines"><i></i><i></i><i></i></div>
+                        <i class="fa-solid fa-prescription-bottle-medical client-preview-icon"></i>
+                    </div>
+                    <div class="client-body">
+                        <div class="client-category">Healthcare &amp; Pharmacy</div>
+                        <h3 class="client-title">CarePoint Pharmacy &amp; Wellness</h3>
+                        <p class="client-desc">Live medicine stock lookup, prescription (Rx) uploads, Senior/PWD discount calculator, and reserve-for-pickup flow.</p>
+                        <span class="client-launch">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+                <a href="st-augustine-academy/" class="client-card" style="--c: #a78bfa;" target="_blank" rel="noopener">
+                    <div class="client-preview" aria-hidden="true">
+                        <div class="client-preview-bar"><span></span><span></span><span></span><div class="client-preview-url">miczthemike.online/st-augustine-academy</div></div>
+                        <div class="client-preview-lines"><i></i><i></i><i></i></div>
+                        <i class="fa-solid fa-school client-preview-icon"></i>
+                    </div>
+                    <div class="client-body">
+                        <div class="client-category">Private Education</div>
+                        <h3 class="client-title">St. Augustine International Academy</h3>
+                        <p class="client-desc">K-12 school site with tuition installment calculator, campus tour scheduling, and online admissions.</p>
+                        <span class="client-launch">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+                <a href="isla-serena-resort/" class="client-card" style="--c: #4ade80;" target="_blank" rel="noopener">
+                    <div class="client-preview" aria-hidden="true">
+                        <div class="client-preview-bar"><span></span><span></span><span></span><div class="client-preview-url">miczthemike.online/isla-serena-resort</div></div>
+                        <div class="client-preview-lines"><i></i><i></i><i></i></div>
+                        <i class="fa-solid fa-umbrella-beach client-preview-icon"></i>
+                    </div>
+                    <div class="client-body">
+                        <div class="client-category">Hotel &amp; Resort</div>
+                        <h3 class="client-title">Isla Serena Beach Resort</h3>
+                        <p class="client-desc">Private pool villas, dining, and sunset views with villa and day-tour booking and real-time rate calculation.</p>
+                        <span class="client-launch">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+                <a href="sunvolt-solar/" class="client-card" style="--c: #fbbf24;" target="_blank" rel="noopener">
+                    <div class="client-preview" aria-hidden="true">
+                        <div class="client-preview-bar"><span></span><span></span><span></span><div class="client-preview-url">miczthemike.online/sunvolt-solar</div></div>
+                        <div class="client-preview-lines"><i></i><i></i><i></i></div>
+                        <i class="fa-solid fa-solar-panel client-preview-icon"></i>
+                    </div>
+                    <div class="client-body">
+                        <div class="client-category">Solar Energy</div>
+                        <h3 class="client-title">SunVolt Energy Philippines</h3>
+                        <p class="client-desc">Solar savings, roof size, and payback ROI calculator that turns high electric bills into a clear quote.</p>
+                        <span class="client-launch">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+                <a href="kusina-fuego/" class="client-card" style="--c: #fb7185;" target="_blank" rel="noopener">
+                    <div class="client-preview" aria-hidden="true">
+                        <div class="client-preview-bar"><span></span><span></span><span></span><div class="client-preview-url">miczthemike.online/kusina-fuego</div></div>
+                        <div class="client-preview-lines"><i></i><i></i><i></i></div>
+                        <i class="fa-solid fa-fire-flame-curved client-preview-icon"></i>
+                    </div>
+                    <div class="client-body">
+                        <div class="client-category">Restaurant &amp; Dining</div>
+                        <h3 class="client-title">Kusina Fuego</h3>
+                        <p class="client-desc">Wood-fired kitchen and smokehouse with menu showcase, table reservations, and online ordering.</p>
+                        <span class="client-launch">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+                <a href="vanguard-corporate/" class="client-card" style="--c: #60a5fa;" target="_blank" rel="noopener">
+                    <div class="client-preview" aria-hidden="true">
+                        <div class="client-preview-bar"><span></span><span></span><span></span><div class="client-preview-url">miczthemike.online/vanguard-corporate</div></div>
+                        <div class="client-preview-lines"><i></i><i></i><i></i></div>
+                        <i class="fa-solid fa-building-shield client-preview-icon"></i>
+                    </div>
+                    <div class="client-body">
+                        <div class="client-category">Enterprise &amp; Consulting</div>
+                        <h3 class="client-title">Vanguard Solutions Group</h3>
+                        <p class="client-desc">Corporate advisory site covering cloud, cybersecurity, and AI services with a project scope calculator and consultation booking.</p>
+                        <span class="client-launch">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </div>
+                </a>
+                <a href="ProjectMicz/" class="client-card client-cta" target="_blank" rel="noopener">
+                    <div class="client-cta-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3 class="client-title">Micz Corner Showcase</h3>
+                    <p class="client-desc">Browse the full gallery of client demos, including hotels, restaurants, and medical clinics.</p>
+                    <span class="client-launch">Open Showcase <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
             </div>
         </section>
 
@@ -3089,17 +3600,17 @@
                 </div>
 
                 <div class="term-chips">
-                    <span class="term-chip" data-cmd="help">help</span>
-                    <span class="term-chip" data-cmd="whoami">whoami</span>
-                    <span class="term-chip" data-cmd="current">current</span>
-                    <span class="term-chip" data-cmd="experience">experience</span>
-                    <span class="term-chip" data-cmd="education">education</span>
-                    <span class="term-chip" data-cmd="skills">skills</span>
-                    <span class="term-chip" data-cmd="certs">certs</span>
-                    <span class="term-chip" data-cmd="projects">projects</span>
-                    <span class="term-chip" data-cmd="status">status</span>
-                    <span class="term-chip" data-cmd="contact">contact</span>
-                    <span class="term-chip" data-cmd="clear">clear</span>
+                    <button type="button" class="term-chip" data-cmd="help">help</button>
+                    <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+                    <button type="button" class="term-chip" data-cmd="current">current</button>
+                    <button type="button" class="term-chip" data-cmd="experience">experience</button>
+                    <button type="button" class="term-chip" data-cmd="education">education</button>
+                    <button type="button" class="term-chip" data-cmd="skills">skills</button>
+                    <button type="button" class="term-chip" data-cmd="certs">certs</button>
+                    <button type="button" class="term-chip" data-cmd="projects">projects</button>
+                    <button type="button" class="term-chip" data-cmd="status">status</button>
+                    <button type="button" class="term-chip" data-cmd="contact">contact</button>
+                    <button type="button" class="term-chip" data-cmd="clear">clear</button>
                 </div>
 
                 <div class="terminal-screen" id="term-screen">
@@ -3154,6 +3665,11 @@ Available commands:
                         <i class="fa-solid fa-globe"></i> miczthemike.online
                     </a>
                 </div>
+                <div class="contact-social">
+                    <a href="https://github.com/miczthemike" class="social-icon-btn" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://play.google.com/store/apps/details?id=com.miczthemike.spinthewheel&amp;pcampaignid=web_share" class="social-icon-btn" target="_blank" rel="noopener" aria-label="Spin &amp; Win on Google Play" title="Google Play"><i class="fa-brands fa-google-play"></i></a>
+                    <a href="ProjectMicz/" class="social-icon-btn" target="_blank" rel="noopener" aria-label="Client website showcase" title="Client Websites"><i class="fa-solid fa-layer-group"></i></a>
+                </div>
             </div>
         </section>
     </main>
@@ -3205,9 +3721,9 @@ Available commands:
                 <div class="gh-badge" id="footer-pwa-install" style="cursor: pointer;" title="Install Portfolio as App">
                     <i class="fa-solid fa-mobile-screen-button"></i> Install App
                 </div>
-                <div class="gh-badge">
-                    <i class="fa-brands fa-github"></i> GitHub Pages Static Deployment
-                </div>
+                <a class="gh-badge" href="https://github.com/miczthemike" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github"></i> github.com/miczthemike
+                </a>
                 <div class="gh-badge" id="live-clock">
                     <i class="fa-regular fa-clock"></i> UTC+8
                 </div>
@@ -3259,11 +3775,20 @@ Available commands:
 
             setTimeout(typeLoop, typeSpeed);
         }
-        if (typeElem) typeLoop();
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (typeElem) {
+            if (prefersReducedMotion) {
+                typeElem.textContent = typePhrases[0];
+            } else {
+                typeLoop();
+            }
+        }
 
         // 2. Interactive Ambient Particle Canvas
         const canvas = document.getElementById('particle-canvas');
-        if (canvas) {
+        if (canvas && prefersReducedMotion) {
+            canvas.style.display = 'none';
+        } else if (canvas) {
             const ctx = canvas.getContext('2d');
             let particles = [];
             let w = canvas.width = window.innerWidth;
@@ -3288,7 +3813,7 @@ Available commands:
                     if (this.x < 0) this.x = w;
                     if (this.x > w) this.x = 0;
                     if (this.y < 0) this.y = h;
-                    if (this.y > h) this.y = h;
+                    if (this.y > h) this.y = 0;
                 }
                 draw() {
                     ctx.beginPath();
@@ -3303,6 +3828,10 @@ Available commands:
                 particles.push(new Particle());
             }
 
+            let particleFrame = null;
+            const LINK_DIST = 110;
+            const LINK_DIST_SQ = LINK_DIST * LINK_DIST;
+
             function animateParticles() {
                 ctx.clearRect(0, 0, w, h);
                 for (let i = 0; i < particles.length; i++) {
@@ -3312,21 +3841,32 @@ Available commands:
                     for (let j = i + 1; j < particles.length; j++) {
                         const dx = particles[i].x - particles[j].x;
                         const dy = particles[i].y - particles[j].y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const distSq = dx * dx + dy * dy;
 
-                        if (dist < 110) {
+                        if (distSq < LINK_DIST_SQ) {
+                            const dist = Math.sqrt(distSq);
                             ctx.beginPath();
                             ctx.moveTo(particles[i].x, particles[i].y);
                             ctx.lineTo(particles[j].x, particles[j].y);
-                            ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 110)})`;
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / LINK_DIST)})`;
                             ctx.lineWidth = 0.8;
                             ctx.stroke();
                         }
                     }
                 }
-                requestAnimationFrame(animateParticles);
+                particleFrame = requestAnimationFrame(animateParticles);
             }
             animateParticles();
+
+            // Pause the animation while the tab is hidden to save CPU/battery
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    cancelAnimationFrame(particleFrame);
+                    particleFrame = null;
+                } else if (particleFrame === null) {
+                    animateParticles();
+                }
+            });
         }
 
         // 3. Mobile Navigation Menu Toggle
@@ -3408,21 +3948,50 @@ Available commands:
         const filterBtns = document.querySelectorAll('.filter-btn');
         const certCards = document.querySelectorAll('.cert-card');
 
+        const CERT_PREVIEW_COUNT = 6;
+        const certMoreWrap = document.getElementById('cert-more-wrap');
+        const certMoreBtn = document.getElementById('cert-more-btn');
+        let certFilter = 'all';
+        let certsExpanded = false;
+
+        function applyCertFilter() {
+            let shown = 0;
+            certCards.forEach(card => {
+                const matches = certFilter === 'all' || card.getAttribute('data-category') === certFilter;
+                card.style.display = matches ? 'flex' : 'none';
+                const collapse = matches && certFilter === 'all' && !certsExpanded && shown >= CERT_PREVIEW_COUNT;
+                card.classList.toggle('is-collapsed', collapse);
+                if (matches) shown++;
+            });
+            if (certMoreWrap && certMoreBtn) {
+                certMoreWrap.hidden = !(certFilter === 'all' && shown > CERT_PREVIEW_COUNT);
+                certMoreBtn.setAttribute('aria-expanded', String(certsExpanded));
+                certMoreBtn.innerHTML = certsExpanded
+                    ? '<i class="fa-solid fa-chevron-up"></i> <span>Show fewer</span>'
+                    : `<i class="fa-solid fa-chevron-down"></i> <span>Show all ${shown} credentials</span>`;
+            }
+        }
+
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-
-                const filter = btn.getAttribute('data-filter');
-                certCards.forEach(card => {
-                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
+                certFilter = btn.getAttribute('data-filter');
+                applyCertFilter();
             });
         });
+
+        if (certMoreBtn) {
+            certMoreBtn.addEventListener('click', () => {
+                const wasExpanded = certsExpanded;
+                certsExpanded = !certsExpanded;
+                applyCertFilter();
+                if (wasExpanded) {
+                    document.getElementById('credentials').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                }
+            });
+        }
+        applyCertFilter();
 
         // 6. Universal Credential Viewer Modal (PDF + Image support)
         const modal = document.getElementById('credential-modal');
@@ -3661,7 +4230,11 @@ Focus      : Relational Databases, Algorithms, Networking, Software Engineering`
 6. PROXY Plus IT Inventory & Equipment Tracker (github.com/miczthemike/inventoryandtracker)
    -> Tracks consumables, requests, equipment deployments, returns, maintenance, and inventory reports.
 7. HandyMen — Home Services Marketplace [ONGOING PROJECT]
-   -> Android marketplace in development, with its backend deployed on Google Cloud. Includes location-based job requests with optional photos, provider skill profiles and booking management, in-app chat, ratings, document review, and admin approval and support tools.`,
+   -> Android marketplace in development, with its backend deployed on Google Cloud. Includes location-based job requests with optional photos, provider skill profiles and booking management, in-app chat, ratings, document review, and admin approval and support tools.
+8. Sudoku for Kids (./sudoku-for-kids.html)
+   -> Kid-friendly logic puzzle with hints, undo, and a timer.
+9. Client Website Demos (./ProjectMicz/)
+   -> CarePoint Pharmacy, St. Augustine Academy, Isla Serena Resort, SunVolt Solar, Kusina Fuego, Vanguard Solutions.`,
             status: `NODE TELEMETRY:
 Domain Host  : miczthemike.online
 Platform     : GitHub Pages (Custom CNAME Active)
@@ -3747,6 +4320,101 @@ Offline    : Service Worker active with resilient shell caching.`;
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         }
+
+        // 8b. Scroll progress bar
+        const scrollProgress = document.getElementById('scroll-progress');
+        if (scrollProgress) {
+            let progressTicking = false;
+            const updateProgress = () => {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+                scrollProgress.style.transform = `scaleX(${ratio})`;
+                progressTicking = false;
+            };
+            window.addEventListener('scroll', () => {
+                if (!progressTicking) {
+                    progressTicking = true;
+                    requestAnimationFrame(updateProgress);
+                }
+            }, { passive: true });
+            updateProgress();
+        }
+
+        // 8c. Scroll-spy: highlight the nav link for the section in view
+        const spyLinks = document.querySelectorAll('.nav-center .nav-link, .mobile-menu .nav-link[href^="#"]');
+        const spySections = [...new Set([...spyLinks].map(a => a.getAttribute('href')))]
+            .filter(h => h && h.length > 1)
+            .map(h => document.querySelector(h))
+            .filter(Boolean);
+
+        if ('IntersectionObserver' in window && spySections.length) {
+            const setActive = id => {
+                spyLinks.forEach(a => {
+                    const on = a.getAttribute('href') === '#' + id;
+                    a.classList.toggle('active', on);
+                    if (on) a.setAttribute('aria-current', 'true');
+                    else a.removeAttribute('aria-current');
+                });
+            };
+            const spyObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) setActive(entry.target.id);
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            spySections.forEach(sec => spyObserver.observe(sec));
+            const hero = document.getElementById('home');
+            if (hero) {
+                new IntersectionObserver(entries => {
+                    if (entries[0].isIntersecting) setActive('');
+                }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+            }
+        }
+
+        // 8d. Reveal-on-scroll for cards and section headers
+        if ('IntersectionObserver' in window && !prefersReducedMotion) {
+            const revealTargets = document.querySelectorAll(
+                '.section-header, .glass-card, .timeline-item, .skill-group-card, .cert-card, .project-card, .client-card, .terminal-container, .contact-card'
+            );
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+            revealTargets.forEach(el => {
+                const siblings = [...el.parentElement.children].filter(c => c.matches && c.matches(
+                    '.glass-card, .timeline-item, .skill-group-card, .cert-card, .project-card, .client-card'));
+                const idx = siblings.indexOf(el);
+                if (idx > 0) el.style.setProperty('--reveal-delay', `${Math.min(idx % 3, 2) * 90}ms`);
+                el.classList.add('reveal');
+                revealObserver.observe(el);
+            });
+        }
+
+        // 8e. Clamp long project descriptions with a "Read more" toggle
+        document.querySelectorAll('.project-desc').forEach(desc => {
+            desc.classList.add('is-clamped');
+            if (desc.scrollHeight - desc.clientHeight < 8) {
+                desc.classList.remove('is-clamped');
+                return;
+            }
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'read-more-btn';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.innerHTML = 'Read more <i class="fa-solid fa-chevron-down"></i>';
+            btn.addEventListener('click', () => {
+                const clamped = desc.classList.toggle('is-clamped');
+                btn.setAttribute('aria-expanded', String(!clamped));
+                btn.innerHTML = clamped
+                    ? 'Read more <i class="fa-solid fa-chevron-down"></i>'
+                    : 'Show less <i class="fa-solid fa-chevron-up"></i>';
+            });
+            desc.insertAdjacentElement('afterend', btn);
+        });
 
         // 9. Live Clock in Footer
         function updateClock() {

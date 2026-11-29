@@ -1,10 +1,11 @@
-const CACHE_NAME = 'miczthemike-v3';
+const CACHE_NAME = 'miczthemike-v4';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
     '/bugbugan.html',
     '/herzrace.html',
     '/spinthewheel.html',
+    '/sudoku-for-kids.html',
     '/manifest.json',
     '/miczthemike.ico',
     '/apple-touch-icon.png',
