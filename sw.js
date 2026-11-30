@@ -1,7 +1,8 @@
-const CACHE_NAME = 'miczthemike-v4';
+const CACHE_NAME = 'miczthemike-v5';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
+    '/taxman/',
     '/bugbugan.html',
     '/herzrace.html',
     '/spinthewheel.html',

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaxMan Web · Philippine BIR Tax Estimator &amp; Deadline Guide</title>
+<meta name="description" content="TaxMan Web: estimate Philippine BIR income tax (8% flat vs. graduated with 40% OSD), compute late filing penalties, and track BIR deadlines. Runs fully in your browser.">
+<meta name="theme-color" content="#090D16">
+<link rel="icon" type="image/png" href="taxman-croc.png">
+<meta property="og:title" content="TaxMan Web · BIR Tax Estimator">
+<meta property="og:description" content="Your friendly BIR compliance partner. 8% vs. graduated tax, 40% OSD, late penalties, and deadlines.">
+<meta property="og:image" content="https://miczthemike.online/taxman/taxman-promo.jpg">
+<style>
+  :root{
+    --bg:#090D16; --surface:#131D2E; --card:#1A263C; --border:#283955;
+    --emerald:#10B981; --emerald-dark:#065F46; --mint:#6EE7B7;
+    --amber:#F59E0B; --coral:#EF4444; --sky:#38BDF8;
+    --text:#F8FAFC; --text2:#94A3B8; --muted:#64748B;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;
+    background-image:radial-gradient(circle at 15% 0%,rgba(16,185,129,.14),transparent 45%),radial-gradient(circle at 100% 30%,rgba(56,189,248,.08),transparent 40%);background-attachment:fixed}
+  a{color:var(--mint)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:20;background:rgba(9,13,22,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .bar{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .bar img{width:40px;height:40px;border-radius:50%;border:2px solid var(--emerald);object-fit:cover}
+  .brand{font-weight:800;font-size:1.25rem;letter-spacing:.3px}
+  .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--text2);letter-spacing:.4px}
+  .beta{margin-left:auto;font-size:.7rem;font-weight:700;color:var(--amber);border:1px solid rgba(245,158,11,.45);padding:4px 10px;border-radius:999px;white-space:nowrap}
+  nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--emerald);border-color:var(--emerald);color:#04241a}
+  main{padding:22px 0 40px}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:linear-gradient(135deg,var(--emerald-dark),#0b3b5c);border:1px solid var(--border);border-radius:20px;padding:22px}
+  .hero h1{margin:0 0 6px;font-size:1.7rem}
+  .hero p{margin:0;color:#d1fae5}
+  .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--mint)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:16px}
+  .card h2{margin:0 0 4px;font-size:1.15rem}
+  .card h3{margin:0 0 6px;font-size:1rem}
+  .sub{color:var(--text2);font-size:.9rem;margin:0 0 14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  label{display:block;font-size:.82rem;color:var(--text2);margin-bottom:5px;font-weight:600}
+  input,select{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:1rem;font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--emerald);outline-offset:1px}
+  .seg{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
+  .seg button{flex:1;background:none;border:0;color:var(--text2);padding:8px;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit;font-size:.86rem}
+  .seg button[aria-pressed="true"]{background:var(--emerald);color:#04241a}
+  .check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text);margin-top:10px}
+  .check input{width:auto}
+  .result{border-radius:14px;padding:16px;border:1px solid var(--border);background:var(--surface)}
+  .result.win{border-color:var(--emerald);box-shadow:0 0 0 1px var(--emerald) inset}
+  .result .tag{display:inline-block;font-size:.7rem;font-weight:800;color:#04241a;background:var(--emerald);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(148,163,184,.18);font-size:.92rem}
+  .row:last-child{border-bottom:0}
+  .row span:first-child{color:var(--text2)}
+  .total{font-size:1.35rem;font-weight:800;margin-top:8px}
+  .tip{display:flex;gap:12px;align-items:flex-start;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.3);border-radius:14px;padding:12px 14px;margin-top:14px}
+  .tip img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+  .tip p{margin:0;font-size:.92rem}
+  .next{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .days{font-size:2.4rem;font-weight:900;color:var(--mint);line-height:1}
+  .dl{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);margin-top:8px}
+  .dl .date{min-width:62px;text-align:center;border-radius:10px;padding:6px;background:var(--card);font-weight:800;font-size:.8rem;line-height:1.2}
+  .dl .date b{display:block;font-size:1.25rem}
+  .dl .info{flex:1;min-width:0}
+  .dl .info strong{display:block;font-size:.95rem}
+  .dl .info small{color:var(--text2)}
+  .pill{font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .pill.done{color:var(--muted);border:1px solid var(--border)}
+  .pill.soon{color:var(--amber);border:1px solid rgba(245,158,11,.5)}
+  .pill.up{color:var(--mint);border:1px solid rgba(110,231,183,.45)}
+  .pill.over{color:var(--coral);border:1px solid rgba(239,68,68,.5)}
+  details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:10px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--text2);margin:10px 0 0}
+  .chat{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;padding:4px}
+  .msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:.92rem}
+  .msg.bot{background:#0C4A6E;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:var(--emerald-dark);align-self:flex-end;border-bottom-right-radius:4px}
+  .chatbar{display:flex;gap:8px;margin-top:10px}
+  .btn{background:var(--emerald);color:#04241a;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+  .disclaimer{font-size:.8rem;color:var(--muted);text-align:center;margin-top:26px}
+  footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font-size:.82rem;text-align:center}
+  @media (max-width:720px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    .hero{grid-template-columns:1fr;text-align:center}
+    .hero img{margin:0 auto;order:-1;width:96px;height:96px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <img src="taxman-croc.png" alt="TaxMan crocodile mascot">
+      <div class="brand">TaxMan <small>Your friendly BIR compliance partner</small></div>
+      <span class="beta" title="The Android app is in closed beta testing on Google Play">ANDROID BETA ON GOOGLE PLAY</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="home" aria-selected="true">Dashboard</button>
+      <button class="tab" role="tab" data-tab="estimator" aria-selected="false">Tax Estimator</button>
+      <button class="tab" role="tab" data-tab="penalty" aria-selected="false">Penalty Calculator</button>
+      <button class="tab" role="tab" data-tab="deadlines" aria-selected="false">BIR Deadlines</button>
+      <button class="tab" role="tab" data-tab="knowledge" aria-selected="false">Knowledge Hub</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- DASHBOARD -->
+  <section class="panel active" id="home">
+    <div class="hero">
+      <div>
+        <h1>Stay BIR-compliant without the stress.</h1>
+        <p>Estimate your income tax, compare the 8% flat rate with graduated rates (including the 40% OSD), check late filing penalties, and never miss a BIR deadline. Everything runs in your browser, so your numbers never leave your device.</p>
+      </div>
+      <img src="taxman-croc.png" alt="TaxMan mascot">
+    </div>
+
+    <div class="card">
+      <h2>Your Next Deadline</h2>
+      <p class="sub">Based on your profile in the BIR Deadlines tab.</p>
+      <div class="next" id="nextDeadline"></div>
+    </div>
+
+    <div class="grid3">
+      <div class="card"><h3>Tax Estimator</h3><p class="sub">8% flat vs. graduated rates with 40% OSD or itemized deductions.</p><button class="btn" data-go="estimator">Open</button></div>
+      <div class="card"><h3>Penalty Calculator</h3><p class="sub">Surcharge, 12% annual interest, and compromise penalty.</p><button class="btn" data-go="penalty">Open</button></div>
+      <div class="card"><h3>Knowledge Hub</h3><p class="sub">Plain-English answers on OSD, Form 2307, zero returns, and more.</p><button class="btn" data-go="knowledge">Open</button></div>
+    </div>
+
+    <div class="tip">
+      <img src="taxman-croc.png" alt="">
+      <p><strong>TaxMan tip:</strong> File your quarterly return even when you earned nothing that quarter. A zero return avoids the minimum ₱1,000 compromise penalty.</p>
+    </div>
+  </section>
+
+  <!-- ESTIMATOR -->
+  <section class="panel" id="estimator">
+    <div class="card">
+      <h2>Annual Income Tax Estimator</h2>
+      <p class="sub">TRAIN Law rates. Compares the 8% flat income tax with graduated rates plus 1% percentage tax.</p>
+      <div class="grid2">
+        <div>
+          <label for="gross">Annual gross sales / receipts (₱)</label>
+          <input id="gross" type="number" inputmode="decimal" min="0" step="1000" value="600000">
+        </div>
+        <div>
+          <label for="ptype">Taxpayer type</label>
+          <select id="ptype">
+            <option value="freelancer">Freelancer / Professional</option>
+            <option value="soleprop">Sole Proprietor</option>
+            <option value="mixed">Mixed-Income Earner (employee with a side business)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div>
+          <label>Deduction method (graduated rates)</label>
+          <div class="seg" id="dedSeg">
+            <button type="button" data-ded="osd" aria-pressed="true">40% OSD</button>
+            <button type="button" data-ded="itemized" aria-pressed="false">Itemized</button>
+          </div>
+        </div>
+        <div id="itemWrap" style="display:none">
+          <label for="itemized">Itemized business expenses (₱)</label>
+          <input id="itemized" type="number" inputmode="decimal" min="0" step="1000" value="150000">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="result" id="r8"></div>
+      <div class="result" id="rg"></div>
+    </div>
+    <div class="tip"><img src="taxman-croc.png" alt=""><p id="estTip"></p></div>
+  </section>
+
+  <!-- PENALTY -->
+  <section class="panel" id="penalty">
+    <div class="card">
+      <h2>Late Filing Penalty Calculator</h2>
+      <p class="sub">Surcharge (25% or 50%), 12% annual interest prorated daily, and the BIR compromise penalty schedule (RMO 7-2015).</p>
+      <div class="grid3">
+        <div><label for="pTax">Basic tax due (₱)</label><input id="pTax" type="number" inputmode="decimal" min="0" step="100" value="15000"></div>
+        <div><label for="pDue">Original due date</label><input id="pDue" type="date"></div>
+        <div><label for="pPay">Planned payment date</label><input id="pPay" type="date"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="pWillful"> Willful neglect or fraud (50% surcharge)</label>
+    </div>
+    <div class="result" id="pResult" style="margin-top:16px"></div>
+  </section>
+
+  <!-- DEADLINES -->
+  <section class="panel" id="deadlines">
+    <div class="card">
+      <h2>BIR Deadline Calendar</h2>
+      <p class="sub">Your filing schedule depends on your tax regime and VAT status.</p>
+      <div class="grid3">
+        <div>
+          <label for="dYear">Tax year</label>
+          <select id="dYear"></select>
+        </div>
+        <div>
+          <label for="dRegime">Tax regime</label>
+          <select id="dRegime">
+            <option value="eight">8% Flat Income Tax</option>
+            <option value="graduated">Graduated Rates</option>
+          </select>
+        </div>
+        <div>
+          <label for="dVat">VAT status</label>
+          <select id="dVat">
+            <option value="nonvat">Non-VAT</option>
+            <option value="vat">VAT-registered</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div id="dList" style="margin-top:8px"></div>
+  </section>
+
+  <!-- KNOWLEDGE -->
+  <section class="panel" id="knowledge">
+    <div class="card">
+      <h2>Knowledge Hub</h2>
+      <p class="sub">Search common BIR questions for freelancers and small businesses.</p>
+      <input id="faqSearch" type="search" placeholder="Search: OSD, 2307, zero return, 8%...">
+      <div id="faqList"></div>
+    </div>
+    <div class="card">
+      <h2>Ask TaxMan</h2>
+      <p class="sub">A simple offline assistant with quick answers on common topics.</p>
+      <div class="chat" id="chat"></div>
+      <form class="chatbar" id="chatForm">
+        <input id="chatIn" placeholder="Ask about deadlines, OSD, Form 2307..." autocomplete="off">
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <p class="disclaimer">TaxMan provides estimates for guidance and education only. It is not official BIR advice. Confirm your figures with a licensed accountant or your BIR Revenue District Office.</p>
+</main>
+
+<footer>
+  TaxMan Web · Built by <a href="../">miczthemike</a> · The TaxMan Android app is in closed beta testing on Google Play.
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const peso = n => '₱' + (Math.round(n*100)/100).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const num = el => Math.max(0, parseFloat(el.value) || 0);
+  const store = {
+    get(k,d){ try{ const v = localStorage.getItem('taxman.'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+    set(k,v){ try{ localStorage.setItem('taxman.'+k, JSON.stringify(v)); }catch(e){} }
+  };
+
+  /* ---------- Tabs ---------- */
+  function show(id){
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab===id));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id===id));
+    if (location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+
+  /* ---------- Tax engine (same rules as the Android app) ---------- */
+  function graduatedTax(t){
+    if (t <= 250000) return 0;
+    if (t <= 400000) return (t-250000)*0.15;
+    if (t <= 800000) return 22500 + (t-400000)*0.20;
+    if (t <= 2000000) return 102500 + (t-800000)*0.25;
+    if (t <= 8000000) return 402500 + (t-2000000)*0.30;
+    return 2202500 + (t-8000000)*0.35;
+  }
+  function compare(gross, deductions, type){
+    const exempt = type==='mixed' ? 0 : 250000;
+    const eBase = Math.max(0, gross-exempt);
+    const eTotal = eBase*0.08;
+    const gBase = Math.max(0, gross-deductions);
+    const gTax = graduatedTax(gBase);
+    const gPct = gross*0.01;
+    const gTotal = gTax+gPct;
+    return {eBase,eTotal,exempt,gBase,gTax,gPct,gTotal,best: eTotal<=gTotal?'eight':'graduated',savings:Math.abs(gTotal-eTotal)};
+  }
+
+  let ded = store.get('ded','osd');
+  const gross=$('#gross'), ptype=$('#ptype'), itemized=$('#itemized');
+  gross.value = store.get('gross', 600000);
+  ptype.value = store.get('ptype', 'freelancer');
+  itemized.value = store.get('itemized', 150000);
+
+  function renderEstimate(){
+    const g = num(gross), type = ptype.value;
+    const d = ded==='osd' ? g*0.40 : num(itemized);
+    store.set('gross',g); store.set('ptype',type); store.set('itemized',num(itemized)); store.set('ded',ded);
+    document.querySelectorAll('#dedSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ded===ded));
+    $('#itemWrap').style.display = ded==='itemized' ? '' : 'none';
+    const r = compare(g,d,type);
+    const over3m = g > 3000000;
+    $('#r8').className = 'result' + (r.best==='eight' && !over3m ? ' win':'');
+    $('#r8').innerHTML = `<h3>8% Flat Income Tax ${r.best==='eight'&&!over3m?'<span class="tag">BEST</span>':''}</h3>
+      <div class="row"><span>Gross sales / receipts</span><span>${peso(g)}</span></div>
+      <div class="row"><span>Less: ₱250,000 exemption</span><span>${type==='mixed'?'Not applicable':'− '+peso(Math.min(g,r.exempt))}</span></div>
+      <div class="row"><span>Taxable base</span><span>${peso(r.eBase)}</span></div>
+      <div class="row"><span>Percentage tax</span><span>Waived</span></div>
+      <div class="total">${peso(r.eTotal)}</div>`;
+    $('#rg').className = 'result' + (r.best==='graduated' || over3m ? ' win':'');
+    $('#rg').innerHTML = `<h3>Graduated Rates ${(r.best==='graduated'||over3m)?'<span class="tag">BEST</span>':''}</h3>
+      <div class="row"><span>Gross sales / receipts</span><span>${peso(g)}</span></div>
+      <div class="row"><span>Less: ${ded==='osd'?'40% OSD':'itemized expenses'}</span><span>− ${peso(Math.min(d,g))}</span></div>
+      <div class="row"><span>Taxable income</span><span>${peso(r.gBase)}</span></div>
+      <div class="row"><span>Income tax</span><span>${peso(r.gTax)}</span></div>
+      <div class="row"><span>Percentage tax (1%)</span><span>${peso(r.gPct)}</span></div>
+      <div class="total">${peso(r.gTotal)}</div>`;
+    $('#estTip').innerHTML = over3m
+      ? '<strong>Heads up:</strong> The 8% option is only available when gross sales do not exceed the ₱3,000,000 VAT threshold, so graduated rates apply to you.'
+      : `<strong>TaxMan says:</strong> ${r.best==='eight'?'The 8% flat rate':'Graduated rates'} could save you about <strong>${peso(r.savings)}</strong> this year. Remember: you choose your regime on your first quarterly return of the year.`;
+  }
+  [gross,ptype,itemized].forEach(el => el.addEventListener('input', renderEstimate));
+  document.querySelectorAll('#dedSeg button').forEach(b => b.addEventListener('click', () => { ded=b.dataset.ded; renderEstimate(); }));
+
+  /* ---------- Penalty ---------- */
+  const iso = d => d.toISOString().slice(0,10);
+  const today = new Date(); today.setHours(0,0,0,0);
+  function compromise(t){
+    if (t<=5000) return 1000; if (t<=10000) return 3000; if (t<=20000) return 5000;
+    if (t<=50000) return 10000; if (t<=100000) return 15000; if (t<=500000) return 20000;
+    if (t<=1000000) return 30000; if (t<=5000000) return 40000; return 50000;
+  }
+  const pDue=$('#pDue'), pPay=$('#pPay'), pTax=$('#pTax'), pW=$('#pWillful');
+  const lastMonth = new Date(today); lastMonth.setDate(lastMonth.getDate()-30);
+  pDue.value = iso(lastMonth); pPay.value = iso(today);
+  function renderPenalty(){
+    const tax = num(pTax);
+    const due = new Date(pDue.value+'T00:00:00'), pay = new Date(pPay.value+'T00:00:00');
+    if (isNaN(due) || isNaN(pay)) { $('#pResult').innerHTML = '<p class="sub">Enter both dates.</p>'; return; }
+    if (pay < due || tax <= 0) {
+      $('#pResult').className='result win';
+      $('#pResult').innerHTML = `<h3>No penalty</h3><p class="sub">Paying on or before the due date means no surcharge, interest, or compromise penalty.</p><div class="total">${peso(tax)}</div>`;
+      return;
+    }
+    const pct = pW.checked ? 0.5 : 0.25;
+    const days = Math.max(1, Math.round((pay-due)/86400000));
+    const sur = tax*pct, intr = tax*0.12*(days/365), comp = compromise(tax);
+    const pen = sur+intr+comp;
+    $('#pResult').className='result';
+    $('#pResult').innerHTML = `<h3>Penalty breakdown</h3>
+      <div class="row"><span>Basic tax due</span><span>${peso(tax)}</span></div>
+      <div class="row"><span>Surcharge (${pct*100}%)</span><span>${peso(sur)}</span></div>
+      <div class="row"><span>Interest (12% per year × ${days} day${days>1?'s':''})</span><span>${peso(intr)}</span></div>
+      <div class="row"><span>Compromise penalty</span><span>${peso(comp)}</span></div>
+      <div class="row"><span><strong>Total penalties</strong></span><span style="color:var(--coral);font-weight:700">${peso(pen)}</span></div>
+      <div class="total">Total payable: ${peso(tax+pen)}</div>`;
+  }
+  [pTax,pDue,pPay,pW].forEach(el => el.addEventListener('input', renderPenalty));
+
+  /* ---------- Deadlines ---------- */
+  const dYear=$('#dYear'), dRegime=$('#dRegime'), dVat=$('#dVat');
+  const cy = today.getFullYear();
+  [cy-1,cy,cy+1].forEach(y => { const o=document.createElement('option'); o.value=y; o.textContent=y; dYear.appendChild(o); });
+  dYear.value = cy;
+  dRegime.value = store.get('regime','eight');
+  dVat.value = store.get('vat','nonvat');
+  const D = (y,m,d) => new Date(y,m-1,d);
+  function deadlines(year, regime, vat){
+    const list = [
+      {form:'BIR Form 0605', title:'Annual Registration / Books of Accounts', period:`Tax Year ${year}`, due:D(year,1,31), desc:'Stamp new manual or loose-leaf Books of Accounts when the old ones are full.'},
+      {form:'BIR Form 1701Q', title:'Quarterly Income Tax (Q1)', period:`January to March ${year}`, due:D(year,5,15), desc:'First quarter income tax return. File even with zero income.'},
+      {form:'BIR Form 1701Q', title:'Quarterly Income Tax (Q2)', period:`April to June ${year}`, due:D(year,8,15), desc:'Second quarter income tax return.'},
+      {form:'BIR Form 1701Q', title:'Quarterly Income Tax (Q3)', period:`July to September ${year}`, due:D(year,11,15), desc:'Third quarter income tax return.'},
+      {form: regime==='eight'?'BIR Form 1701A':'BIR Form 1701', title:'Annual Income Tax Return', period:`Tax Year ${year} (full year)`, due:D(year+1,4,15), desc:`Annual return summarizing all quarters of ${year}.`}
+    ];
+    if (regime==='graduated' && vat==='nonvat') {
+      list.push(
+        {form:'BIR Form 2551Q', title:'Quarterly Percentage Tax (Q1)', period:`1st Quarter ${year}`, due:D(year,4,25), desc:'Percentage tax for non-VAT taxpayers under graduated rates.'},
+        {form:'BIR Form 2551Q', title:'Quarterly Percentage Tax (Q2)', period:`2nd Quarter ${year}`, due:D(year,7,25), desc:'Second quarter percentage tax.'},
+        {form:'BIR Form 2551Q', title:'Quarterly Percentage Tax (Q3)', period:`3rd Quarter ${year}`, due:D(year,10,25), desc:'Third quarter percentage tax.'},
+        {form:'BIR Form 2551Q', title:'Quarterly Percentage Tax (Q4)', period:`4th Quarter ${year}`, due:D(year+1,1,25), desc:'Fourth quarter percentage tax.'}
+      );
+    }
+    return list.sort((a,b)=>a.due-b.due);
+  }
+  const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const daysTo = d => Math.round((d-today)/86400000);
+  function status(d){
+    const n = daysTo(d);
+    if (n < 0) return '<span class="pill done">Past due date</span>';
+    if (n === 0) return '<span class="pill over">Due today</span>';
+    if (n <= 14) return `<span class="pill soon">In ${n} day${n>1?'s':''}</span>`;
+    return `<span class="pill up">In ${n} days</span>`;
+  }
+  function renderDeadlines(){
+    store.set('regime', dRegime.value); store.set('vat', dVat.value);
+    const list = deadlines(+dYear.value, dRegime.value, dVat.value);
+    $('#dList').innerHTML = list.map(x => `<div class="dl">
+      <div class="date">${MON[x.due.getMonth()]}<b>${x.due.getDate()}</b>${x.due.getFullYear()}</div>
+      <div class="info"><strong>${x.form} · ${x.title}</strong><small>${x.period} · ${x.desc}</small></div>
+      ${status(x.due)}</div>`).join('');
+    // Next deadline across this year and next
+    const all = deadlines(cy-1, dRegime.value, dVat.value).concat(deadlines(cy, dRegime.value, dVat.value), deadlines(cy+1, dRegime.value, dVat.value));
+    const nx = all.filter(x => x.due >= today).sort((a,b)=>a.due-b.due)[0];
+    $('#nextDeadline').innerHTML = nx ? `<div class="days">${daysTo(nx.due)}<div style="font-size:.8rem;color:var(--text2);font-weight:600">days left</div></div>
+      <div><strong>${nx.form} · ${nx.title}</strong><br><span class="sub">${nx.period} · Due ${nx.due.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</span></div>` : '';
+  }
+  [dYear,dRegime,dVat].forEach(el => el.addEventListener('input', renderDeadlines));
+
+  /* ---------- Knowledge Hub ---------- */
+  const FAQ = [
+    {q:'What is the Optional Standard Deduction (OSD)?', a:'The OSD is a BIR option that lets eligible taxpayers under graduated rates claim a flat 40% deduction instead of itemizing actual business expenses. For self-employed individuals and professionals, the 40% is computed on gross sales or gross receipts. You do not need expense receipts to support it, which keeps bookkeeping simple.', t:'osd deduction 40% expenses optional standard'},
+    {q:'What is BIR Form 2307 and why does it matter?', a:'Form 2307 is the Certificate of Creditable Tax Withheld at Source. When clients withhold 1%, 2%, 5%, or 10% from your payment, they issue this form to you. It works like a cash credit that reduces your income tax payable on Form 1701Q and your annual return.', t:'2307 withholding credit creditable'},
+    {q:'8% flat rate vs. graduated rates: which is better for freelancers?', a:'For most freelancers with low expenses, the 8% flat rate is simpler and cheaper. It replaces both income tax and percentage tax, and pure freelancers deduct ₱250,000 from gross receipts first. Graduated rates usually win only when real expenses are high or income is low. Use the Tax Estimator to compare.', t:'8% graduated regime flat compare'},
+    {q:'What is the ₱250,000 threshold under the TRAIN Law?', a:'The first ₱250,000 of annual taxable income is taxed at 0%. Under the 8% option, pure self-employed taxpayers deduct ₱250,000 from gross receipts before applying 8%. Mixed-income earners do not get this deduction on business income, because it already applies to their salary.', t:'250000 train exemption threshold mixed'},
+    {q:'Do I still file Form 1701Q if I earned nothing in a quarter?', a:'Yes. File a zero return before the deadline. Missing it is one of the most common causes of BIR penalties, starting with a minimum ₱1,000 compromise penalty.', t:'zero return 1701q no income penalty'},
+    {q:'How do I keep my Books of Accounts?', a:'Self-employed individuals keep a General Journal, General Ledger, Cash Receipts Book, and Cash Disbursements Book. Manual books are registered with your Revenue District Office and can be used until all pages are filled.', t:'books journal ledger stamping registration'}
+  ];
+  function renderFaq(){
+    const s = $('#faqSearch').value.trim().toLowerCase();
+    const items = FAQ.filter(f => !s || (f.q+' '+f.a+' '+f.t).toLowerCase().includes(s));
+    $('#faqList').innerHTML = items.length ? items.map(f => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')
+      : '<p class="sub" style="margin-top:12px">No matching topics. Try "OSD", "2307", or "deadline".</p>';
+  }
+  $('#faqSearch').addEventListener('input', renderFaq);
+
+  const chat = $('#chat');
+  function say(text, me){
+    const d = document.createElement('div'); d.className = 'msg ' + (me?'me':'bot'); d.textContent = text;
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function reply(q){
+    q = q.toLowerCase();
+    if (/osd|optional standard|40%/.test(q)) return 'The OSD lets you deduct a flat 40% of gross sales or receipts under graduated rates, with no expense receipts needed.';
+    if (/2307/.test(q)) return 'Form 2307 is the withholding tax certificate from your clients. Claim it on your 1701Q or annual return to reduce the tax you pay.';
+    if (/8%|eight|regime|graduated/.test(q)) return 'With the 8% option you pay 8% of gross sales above ₱250,000 (pure freelancers) and skip percentage tax. Try the Tax Estimator to compare with graduated rates.';
+    if (/deadline|due|when/.test(q)) return '1701Q: Q1 due May 15, Q2 due August 15, Q3 due November 15. The annual return (1701 or 1701A) is due April 15 of the following year.';
+    if (/zero|no income|nothing/.test(q)) return 'Always file, even with zero income. A zero return avoids late filing penalties and open cases with your Revenue District Office.';
+    if (/penalt|late|surcharge|interest/.test(q)) return 'Late payment adds a 25% surcharge (50% for willful neglect), 12% annual interest, and a compromise penalty. The Penalty Calculator shows the exact amounts.';
+    return 'I can help with BIR deadlines, the 40% OSD, Form 2307, zero returns, penalties, and 8% vs. graduated rates. Try asking about one of those.';
+  }
+  say('Hello! I am TaxMan. Ask me about BIR deadlines, the 40% OSD, Form 2307, or 8% vs. graduated rates.');
+  $('#chatForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('#chatIn').value.trim(); if (!v) return;
+    say(v, true); $('#chatIn').value=''; setTimeout(() => say(reply(v)), 250);
+  });
+
+  /* ---------- Init ---------- */
+  renderEstimate(); renderPenalty(); renderDeadlines(); renderFaq();
+  const h = location.hash.slice(1); if (h && document.getElementById(h)) show(h);
+})();
+</script>
+</body>
+</html>
