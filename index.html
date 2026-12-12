@@ -2553,7 +2553,7 @@
                 <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#credentials" class="nav-link mobile-link">
-                <span><i class="fa-solid fa-award mobile-link-icon"></i>Certifications (21)</span>
+                <span><i class="fa-solid fa-award mobile-link-icon"></i>Certifications (24)</span>
                 <i class="fa-solid fa-chevron-right mobile-link-chevron"></i>
             </a>
             <a href="#applications" class="nav-link mobile-link">
@@ -2628,7 +2628,7 @@
                             <p>Career in Tech</p>
                         </div>
                         <div class="stat-item">
-                            <h4>11+</h4>
+                            <h4>14+</h4>
                             <p>Certs & Seminars</p>
                         </div>
                     </div>
@@ -2922,6 +2922,7 @@
                         <span class="skill-chip">Ruijie RCNA Certified</span>
                         <span class="skill-chip">Cisco Cybersecurity Defense</span>
                         <span class="skill-chip">Cisco Ethical Hacker (Pentesting)</span>
+                        <span class="skill-chip">Cisco Cyber Threat Management</span>
                         <span class="skill-chip">VLANs & Subnet Routing</span>
                         <span class="skill-chip">NOC 24/7 Operations</span>
                     </div>
@@ -3023,15 +3024,38 @@
             </div>
 
             <div class="cert-filters">
-                <button class="filter-btn active" data-filter="all">All Accreditations (21)</button>
-                <button class="filter-btn" data-filter="industry">Industry Certifications (6)</button>
+                <button class="filter-btn active" data-filter="all">All Accreditations (24)</button>
+                <button class="filter-btn" data-filter="industry">Industry Certifications (7)</button>
                 <button class="filter-btn" data-filter="dict">DICT Training (2)</button>
                 <button class="filter-btn" data-filter="mapua">Mapúa University Seminars (4)</button>
                 <button class="filter-btn" data-filter="data">Data & Analytics (1)</button>
-                <button class="filter-btn" data-filter="cisco-modules">Cisco Module Achievements (8)</button>
+                <button class="filter-btn" data-filter="cisco-modules">Cisco Module Achievements (10)</button>
             </div>
 
             <div class="cert-grid">
+                <!-- Cisco: Cyber Threat Management -->
+                <div class="cert-card" data-category="industry">
+                    <div>
+                        <div class="cert-top-row">
+                            <div class="cert-badge-thumb">
+                                <img src="badge-cyber-threat-management.png" alt="Cisco Cyber Threat Management Badge" loading="lazy" decoding="async">
+                            </div>
+                            <span class="cert-status-badge"><i class="fa-solid fa-circle-check"></i> VERIFIED</span>
+                        </div>
+                        <h3 class="cert-title">Cyber Threat Management</h3>
+                        <div class="cert-issuer"><i class="fa-solid fa-shield-halved"></i> Cisco Networking Academy</div>
+                        <p class="cert-date">Issued: 12/12/2026 • Verified Credential</p>
+                        <p class="cert-desc">
+                            Security governance and compliance, network security testing, threat intelligence, vulnerability assessment, risk management, and incident response.
+                        </p>
+                    </div>
+                    <div class="cert-card-footer">
+                        <button class="view-cert-trigger" data-type="pdf" data-src="cert-cyber-threat-management.pdf" data-title="Cisco - Cyber Threat Management">
+                            View Protected Certificate <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Cisco: Ethical Hacker -->
                 <div class="cert-card" data-category="industry">
                     <div>
@@ -3307,6 +3331,48 @@
                     <div class="cert-card-footer">
                         <span class="cert-footnote">
                             <i class="fa-solid fa-check"></i> Completed
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cisco Module: Incident Response -->
+                <div class="cert-card" data-category="cisco-modules">
+                    <div>
+                        <div class="cert-top-row">
+                            <div class="cert-badge-thumb"><i class="fa-solid fa-truck-medical" style="color: #6abf4b;"></i></div>
+                            <span class="cert-status-badge"><i class="fa-solid fa-circle-check"></i> ACHIEVEMENT</span>
+                        </div>
+                        <h3 class="cert-title">Incident Response</h3>
+                        <div class="cert-issuer"><i class="fa-solid fa-cubes"></i> Cisco Networking Academy</div>
+                        <p class="cert-date">Issued: 12/12/2026 • Module Achievement</p>
+                        <p class="cert-desc">
+                            Preparing for, detecting, containing, and recovering from security incidents, with evidence handling and lessons learned afterward.
+                        </p>
+                    </div>
+                    <div class="cert-card-footer">
+                        <span class="cert-footnote">
+                            <i class="fa-solid fa-award"></i> Cisco NetAcad Module
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cisco Module: Vulnerability Assessment and Risk Management -->
+                <div class="cert-card" data-category="cisco-modules">
+                    <div>
+                        <div class="cert-top-row">
+                            <div class="cert-badge-thumb"><i class="fa-solid fa-bug" style="color: #6abf4b;"></i></div>
+                            <span class="cert-status-badge"><i class="fa-solid fa-circle-check"></i> ACHIEVEMENT</span>
+                        </div>
+                        <h3 class="cert-title">Vulnerability Assessment and Risk Management</h3>
+                        <div class="cert-issuer"><i class="fa-solid fa-cubes"></i> Cisco Networking Academy</div>
+                        <p class="cert-date">Issued: 12/11/2026 • Module Achievement</p>
+                        <p class="cert-desc">
+                            Finding and ranking security weaknesses, measuring their risk, and choosing the right controls to reduce it.
+                        </p>
+                    </div>
+                    <div class="cert-card-footer">
+                        <span class="cert-footnote">
+                            <i class="fa-solid fa-award"></i> Cisco NetAcad Module
                         </span>
                     </div>
                 </div>
@@ -3891,7 +3957,7 @@ Available commands:
   • experience - View complete career timeline (PROXY Plus, Ayannah, PAL, etc.)
   • education  - View degree & university credentials (TCU 2013)
   • skills     - Print core technical capabilities (Ruijie, HikVision, Be-Tech, DBA)
-  • certs      - List verified certifications, seminars & module achievements (21)
+  • certs      - List verified certifications, seminars & module achievements (24)
   • languages  - Show language proficiencies
   • projects   - Show deployed applications & Google TV Hotel Launcher
   • status     - Check server status & domain telemetry
@@ -4402,7 +4468,7 @@ Available commands:
   • experience - View complete career timeline (PROXY Plus, Ayannah, PAL, etc.)
   • education  - View degree & university credentials (TCU 2013)
   • skills     - Print core technical capabilities (Ruijie, HikVision, Be-Tech, DBA)
-  • certs      - List verified certifications, seminars & module achievements (21)
+  • certs      - List verified certifications, seminars & module achievements (24)
   • languages  - Show language proficiencies
   • projects   - Show deployed applications & Google TV Hotel Launcher
   • status     - Check server status & domain telemetry
@@ -4464,29 +4530,32 @@ Focus      : Relational Databases, Algorithms, Networking, Software Engineering`
 ├── Databases   : PostgreSQL, MySQL, Database Entry, Oracle Applications, Backup/Replication
 ├── Google TV   : Android Studio, Google TV OS Custom Hospitality Launcher
 ├── Systems     : Linux Operating System, Kubernetes, Google Cloud, Windows OS
-└── Certs       : Cisco Ethical Hacker, Cisco Modern AI, Ruijie RCNA, Cisco Cybersecurity, Google Certified`,
-            certs: `CERTIFICATIONS, SEMINARS & MODULE ACHIEVEMENTS (21):
-[1] Cisco: Ethical Hacker (Issued 12/10/2026) -> cert-ethical-hacker.pdf
-[2] Cisco: Introduction to Modern AI (Issued 12/09/2026) -> cert-modern-ai.pdf
-[3] Cisco: Introduction to Cybersecurity (Issued 06/03/2026) -> cert1.pdf
-[4] Ruijie Networks: Ruijie Certified Network Associate (Issued 12/17/2025) -> ruijiecert.jpg
-[5] Google: Google Analytics Certification (09/27/2025)
-[6] Google: AI-Powered Shopping Ads Certification (09/26/2025)
-[7] DICT: The Need for Cybersecurity & Protecting Data (Aug 2022)
-[8] Mapúa University: Building a CNN Using TensorFlow (Jul 2022)
-[9] Mapúa University: "Others give you WINDOWS but LINUX gives you whole HOUSE" (Jul 2022)
-[10] Mapúa University: Cybersecurity Threats & Attacks in Pandemic (Jul 2022)
-[11] DICT: USAPANG CYBERSECURITY PODCAST (Jun 2022)
-[12] Refocus Digital Academy: Data Analytics with SQL for Beginners (Jun 2022)
-[13] Mapúa University: Importance of Routing Between Networks (Jun 2022)
-[14] Cisco Module: Planning and Scoping a Pentest Assessment (12/10/2026)
-[15] Cisco Module: Introduction to Ethical Hacking and Penetration Testing (12/10/2026)
-[16] Cisco Module: Network Basics (06/05/2026)
-[17] Cisco Module: Resource Specialist (06/03/2026)
-[18] Cisco Module: Network Defense (06/03/2026)
-[19] Cisco Module: System Safeguards (06/03/2026)
-[20] Cisco Module: Threat Analysis (06/03/2026)
-[21] Cisco Module: Cybersecurity Administration (06/03/2026)`,
+└── Certs       : Cisco Cyber Threat Management, Cisco Ethical Hacker, Cisco Modern AI, Ruijie RCNA, Cisco Cybersecurity, Google Certified`,
+            certs: `CERTIFICATIONS, SEMINARS & MODULE ACHIEVEMENTS (24):
+[1] Cisco: Cyber Threat Management (Issued 12/12/2026) -> cert-cyber-threat-management.pdf
+[2] Cisco: Ethical Hacker (Issued 12/10/2026) -> cert-ethical-hacker.pdf
+[3] Cisco: Introduction to Modern AI (Issued 12/09/2026) -> cert-modern-ai.pdf
+[4] Cisco: Introduction to Cybersecurity (Issued 06/03/2026) -> cert1.pdf
+[5] Ruijie Networks: Ruijie Certified Network Associate (Issued 12/17/2025) -> ruijiecert.jpg
+[6] Google: Google Analytics Certification (09/27/2025)
+[7] Google: AI-Powered Shopping Ads Certification (09/26/2025)
+[8] DICT: The Need for Cybersecurity & Protecting Data (Aug 2022)
+[9] Mapúa University: Building a CNN Using TensorFlow (Jul 2022)
+[10] Mapúa University: "Others give you WINDOWS but LINUX gives you whole HOUSE" (Jul 2022)
+[11] Mapúa University: Cybersecurity Threats & Attacks in Pandemic (Jul 2022)
+[12] DICT: USAPANG CYBERSECURITY PODCAST (Jun 2022)
+[13] Refocus Digital Academy: Data Analytics with SQL for Beginners (Jun 2022)
+[14] Mapúa University: Importance of Routing Between Networks (Jun 2022)
+[15] Cisco Module: Incident Response (12/12/2026)
+[16] Cisco Module: Vulnerability Assessment and Risk Management (12/11/2026)
+[17] Cisco Module: Planning and Scoping a Pentest Assessment (12/10/2026)
+[18] Cisco Module: Introduction to Ethical Hacking and Penetration Testing (12/10/2026)
+[19] Cisco Module: Network Basics (06/05/2026)
+[20] Cisco Module: Resource Specialist (06/03/2026)
+[21] Cisco Module: Network Defense (06/03/2026)
+[22] Cisco Module: System Safeguards (06/03/2026)
+[23] Cisco Module: Threat Analysis (06/03/2026)
+[24] Cisco Module: Cybersecurity Administration (06/03/2026)`,
             projects: `PROJECTS & ACTIVE DEPLOYMENTS:
 1. Hospitality Google TV App Launcher (PROXY Plus Pangasinan)
    -> Centralized hotel-centric Google TV launcher transforming consumer devices for guest satisfaction.
