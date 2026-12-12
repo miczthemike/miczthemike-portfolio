@@ -1018,7 +1018,7 @@ Prize 6</textarea>
                 </section>
 
                 <section class="studio-panel" data-panel="spin" hidden>
-                    <div class="form-group"><label for="durationEdit">Spin time in seconds (1 to 120)</label><input type="number" id="durationEdit" data-key="duration" min="1" max="120" step="0.5"></div>
+                    <div class="form-group"><label for="durationEdit">Spin time in seconds (1 to 120)</label><input type="number" id="durationEdit" data-key="duration" min="1" max="120" step="0.5"><p class="field-hint">The wheel starts fast, then crawls slower and slower to the end. 10 to 20 seconds gives the most suspense.</p></div>
                     <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="raffle"><span>Raffle mode (lets you remove each winner)</span></label></div>
                     <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="sound"><span>Sound effects</span></label></div>
                     <button class="danger-btn" type="button" onclick="resetDefaults()">Reset design and entries</button>
@@ -1682,6 +1682,14 @@ Prize 6</textarea>
         }
 
         // --- Spin Handler ---
+        // A fast launch that fades early, plus a steady crawl that keeps slowing until the last moment.
+        function planSpin(seconds, extraTurn) {
+            const launch = Math.min(3, 1.2 + seconds * 0.2) * 2 * Math.PI * seconds / 5 + extraTurn;
+            const crawlSlowdown = 5 * Math.PI / 180 * Math.min(1, Math.sqrt(10 / seconds));
+            const crawl = crawlSlowdown * seconds * seconds / 2;
+            return { total: launch + crawl, remaining: left => launch * Math.pow(left, 5) + crawl * left * left };
+        }
+
         spinBtn.addEventListener('click', () => {
             if (isSpinning || names.length === 0) return;
             initAudio();
@@ -1692,15 +1700,9 @@ Prize 6</textarea>
             const numSegments = names.length;
             const segmentAngle = (2 * Math.PI) / numSegments;
             const durationSeconds = config.duration;
-            const decelerationPower = 3;
-            const maxStartSpeed = 8;
-            const desiredStartSpeed = Math.min(maxStartSpeed - decelerationPower / durationSeconds, 0.3 + durationSeconds * 0.08);
-            const maxRotation = maxStartSpeed * durationSeconds * (2 * Math.PI) / decelerationPower;
-            const plannedRotation = desiredStartSpeed * durationSeconds * (2 * Math.PI) / decelerationPower;
-            const randomRotation = Math.random() * Math.min(2 * Math.PI, maxRotation - plannedRotation);
-            const totalRotation = plannedRotation + randomRotation;
-            const startRotation = currentRotation;
-            const targetRotation = startRotation + totalRotation;
+            // The full random turn keeps every landing spot equally likely.
+            const plan = planSpin(durationSeconds, Math.random() * 2 * Math.PI);
+            const targetRotation = currentRotation + plan.total;
             const start = performance.now();
             const duration = durationSeconds * 1000;
 
@@ -1709,9 +1711,7 @@ Prize 6</textarea>
             function animate(time) {
                 const elapsed = time - start;
                 const t = Math.min(elapsed / duration, 1);
-                const easeOut = 1 - Math.pow(1 - t, decelerationPower);
-
-                currentRotation = startRotation + (targetRotation - startRotation) * easeOut;
+                currentRotation = targetRotation - plan.remaining(1 - t);
 
                 // Detect segment crossings for tick sound & pointer bounce
                 const currentSegmentIndex = Math.floor(currentRotation / segmentAngle);
