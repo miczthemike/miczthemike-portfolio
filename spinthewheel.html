@@ -738,10 +738,14 @@
         body { isolation: isolate; }
         .wheel-container { scroll-margin-top: 26px; }
         .container { backdrop-filter: none; }
-        .title { background-image: linear-gradient(110deg, #fff 10%, var(--accent) 55%, var(--accent-2) 95%); font-family: var(--wheel-font, 'Segoe UI', sans-serif); }
-        body.light-bg .title { background-image: linear-gradient(110deg, #101828 10%, #344054 95%); }
-        body.light-bg .subtitle { color: #344054; }
-        .spin-btn { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-family: var(--wheel-font, 'Segoe UI', sans-serif); box-shadow: 0 12px 28px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.55); }
+        /* The title has two layers: the outline and raised edge behind, the lettering in front. */
+        .title { position: relative; background: none; color: var(--title-fill); font-family: var(--title-font, 'Segoe UI', sans-serif); font-weight: var(--title-weight, 700); letter-spacing: .03em; line-height: 1.18; overflow-wrap: anywhere; }
+        .title::before { content: attr(data-text); content: attr(data-text) / ""; position: absolute; inset: 0; color: var(--title-edge); text-shadow: var(--title-shadow); pointer-events: none; }
+        .title span { position: relative; display: block; }
+        .title.embossed span { filter: url(#titleBevel); }
+        .subtitle { color: #f1f6ff; font-weight: 600; text-shadow: 0 2px 5px rgba(0,0,0,.6); }
+        body.light-bg .subtitle { color: #1d2939; text-shadow: none; }
+        .spin-btn { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-family: var(--title-font, 'Segoe UI', sans-serif); font-weight: var(--title-weight, 700); box-shadow: 0 12px 28px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.55); }
         #wheelCanvas { display: block; border: 0; box-shadow: 0 0 46px color-mix(in srgb, var(--accent) 28%, transparent); }
         #pointer { transition: transform .05s ease-out; overflow: visible; height: auto; aspect-ratio: 1; }
         .center-logo {
@@ -767,7 +771,7 @@
             animation: winnerPop .45s cubic-bezier(.2,1.5,.4,1);
         }
         .winner-card h1 { margin: 10px 0 0; font-size: clamp(1.3rem, 5vw, 1.9rem); overflow-wrap: anywhere; }
-        .winner-card h2 { font-family: var(--wheel-font, 'Segoe UI', sans-serif); font-size: clamp(2rem, 9vw, 3.4rem) !important; color: #fff !important; }
+        .winner-card h2 { font-family: var(--title-font, 'Segoe UI', sans-serif); font-weight: var(--title-weight, 700); font-size: clamp(2rem, 9vw, 3.4rem) !important; color: #fff !important; }
         .winner-card .spin-btn { margin: 0 auto; }
         #winnerLogoContainer img { width: 92px; height: 92px; object-fit: contain; border-radius: 18px; }
         @keyframes winnerPop { from { transform: scale(.7); opacity: 0; } }
@@ -844,8 +848,8 @@
         .wheel-stage:fullscreen .menu-row, .wheel-stage.fullscreen-fallback .menu-row, .wheel-stage:fullscreen .wheel-help, .wheel-stage.fullscreen-fallback .wheel-help, .wheel-stage:fullscreen #entryCount, .wheel-stage.fullscreen-fallback #entryCount { display: none; }
         .wheel-stage:fullscreen .wheel-meta, .wheel-stage.fullscreen-fallback .wheel-meta { margin: 0; }
         .wheel-stage > .header { display: block; margin: 0; max-width: 100%; }
-        .wheel-stage > .header .title { margin: 0; line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(1.35rem, calc(var(--title-space) / (var(--title-fit, 10) * .78)), 14vh); }
-        .wheel-stage > .header .subtitle { margin: 1vh 0 0; line-height: 1.35; text-wrap: balance; font-size: clamp(.8rem, 2.6vh, 1.9rem); }
+        .wheel-stage > .header .title { margin: 0; text-wrap: balance; font-size: clamp(1.35rem, calc(var(--title-space) / (var(--title-fit, 10) * .78)), 14vh); }
+        .wheel-stage > .header .subtitle { margin: 2.2vh 0 0; line-height: 1.35; text-wrap: balance; font-size: clamp(.8rem, 2.6vh, 1.9rem); }
         .wheel-stage:fullscreen .spin-btn, .wheel-stage.fullscreen-fallback .spin-btn { max-width: 420px; min-height: clamp(54px, 11vh, 110px); font-size: clamp(1.2rem, 3.6vh, 2.4rem); }
         .wheel-stage:fullscreen::before, .wheel-stage.fullscreen-fallback::before {
             content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -871,6 +875,14 @@
 <body>
 
     <canvas id="particle-bg"></canvas>
+    <!-- Raised look for the title: a light upper edge and a shaded lower edge inside each letter -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="titleBevel" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+        <feOffset in="SourceAlpha" data-bevel="1" result="down"/><feComposite in="SourceAlpha" in2="down" operator="out" result="topEdge"/>
+        <feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="topEdge" operator="in" result="light"/>
+        <feOffset in="SourceAlpha" data-bevel="-1.3" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="lowEdge"/>
+        <feFlood id="bevelShade" flood-opacity=".5"/><feComposite in2="lowEdge" operator="in" result="shade"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+    </filter></svg>
 
     <header class="top-bar">
         <a href="index.html" class="nav-back-link" title="Back to Portfolio">
@@ -882,7 +894,7 @@
     </header>
 
     <div class="header">
-        <h1 class="title" id="mainTitle">SPIN & WIN</h1>
+        <h1 class="title embossed" id="mainTitle" data-text="SPIN &amp; WIN"><span>SPIN &amp; WIN</span></h1>
         <p class="subtitle">Make a choice. Leave it to chance.</p>
     </div>
 
@@ -1006,7 +1018,7 @@ Prize 6</textarea>
                     <div class="form-group"><label>Pointer</label><div class="chips" data-chips="pointer"></div></div>
                     <div class="form-group"><label class="range-label" for="r-pointer"><span>Pointer size</span><output></output></label><input type="range" id="r-pointer" data-key="pointerSize" data-unit="%"></div>
                     <div class="color-row"><label for="c-pointer">Pointer color</label><input type="color" id="c-pointer" data-key="pointerColor"></div>
-                    <div class="color-row"><label for="c-accent">Accent color (title, button, glow)</label><input type="color" id="c-accent" data-key="accent"></div>
+                    <div class="color-row"><label for="c-accent">Accent color (button, glow, automatic title)</label><input type="color" id="c-accent" data-key="accent"></div>
                 </section>
 
                 <section class="studio-panel" data-panel="logo" hidden>
@@ -1036,7 +1048,12 @@ Prize 6</textarea>
                     <div class="form-group"><label for="t-sub">Subtitle</label><input type="text" id="t-sub" data-key="subtitle" maxlength="70"></div>
                     <div class="form-group"><label for="t-btn">Spin button text</label><input type="text" id="t-btn" data-key="btnText" maxlength="24"></div>
                     <div class="form-group"><label for="t-win">Winner message</label><input type="text" id="t-win" data-key="winText" maxlength="40"></div>
-                    <div class="form-group"><label>Font</label><div class="chips" data-chips="font"></div></div>
+                    <div class="form-group"><label>Title and button font</label><div class="chips" data-chips="titleFont"></div></div>
+                    <div class="form-group"><label>Title look</label><div class="chips" data-chips="titleStyle"></div></div>
+                    <div class="form-group"><label>Title colors</label><div class="chips" data-chips="titleMode"></div></div>
+                    <div class="color-row"><label for="c-tfill">Title inner color</label><input type="color" id="c-tfill" data-key="titleFill"></div>
+                    <div class="color-row"><label for="c-tedge">Title outline color</label><input type="color" id="c-tedge" data-key="titleEdge"></div>
+                    <div class="form-group"><label>Wheel entry font</label><div class="chips" data-chips="font"></div></div>
                     <div class="form-group"><label class="range-label" for="r-text"><span>Entry text size</span><output></output></label><input type="range" id="r-text" data-key="textSize" data-unit="%"></div>
                     <div class="form-group"><label>Entry text color</label><div class="chips" data-chips="textMode"></div></div>
                     <div class="color-row"><label for="c-text">Custom text color</label><input type="color" id="c-text" data-key="textColor"></div>
@@ -1116,7 +1133,11 @@ Prize 6</textarea>
             bold: { label: 'Poster', family: 'Bebas Neue', weight: 400 },
             elegant: { label: 'Elegant', family: 'Playfair Display', weight: 700 },
             script: { label: 'Script', family: 'Pacifico', weight: 400 },
-            future: { label: 'Futuristic', family: 'Orbitron', weight: 700 }
+            future: { label: 'Futuristic', family: 'Orbitron', weight: 700 },
+            chunky: { label: 'Chunky', family: 'Lilita One', weight: 400 },
+            heavy: { label: 'Extra heavy', family: 'Titan One', weight: 400 },
+            cartoon: { label: 'Cartoon', family: 'Luckiest Guy', weight: 400 },
+            festive: { label: 'Festive', family: 'Mountains of Christmas', weight: 700 }
         };
         const pointerShapes = {
             gem: '<path d="M22 8H78L94 36 50 100 6 36Z" fill="currentColor"/><path d="M22 8 34 36 50 100 6 36Z" fill="#fff" opacity=".32"/><path d="M34 36H66L50 100Z" fill="#fff" opacity=".14"/><path d="M78 8 66 36 50 100 94 36Z" fill="#000" opacity=".2"/><path d="M22 8H78L94 36 50 100 6 36Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>',
@@ -1137,6 +1158,9 @@ Prize 6</textarea>
             logoShape: { circle: 'Circle', rounded: 'Rounded', square: 'Square', none: 'No frame' },
             logoFit: { cover: 'Fill the frame', contain: 'Show whole picture' },
             font: Object.fromEntries(Object.entries(fonts).map(([k, f]) => [k, f.label])),
+            titleFont: { match: 'Same as the wheel', ...Object.fromEntries(Object.entries(fonts).map(([k, f]) => [k, f.label])) },
+            titleStyle: { embossed: 'Embossed', outline: 'Outline only', plain: 'Plain' },
+            titleMode: { auto: 'Match the design', custom: 'Custom' },
             textMode: { auto: 'Automatic', white: 'White', dark: 'Dark', custom: 'Custom' },
             bg: { ...Object.fromEntries(Object.keys(backgrounds).map(k => [k, titleCase(k)])), custom: 'Custom' },
             particles: { dots: 'Dots', stars: 'Stars', snow: 'Snow', bubbles: 'Bubbles', confetti: 'Confetti', none: 'None' },
@@ -1144,7 +1168,7 @@ Prize 6</textarea>
         };
         const ranges = { divider: [0, 10, 1], pointerSize: [8, 18, 1], logoSize: [8, 55, 1], logoZoom: [50, 250, 5], logoRing: [0, 16, 1], textSize: [60, 160, 5], duration: [1, MAX_SPIN_DURATION_SECONDS, 0.5] };
         const textLimits = { title: 40, subtitle: 70, btnText: 24, winText: 40 };
-        const colorKeys = ['pointerColor', 'accent', 'ringColor', 'logoBg', 'textColor', 'bg1', 'bg2'];
+        const colorKeys = ['pointerColor', 'accent', 'ringColor', 'logoBg', 'textColor', 'titleFill', 'titleEdge', 'bg1', 'bg2'];
 
         const defaultConfig = {
             duration: 5, title: "SPIN & WIN", subtitle: "Make a choice. Leave it to chance.", btnText: "SPIN NOW", winText: "🎉 YOU WON!",
@@ -1152,6 +1176,7 @@ Prize 6</textarea>
             theme: "aurora", customColors: [], finish: "glossy", rim: "dark", lights: true, pegs: true, divider: 3,
             pointer: "gem", pointerSize: 12, pointerColor: "#ff3d81", accent: "#9af7ff",
             logoShow: true, logoSize: 18, logoZoom: 100, logoShape: "circle", logoFit: "cover", logoRing: 4, ringColor: "#9af7ff", logoBg: "#ffffff", logoGlow: true, logoSpin: false,
+            titleFont: "chunky", titleStyle: "embossed", titleMode: "auto", titleFill: "#ffe08a", titleEdge: "#a3122a",
             font: "modern", textSize: 100, textMode: "auto", textColor: "#ffffff",
             bg: "midnight", bg1: "#0c3350", bg2: "#070b18", particles: "dots", celebration: "confetti", winLogo: false
         };
@@ -1159,7 +1184,7 @@ Prize 6</textarea>
 
         // Every style sets the same keys, so one style never leaves leftovers from another.
         const stylePack = (label, theme, finish, rim, lights, pointer, pointerColor, accent, font, bg, particles, celebration) =>
-            ({ label, set: { theme, finish, rim, lights, pegs: rim !== 'slim', divider: finish === 'flat' ? 4 : 3, pointer, pointerColor, accent, ringColor: accent, font, textMode: 'auto', bg, particles, celebration } });
+            ({ label, set: { theme, finish, rim, lights, pegs: rim !== 'slim', divider: finish === 'flat' ? 4 : 3, pointer, pointerColor, accent, ringColor: accent, font, titleFont: ['bold', 'elegant', 'future'].includes(font) ? 'match' : 'chunky', titleStyle: 'embossed', titleMode: 'auto', textMode: 'auto', bg, particles, celebration } });
         const stylePacks = {
             aurora: stylePack('Aurora', 'aurora', 'glossy', 'dark', true, 'gem', '#ff3d81', '#9af7ff', 'modern', 'midnight', 'dots', 'confetti'),
             casino: stylePack('Casino', 'casino', 'glossy', 'gold', true, 'arrow', '#e01e37', '#ffd45e', 'bold', 'ruby', 'none', 'rain'),
@@ -1219,6 +1244,49 @@ Prize 6</textarea>
         }
         const fontCss = key => fonts[key].css || `"${fonts[key].family}", 'Segoe UI', sans-serif`;
 
+        // Automatic title colors: a pale accent inside, and the strongest dark wheel color around it.
+        function titleColors() {
+            if (config.titleMode === 'custom') return { titleFill: config.titleFill, titleEdge: config.titleEdge };
+            const brightness = hex => { const [r, g, b] = rgb(hex); return (r * 299 + g * 587 + b * 114) / 1000; };
+            let titleFill = mix(config.accent, '#ffffff', 0.25);
+            while (brightness(titleFill) < 200) titleFill = mix(titleFill, '#ffffff', 0.12);
+            const vivid = hex => Math.max(...rgb(hex)) - Math.min(...rgb(hex));
+            const distance = hex => rgb(hex).reduce((sum, v, i) => sum + Math.abs(v - rgb(titleFill)[i]), 0);
+            const richer = hex => { const c = rgb(hex), low = Math.min(...c) * 0.85; return '#' + c.map(v => Math.round(v - low).toString(16).padStart(2, '0')).join(''); };
+            // Bright yellows and limes turn muddy when darkened, so they are skipped.
+            const deep = currentPalette().filter(hex => brightness(hex) < 135 && vivid(hex) > 60);
+            let titleEdge = (deep.length ? deep : [richer(config.accent)]).sort((a, b) => (vivid(b) + 20) * distance(b) - (vivid(a) + 20) * distance(a))[0];
+            while (brightness(titleEdge) > 70) titleEdge = mix(titleEdge, '#000000', 0.12);
+            return { titleFill, titleEdge };
+        }
+
+        function paintTitle() {
+            const title = $('mainTitle'), text = config.title || defaultConfig.title, root = document.documentElement.style;
+            const { titleFill, titleEdge } = titleColors(), depth = mix(titleEdge, '#000000', 0.5);
+            const key = config.titleFont === 'match' ? config.font : config.titleFont;
+            ensureFont(key);
+            root.setProperty('--title-font', fontCss(key));
+            root.setProperty('--title-weight', fonts[key].weight);
+            root.setProperty('--title-fill', titleFill);
+            root.setProperty('--title-edge', titleEdge);
+            const ring = (radius, down, color) => Array.from({ length: 20 }, (_, i) => `${(Math.cos(i * Math.PI / 10) * radius).toFixed(3)}em ${(Math.sin(i * Math.PI / 10) * radius + down).toFixed(3)}em 0 ${color}`);
+            const outline = [...ring(0.035, 0, titleEdge), ...ring(0.075, 0, titleEdge)];
+            root.setProperty('--title-shadow', {
+                embossed: [...outline, ...ring(0.075, 0.035, depth), ...ring(0.075, 0.07, depth), '0 .16em .14em rgba(0,0,0,.55)'],
+                outline, plain: ['0 .05em .12em rgba(0,0,0,.5)']
+            }[config.titleStyle].join(','));
+            title.classList.toggle('embossed', config.titleStyle === 'embossed');
+            title.dataset.text = text;
+            title.firstElementChild.textContent = text;
+            $('bevelShade').setAttribute('flood-color', titleEdge);
+            fitTitleBevel();
+        }
+        // The raised edge follows the size of the letters.
+        function fitTitleBevel() {
+            const size = parseFloat(getComputedStyle($('mainTitle')).fontSize);
+            document.querySelectorAll('[data-bevel]').forEach(el => el.setAttribute('dy', (size * 0.028 * el.dataset.bevel).toFixed(2)));
+        }
+
         function applyDesign() {
             const root = document.documentElement.style;
             ensureFont(config.font);
@@ -1247,7 +1315,7 @@ Prize 6</textarea>
             root.setProperty('--scene', `radial-gradient(ellipse at 50% 25%, ${top}, ${bottom} 78%) ${bottom}`);
             document.body.style.background = `radial-gradient(ellipse at 50% 25%, ${top}, ${bottom} 78%) fixed ${bottom}`;
             document.body.classList.toggle('light-bg', isLight(top));
-            $('mainTitle').innerText = config.title || defaultConfig.title;
+            paintTitle();
             document.querySelector('.subtitle').innerText = config.subtitle;
             // Short titles stay on one line in fullscreen; longer ones wrap to about three large lines.
             const titleLength = config.title.length, longestWord = Math.max(...config.title.split(/\s+/).map(word => word.length));
@@ -1308,7 +1376,7 @@ Prize 6</textarea>
                         return;
                     }
                     if (input.type === 'range') return changeDesign({ [key]: Number(input.value) });
-                    const extra = key === 'textColor' ? { textMode: 'custom' } : (key === 'bg1' || key === 'bg2') ? { bg: 'custom' } : {};
+                    const extra = key === 'textColor' ? { textMode: 'custom' } : (key === 'titleFill' || key === 'titleEdge') ? { ...titleColors(), titleMode: 'custom', [key]: input.value } : (key === 'bg1' || key === 'bg2') ? { bg: 'custom' } : {};
                     changeDesign({ [key]: input.value, ...extra });
                 });
                 input.addEventListener('change', () => { if (input.type === 'number') input.value = config[key]; });
@@ -1368,6 +1436,7 @@ Prize 6</textarea>
             const bright = [...wheelThemes[theme]].sort((a, b) => Math.max(...rgb(b)) - Math.max(...rgb(a)));
             const accent = mix(bright[0], '#ffffff', 0.35);
             changeDesign({
+                titleFont: ['chunky', 'heavy', 'cartoon', 'match'][Math.floor(Math.random() * 4)], titleStyle: 'embossed', titleMode: 'auto',
                 theme, accent, ringColor: accent, pointerColor: bright[1], textMode: 'auto', pegs: Math.random() > 0.3, lights: Math.random() > 0.4,
                 finish: pick('finish'), rim: pick('rim'), pointer: pick('pointer'), font: pick('font'), bg: pick('bg'), particles: pick('particles'), celebration: ['confetti', 'fireworks', 'stars', 'rain'][Math.floor(Math.random() * 4)]
             });
@@ -1949,6 +2018,7 @@ Prize 6</textarea>
                 document.body.prepend(background);
                 document.querySelector('.container').before(heading);
             }
+            fitTitleBevel();
             const button = document.getElementById('fullscreenBtn');
             button.innerHTML = isFullscreen
                 ? '<i class="fa-solid fa-compress"></i><span>Exit fullscreen</span>'
