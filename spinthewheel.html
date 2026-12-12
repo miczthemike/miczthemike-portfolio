@@ -1684,12 +1684,16 @@ Prize 6</textarea>
         // --- Spin Handler ---
         // A lively launch that fades early, plus a steady crawl that keeps slowing until the last moment.
         function planSpin(seconds, extraTurn) {
-            const crawlSlowdown = 5 * Math.PI / 180 * Math.min(1, Math.sqrt(10 / seconds));
+            const degree = Math.PI / 180;
+            const crawlSlowdown = 5 * degree * Math.min(1, Math.sqrt(10 / seconds));
             const crawl = crawlSlowdown * seconds * seconds / 2;
-            // Turns per second at the start: about 1.4 for a 5 second spin and 1.7 for 10 seconds or more.
-            const startSpeed = Math.min(1.5, 0.6 + seconds * 0.1) - 1.25 / seconds - crawlSlowdown * seconds / (4 * Math.PI);
-            const launch = Math.max(0.2, startSpeed) * 2 * Math.PI * seconds / 5 + extraTurn;
-            return { total: launch + crawl, remaining: left => launch * Math.pow(left, 5) + crawl * left * left };
+            // Every spin starts at the same speed, so the first second covers about 250 degrees.
+            // Spins under 5 seconds start faster: they need the distance to stay random.
+            const launchSpeed = Math.max(283 * degree - crawlSlowdown * seconds, 1200 * degree / seconds);
+            // The random extra distance changes how quickly the launch fades, not how fast it starts.
+            const launch = launchSpeed * seconds / 5 + extraTurn;
+            const fade = launchSpeed * seconds / launch;
+            return { total: launch + crawl, remaining: left => launch * Math.pow(left, fade) + crawl * left * left };
         }
 
         spinBtn.addEventListener('click', () => {
