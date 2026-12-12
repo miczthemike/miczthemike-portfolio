@@ -834,10 +834,19 @@
             .design-open .wheel-container { width: min(82vw, 42dvh) !important; }
         }
 
-        /* Fullscreen keeps the title and the moving background */
+        /* Fullscreen: title, moving background, spin button and the largest possible wheel */
+        .exit-fullscreen { display: none; }
+        .wheel-stage:fullscreen .exit-fullscreen, .wheel-stage.fullscreen-fallback .exit-fullscreen {
+            display: grid; place-items: center; position: fixed; top: 12px; right: 12px; z-index: 5; width: 44px; height: 44px;
+            border: 1px solid rgba(255,255,255,.25); border-radius: 12px; background: rgba(10,16,30,.55); color: #fff; font-size: 1.05rem; opacity: .5; cursor: pointer;
+        }
+        .wheel-stage:fullscreen .exit-fullscreen:hover, .wheel-stage.fullscreen-fallback .exit-fullscreen:hover, .wheel-stage:fullscreen .exit-fullscreen:focus-visible, .wheel-stage.fullscreen-fallback .exit-fullscreen:focus-visible { opacity: 1; }
+        .wheel-stage:fullscreen .menu-row, .wheel-stage.fullscreen-fallback .menu-row, .wheel-stage:fullscreen .wheel-help, .wheel-stage.fullscreen-fallback .wheel-help, .wheel-stage:fullscreen #entryCount, .wheel-stage.fullscreen-fallback #entryCount { display: none; }
+        .wheel-stage:fullscreen .wheel-meta, .wheel-stage.fullscreen-fallback .wheel-meta { margin: 0; }
         .wheel-stage > .header { display: block; margin: 0; max-width: 100%; }
-        .wheel-stage > .header .title { margin: 0; line-height: 1.15; text-wrap: balance; font-size: clamp(1.35rem, calc(88vw / (var(--title-length, 10) * .8)), 7.5vh); }
-        .wheel-stage > .header .subtitle { margin: .5vh 0 0; line-height: 1.3; font-size: clamp(.8rem, 2.3vh, 1.6rem); }
+        .wheel-stage > .header .title { margin: 0; line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(1.35rem, calc(var(--title-space) / (var(--title-fit, 10) * .78)), 14vh); }
+        .wheel-stage > .header .subtitle { margin: 1vh 0 0; line-height: 1.35; text-wrap: balance; font-size: clamp(.8rem, 2.6vh, 1.9rem); }
+        .wheel-stage:fullscreen .spin-btn, .wheel-stage.fullscreen-fallback .spin-btn { max-width: 420px; min-height: clamp(54px, 11vh, 110px); font-size: clamp(1.2rem, 3.6vh, 2.4rem); }
         .wheel-stage:fullscreen::before, .wheel-stage.fullscreen-fallback::before {
             content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
             background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
@@ -845,32 +854,17 @@
         }
         @media (orientation: landscape) {
             .wheel-stage:fullscreen, .wheel-stage.fullscreen-fallback {
-                --side: min(30vw, 320px); --panel: 0px;
-                display: grid; grid-template-columns: auto var(--side); align-content: center; justify-items: center;
-                gap: 4.5vh clamp(16px, 4vw, 64px); padding: 2.5vh 3vw;
+                --side: clamp(170px, calc(91vw - 92vh), 40vw); --title-space: var(--side);
+                display: grid; grid-template-columns: auto var(--side); grid-template-rows: 1fr 1fr; justify-content: center; align-content: center; justify-items: center;
+                gap: 5vh 3vw; padding: 4.5vh 3vw 2vh;
             }
-            .wheel-stage > .header { grid-column: 1 / -1; }
-            .wheel-stage:fullscreen .wheel-container, .wheel-stage.fullscreen-fallback .wheel-container {
-                width: min(75vh, calc(100vw - var(--side) - var(--panel) - 12vw));
-            }
-            .wheel-stage:fullscreen .wheel-controls, .wheel-stage.fullscreen-fallback .wheel-controls { width: 100%; }
+            .wheel-stage:fullscreen .wheel-container, .wheel-stage.fullscreen-fallback .wheel-container { grid-column: 1; grid-row: 1 / 3; align-self: center; width: min(92vh, calc(91vw - var(--side))); }
+            .wheel-stage > .header { grid-column: 2; grid-row: 1; align-self: end; }
+            .wheel-stage:fullscreen .wheel-controls, .wheel-stage.fullscreen-fallback .wheel-controls { grid-column: 2; grid-row: 2; align-self: start; width: 100%; }
         }
-        @media (orientation: landscape) and (min-width: 901px) {
-            .design-open .wheel-stage:fullscreen, .design-open .wheel-stage.fullscreen-fallback { --panel: 410px; }
-            .design-open .wheel-stage > .header .title { font-size: min(7.5vh, calc((94vw - 430px) / (var(--title-length, 10) * .8))); }
-        }
-        @media (orientation: landscape) and (max-height: 500px) {
-            .wheel-stage > .header .subtitle { display: none; }
-            .wheel-stage:fullscreen .spin-btn, .wheel-stage.fullscreen-fallback .spin-btn { min-height: 50px; font-size: 1.15rem; }
-            .wheel-stage:fullscreen .wheel-help, .wheel-stage.fullscreen-fallback .wheel-help { display: none; }
-            .wheel-stage:fullscreen .wheel-meta, .wheel-stage.fullscreen-fallback .wheel-meta { margin-top: 4px; }
-            .wheel-stage:fullscreen .menu-row, .wheel-stage.fullscreen-fallback .menu-row { gap: 7px; margin-top: 6px; }
-            .wheel-stage:fullscreen .icon-action, .wheel-stage.fullscreen-fallback .icon-action { height: 40px; font-size: .78rem; }
-        }
-        @media (orientation: portrait) and (max-width: 900px) {
-            .wheel-stage > .header { margin-bottom: 12px; }
-            .design-open .wheel-stage > .header .subtitle { display: none; }
-            .design-open .wheel-stage:fullscreen .wheel-container, .design-open .wheel-stage.fullscreen-fallback .wheel-container { width: min(82vw, 36dvh) !important; }
+        @media (orientation: portrait) {
+            .wheel-stage:fullscreen, .wheel-stage.fullscreen-fallback { --title-space: 88vw; gap: 4vh; padding: 60px 3vw 20px; }
+            .wheel-stage:fullscreen .wheel-container, .wheel-stage.fullscreen-fallback .wheel-container { flex: 0 0 auto; width: min(94vw, 60vh); }
         }
     </style>
 </head>
@@ -917,6 +911,7 @@
                 </div>
                 <p class="wheel-help">Choose a style, resize your logo and edit your entries, then spin to pick a winner. Your wheel is saved on this device.</p>
             </div>
+            <button class="exit-fullscreen" onclick="toggleFullscreen()" title="Exit fullscreen (Esc)" aria-label="Exit fullscreen"><i class="fa-solid fa-compress"></i></button>
             <canvas id="confettiCanvas" aria-hidden="true"></canvas>
             <div id="winnerModal" class="modal winner-modal" role="dialog" aria-modal="true" aria-labelledby="winnerHeaderDisplay">
                 <div class="winner-card">
@@ -1254,7 +1249,9 @@ Prize 6</textarea>
             document.body.classList.toggle('light-bg', isLight(top));
             $('mainTitle').innerText = config.title || defaultConfig.title;
             document.querySelector('.subtitle').innerText = config.subtitle;
-            document.documentElement.style.setProperty('--title-length', Math.max(6, config.title.length));
+            // Short titles stay on one line in fullscreen; longer ones wrap to about three large lines.
+            const titleLength = config.title.length, longestWord = Math.max(...config.title.split(/\s+/).map(word => word.length));
+            document.documentElement.style.setProperty('--title-fit', titleLength <= 12 ? Math.max(6, titleLength) : Math.max(10, longestWord, Math.ceil(titleLength / 3)));
             if (!isSpinning) spinBtn.innerText = config.btnText || defaultConfig.btnText;
             $('winnerHeaderDisplay').innerText = config.winText || defaultConfig.winText;
             soundEnabled = config.sound;
@@ -1944,7 +1941,10 @@ Prize 6</textarea>
             // Fullscreen shows only the stage, so the title and moving background go with it and come back after.
             const background = document.getElementById('particle-bg');
             const heading = document.getElementById('mainTitle').parentElement;
-            if (isFullscreen && heading.parentElement !== stage) stage.prepend(background, heading);
+            if (isFullscreen && heading.parentElement !== stage) {
+                closeModal('settingsModal');
+                stage.prepend(background, heading);
+            }
             else if (!isFullscreen && heading.parentElement === stage) {
                 document.body.prepend(background);
                 document.querySelector('.container').before(heading);
