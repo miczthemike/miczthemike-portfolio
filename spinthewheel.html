@@ -733,6 +733,106 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
+        /* ---------- Design studio ---------- */
+        :root { --accent: #9af7ff; --accent-2: #c8a4ff; --accent-ink: #08111e; --ring: #9af7ff; --logo-size: 18; --logo-zoom: 1; --logo-ring: 4px; --logo-bg: #ffffff; }
+        body { isolation: isolate; }
+        .wheel-container { scroll-margin-top: 26px; }
+        .container { backdrop-filter: none; }
+        .title { background-image: linear-gradient(110deg, #fff 10%, var(--accent) 55%, var(--accent-2) 95%); font-family: var(--wheel-font, 'Segoe UI', sans-serif); }
+        body.light-bg .title { background-image: linear-gradient(110deg, #101828 10%, #344054 95%); }
+        body.light-bg .subtitle { color: #344054; }
+        .spin-btn { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-family: var(--wheel-font, 'Segoe UI', sans-serif); box-shadow: 0 12px 28px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.55); }
+        #wheelCanvas { display: block; border: 0; box-shadow: 0 0 46px color-mix(in srgb, var(--accent) 28%, transparent); }
+        #pointer { transition: transform .05s ease-out; overflow: visible; height: auto; aspect-ratio: 1; }
+        .center-logo {
+            width: calc(var(--logo-size) * 1%); height: calc(var(--logo-size) * 1%);
+            border: var(--logo-ring) solid var(--ring); background: var(--logo-bg);
+            box-shadow: 0 4px 16px rgba(0,0,0,.4); cursor: pointer;
+        }
+        .center-logo.glow { box-shadow: 0 0 26px 4px color-mix(in srgb, var(--ring) 65%, transparent); }
+        .center-logo img { transform: scale(var(--logo-zoom)); object-fit: cover; -webkit-user-drag: none; }
+        .center-logo.fit-contain img { object-fit: contain; }
+        .center-logo.shape-rounded { border-radius: 24%; }
+        .center-logo.shape-square { border-radius: 0; }
+        .center-logo.shape-none { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+        .center-logo.shape-none.glow { box-shadow: none; filter: drop-shadow(0 0 12px var(--ring)); }
+        .center-logo.is-hidden { display: none; }
+        #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 300; }
+        .modal { z-index: 250; }
+        .winner-modal { z-index: 260; }
+        .winner-card {
+            width: min(100%, 520px); max-height: 92dvh; overflow-y: auto; padding: 30px 24px; border-radius: 28px; text-shadow: none;
+            background: linear-gradient(160deg, color-mix(in srgb, var(--win, #3778ff) 34%, #0d1424), #0b1120 70%);
+            border: 2px solid var(--win, #3778ff); box-shadow: 0 0 70px color-mix(in srgb, var(--win, #3778ff) 45%, transparent);
+            animation: winnerPop .45s cubic-bezier(.2,1.5,.4,1);
+        }
+        .winner-card h1 { margin: 10px 0 0; font-size: clamp(1.3rem, 5vw, 1.9rem); overflow-wrap: anywhere; }
+        .winner-card h2 { font-family: var(--wheel-font, 'Segoe UI', sans-serif); font-size: clamp(2rem, 9vw, 3.4rem) !important; color: #fff !important; }
+        .winner-card .spin-btn { margin: 0 auto; }
+        #winnerLogoContainer img { width: 92px; height: 92px; object-fit: contain; border-radius: 18px; }
+        @keyframes winnerPop { from { transform: scale(.7); opacity: 0; } }
+
+        .wheel-stage:fullscreen, .wheel-stage.fullscreen-fallback { background: var(--scene); }
+        body.light-bg .wheel-stage:fullscreen .wheel-meta, body.light-bg .wheel-stage.fullscreen-fallback .wheel-meta, body.light-bg .wheel-stage:fullscreen .wheel-meta strong, body.light-bg .wheel-stage.fullscreen-fallback .wheel-meta strong, body.light-bg .wheel-stage:fullscreen .wheel-help, body.light-bg .wheel-stage.fullscreen-fallback .wheel-help { color: #101828; }
+        body.light-bg .wheel-stage:fullscreen .icon-action, body.light-bg .wheel-stage.fullscreen-fallback .icon-action { background: #16233a; color: #fff; }
+        @media (orientation: landscape) and (min-width: 901px) { .design-open .wheel-stage:fullscreen, .design-open .wheel-stage.fullscreen-fallback { padding-right: 430px; } }
+        .icon-action.play-btn { grid-column: 1 / -1; }
+
+        /* The wheel stays visible while it is being designed */
+        #settingsModal { background: none; backdrop-filter: none; pointer-events: none; justify-content: flex-end; align-items: stretch; padding: 12px; }
+        #settingsModal .modal-content { pointer-events: auto; width: min(400px, 46vw); max-width: none; max-height: none; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+        .studio-head { padding: 16px 18px 0; }
+        .studio-head h2 { margin: 0 0 12px; font-size: 1.3rem; }
+        .studio-tabs { display: flex; gap: 4px; border-bottom: 1px solid rgba(173,197,228,.16); overflow-x: auto; scrollbar-width: none; }
+        .studio-tabs button { flex: 1 0 auto; min-height: 42px; padding: 8px 9px; border: 0; border-bottom: 3px solid transparent; background: none; color: #a7b3ca; font: 600 .86rem 'Segoe UI', sans-serif; cursor: pointer; }
+        .studio-tabs button[aria-selected="true"] { color: #fff; border-color: #9af7ff; }
+        .studio-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px; }
+        .studio-panel input[type="checkbox"] { accent-color: #9af7ff; }
+        .studio-foot { display: flex; gap: 10px; padding: 12px 18px; border-top: 1px solid rgba(173,197,228,.16); }
+        .studio-foot button { flex: 1; min-height: 44px; }
+        .studio-foot .done { background: #9af7ff; color: #08111e; font-weight: 700; border-color: transparent; }
+        .studio-foot .done:hover { background: #c5fbff; }
+        .studio-panel[hidden] { display: none; }
+        .pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+        .pack { padding: 10px 4px 8px; border: 1px solid rgba(173,197,228,.18); border-radius: 14px; background: rgba(255,255,255,.04); color: #dce8f8; font: 600 .78rem 'Segoe UI', sans-serif; cursor: pointer; }
+        .pack i { display: block; width: 58px; height: 58px; margin: 0 auto 7px; border-radius: 50%; border: 4px solid; }
+        .pack:hover, .chip:hover { background: rgba(255,255,255,.11); }
+        .pack[aria-pressed="true"], .chip[aria-pressed="true"] { border-color: #9af7ff; background: rgba(154,247,255,.16); color: #fff; }
+        .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+        .chip { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 12px; border: 1px solid rgba(173,197,228,.2); border-radius: 11px; background: rgba(255,255,255,.04); color: #dce8f8; font: 500 .84rem 'Segoe UI', sans-serif; cursor: pointer; }
+        .chip b { width: 34px; height: 14px; border-radius: 5px; }
+        .chip svg { width: 18px; height: 18px; }
+        .range-label { display: flex; justify-content: space-between; }
+        .range-label output { color: #fff; font-weight: 600; }
+        input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: #9af7ff; cursor: pointer; }
+        input[type="color"] { width: 42px; height: 36px; padding: 2px; border: 1px solid rgba(173,197,228,.3); border-radius: 9px; background: #080f1d; cursor: pointer; }
+        .color-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+        .color-row label { margin: 0; }
+        .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 6px; }
+        .file-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .file-row .secondary-btn { display: inline-flex; align-items: center; min-height: 42px; margin: 0; font-size: .86rem; color: #dce8f8; }
+        .file-row input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; padding: 0; }
+        .file-row input:focus-visible + label { outline: 3px solid #fff; }
+        .danger-btn { width: 100%; min-height: 42px; background: transparent; border: 1px solid #ff6b6b; color: #ff8f8f; border-radius: 12px; cursor: pointer; }
+        .pack:focus-visible, .chip:focus-visible, .secondary-btn:focus-visible, .studio-tabs button:focus-visible, .danger-btn:focus-visible { outline: 3px solid #fff; outline-offset: -2px; }
+
+        @media (orientation: landscape) and (max-width: 900px) {
+            .design-open .wheel-stage { justify-content: flex-start !important; }
+            #settingsModal { padding: 6px; }
+            .studio-head { padding-top: 8px; }
+            .studio-head h2 { margin-bottom: 2px; font-size: 1rem; }
+            .studio-foot { padding: 6px 12px; }
+        }
+        @media (orientation: portrait) and (max-width: 900px) {
+            #settingsModal { align-items: flex-end; padding: 0; }
+            #settingsModal .modal-content { width: 100%; height: 50dvh; border-radius: 22px 22px 0 0; }
+            .studio-head { padding-top: 10px; }
+            .studio-head h2 { margin-bottom: 4px; font-size: 1.1rem; }
+            .studio-foot { padding: 8px 18px; }
+            body.design-open { padding-bottom: 52dvh; }
+            .design-open .wheel-stage:fullscreen, .design-open .wheel-stage.fullscreen-fallback { justify-content: flex-start; }
+            .design-open .wheel-container { width: min(82vw, 42dvh) !important; }
+        }
     </style>
 </head>
 <body>
@@ -756,12 +856,10 @@
     <div class="container">
         <div class="wheel-stage" id="wheelStage">
             <div class="wheel-container">
-                <svg id="pointer" viewBox="0 0 100 100">
-                    <path d="M50 100 L10 20 L90 20 Z" fill="gold" stroke="white" stroke-width="2"/>
-                </svg>
-                <canvas id="wheelCanvas" width="800" height="800" role="img" aria-label="Prize wheel"></canvas>
-                <div class="center-logo">
-                    <img id="logoImg" src="miczthemike.ico" alt="Wheel center logo">
+                <svg id="pointer" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                <canvas id="wheelCanvas" width="1200" height="1200" role="img" aria-label="Prize wheel"></canvas>
+                <div class="center-logo" title="Click to spin">
+                    <img id="logoImg" src="micz-corner-wheel-logo.webp" alt="Wheel center logo">
                 </div>
             </div>
 
@@ -771,15 +869,16 @@
 
                 <div class="menu-row">
                     <button class="icon-btn icon-action" onclick="openModal('namesModal')" title="Customize wheel"><i class="fa-solid fa-list-check"></i><span>Entries</span></button>
-                    <button class="icon-btn icon-action" onclick="openModal('settingsModal')" title="Wheel settings"><i class="fa-solid fa-sliders"></i><span>Design</span></button>
+                    <button class="icon-btn icon-action" onclick="openModal('settingsModal')" title="Open the design studio"><i class="fa-solid fa-sliders"></i><span>Design</span></button>
                     <button class="icon-btn icon-action" id="soundToggleBtn" onclick="toggleSound()" title="Toggle sound" aria-label="Toggle sound">🔊<span>Sound</span></button>
                     <button class="icon-btn icon-action fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="Enter fullscreen" aria-label="Enter fullscreen"><i class="fa-solid fa-expand"></i><span>Fullscreen</span></button>
                     <a href="https://play.google.com/store/apps/details?id=com.miczthemike.spinthewheel&amp;pcampaignid=web_share" target="_blank" rel="noopener" class="icon-btn icon-action play-btn" title="Install Spin the Wheel on Google Play" aria-label="Get the Android app">
-                        <i class="fa-brands fa-google-play"></i>
+                        <i class="fa-brands fa-google-play"></i><span>Android app</span>
                     </a>
                 </div>
-                <p class="wheel-help">Customize your entries and colors, then spin to pick a winner. Your wheel is saved on this device.</p>
+                <p class="wheel-help">Choose a style, resize your logo and edit your entries, then spin to pick a winner. Your wheel is saved on this device.</p>
             </div>
+            <canvas id="confettiCanvas" aria-hidden="true"></canvas>
             <div id="winnerModal" class="modal winner-modal" role="dialog" aria-modal="true" aria-labelledby="winnerHeaderDisplay">
                 <div class="winner-card">
                     <div id="winnerLogoContainer"></div>
@@ -840,63 +939,98 @@ Prize 6</textarea>
         </div>
     </div>
 
-    <!-- Settings Modal -->
-    <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <!-- Design studio -->
+    <div id="settingsModal" class="modal" role="dialog" aria-labelledby="settingsModalTitle">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('settingsModal')" aria-label="Close design settings">&times;</button>
-            <h2 id="settingsModalTitle">Wheel design</h2>
-            <div class="form-group">
-                <label for="themeSelect">Color theme</label>
-                <select id="themeSelect">
-                    <option value="aurora">Aurora</option>
-                    <option value="sunset">Sunset</option>
-                    <option value="ocean">Ocean</option>
-                    <option value="candy">Candy</option>
-                    <option value="classic">Classic</option>
-                </select>
+            <div class="studio-head">
+                <button class="close-btn" onclick="closeModal('settingsModal')" aria-label="Close design studio">&times;</button>
+                <h2 id="settingsModalTitle">Design studio</h2>
+                <div class="studio-tabs" role="tablist" aria-label="Design sections">
+                    <button role="tab" data-tab="styles">Styles</button>
+                    <button role="tab" data-tab="wheel">Wheel</button>
+                    <button role="tab" data-tab="logo">Logo</button>
+                    <button role="tab" data-tab="text">Text</button>
+                    <button role="tab" data-tab="scene">Scene</button>
+                    <button role="tab" data-tab="spin">Spin</button>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="titleEdit">Main Title</label>
-                <input type="text" id="titleEdit" value="SPIN & WIN" maxlength="40">
-            </div>
-            <div class="form-group">
-                <label for="btnEdit">Spin Button Text</label>
-                <input type="text" id="btnEdit" value="SPIN NOW" maxlength="24">
-            </div>
-            <div class="form-group">
-                <label for="durationEdit">Duration (seconds)</label>
-                <input type="number" id="durationEdit" value="5" min="1" max="120" step="0.5">
-            </div>
-            <div class="form-group">
-                <label for="logoUpload">Custom Center Logo</label>
-                <input type="file" id="logoUpload" accept="image/*" onchange="handleLogo(event)">
-            </div>
-            <div class="form-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="raffleMode">
-                    <span>Raffle Mode (Allow removing winner)</span>
-                </label>
-            </div>
-            <div class="form-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="soundFxToggle" checked>
-                    <span>Enable Sound Effects</span>
-                </label>
-            </div>
-            <button class="spin-btn" style="width:100%;" onclick="saveSettings()">Save Changes</button>
-            <button style="width:100%; margin-top:10px; background:transparent; border:1px solid #ff4444; color:#ff4444; padding:8px; border-radius:25px; cursor:pointer;" onclick="resetDefaults()">Reset to Defaults</button>
-            <div class="form-group" style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.12);">
-                <label style="margin-bottom: 8px; font-weight: 600; color: #e2e8f0;">Official Android App</label>
-                <a href="https://play.google.com/store/apps/details?id=com.miczthemike.spinthewheel&amp;pcampaignid=web_share" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); padding: 10px 16px; border-radius: 12px; color: #ffffff; text-decoration: none; transition: 0.2s;">
-                    <i class="fa-brands fa-google-play" style="font-size: 1.8rem; color: #34d399;"></i>
-                    <div>
-                        <div style="font-size: 0.72rem; text-transform: uppercase; opacity: 0.8; letter-spacing: 0.5px;">Get it on</div>
-                        <div style="font-size: 1.05rem; font-weight: bold; color: #fff;">Google Play</div>
+            <div class="studio-body">
+                <section class="studio-panel" data-panel="styles">
+                    <div class="pack-grid" id="packGrid"></div>
+                    <p class="field-hint">A style changes the whole look. Your entries, logo picture and text stay the same.</p>
+                    <button class="secondary-btn" type="button" style="width:100%; min-height:44px; margin-top:14px;" onclick="surpriseMe()">🎲 Surprise me</button>
+                </section>
+
+                <section class="studio-panel" data-panel="wheel" hidden>
+                    <div class="form-group"><label>Color theme</label><div class="chips" data-chips="theme"></div></div>
+                    <div class="form-group"><label>Slice colors</label><div class="swatches" id="swatches"></div></div>
+                    <div class="form-group"><label>Slice finish</label><div class="chips" data-chips="finish"></div></div>
+                    <div class="form-group"><label>Rim</label><div class="chips" data-chips="rim"></div></div>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="lights"><span>Show lights around the rim</span></label></div>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="pegs"><span>Show pegs between slices</span></label></div>
+                    <div class="form-group"><label class="range-label" for="r-divider"><span>Line between slices</span><output></output></label><input type="range" id="r-divider" data-key="divider" data-unit=" px"></div>
+                    <div class="form-group"><label>Pointer</label><div class="chips" data-chips="pointer"></div></div>
+                    <div class="form-group"><label class="range-label" for="r-pointer"><span>Pointer size</span><output></output></label><input type="range" id="r-pointer" data-key="pointerSize" data-unit="%"></div>
+                    <div class="color-row"><label for="c-pointer">Pointer color</label><input type="color" id="c-pointer" data-key="pointerColor"></div>
+                    <div class="color-row"><label for="c-accent">Accent color (title, button, glow)</label><input type="color" id="c-accent" data-key="accent"></div>
+                </section>
+
+                <section class="studio-panel" data-panel="logo" hidden>
+                    <div class="form-group">
+                        <label>Center picture</label>
+                        <div class="file-row">
+                            <input type="file" id="logoUpload" accept="image/*" onchange="handleLogo(event)">
+                            <label class="secondary-btn" for="logoUpload">Choose picture</label>
+                            <button class="secondary-btn" type="button" onclick="removeLogo()">Use default</button>
+                        </div>
+                        <p class="field-hint" id="logoStatus" role="status"></p>
                     </div>
-                </a>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="logoShow"><span>Show center logo</span></label></div>
+                    <div class="form-group"><label class="range-label" for="r-logo"><span>Logo size</span><output></output></label><input type="range" id="r-logo" data-key="logoSize" data-unit="%"></div>
+                    <div class="form-group"><label class="range-label" for="r-zoom"><span>Zoom picture inside the frame</span><output></output></label><input type="range" id="r-zoom" data-key="logoZoom" data-unit="%"></div>
+                    <div class="form-group"><label>Frame</label><div class="chips" data-chips="logoShape"></div></div>
+                    <div class="form-group"><label>Picture fit</label><div class="chips" data-chips="logoFit"></div></div>
+                    <div class="form-group"><label class="range-label" for="r-ring"><span>Border thickness</span><output></output></label><input type="range" id="r-ring" data-key="logoRing" data-unit=" px"></div>
+                    <div class="color-row"><label for="c-ring">Border color</label><input type="color" id="c-ring" data-key="ringColor"></div>
+                    <div class="color-row"><label for="c-logobg">Background behind the logo</label><input type="color" id="c-logobg" data-key="logoBg"></div>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="logoGlow"><span>Glow around the logo</span></label></div>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="logoSpin"><span>Turn the logo with the wheel</span></label></div>
+                </section>
+
+                <section class="studio-panel" data-panel="text" hidden>
+                    <div class="form-group"><label for="t-title">Main title</label><input type="text" id="t-title" data-key="title" maxlength="40"></div>
+                    <div class="form-group"><label for="t-sub">Subtitle</label><input type="text" id="t-sub" data-key="subtitle" maxlength="70"></div>
+                    <div class="form-group"><label for="t-btn">Spin button text</label><input type="text" id="t-btn" data-key="btnText" maxlength="24"></div>
+                    <div class="form-group"><label for="t-win">Winner message</label><input type="text" id="t-win" data-key="winText" maxlength="40"></div>
+                    <div class="form-group"><label>Font</label><div class="chips" data-chips="font"></div></div>
+                    <div class="form-group"><label class="range-label" for="r-text"><span>Entry text size</span><output></output></label><input type="range" id="r-text" data-key="textSize" data-unit="%"></div>
+                    <div class="form-group"><label>Entry text color</label><div class="chips" data-chips="textMode"></div></div>
+                    <div class="color-row"><label for="c-text">Custom text color</label><input type="color" id="c-text" data-key="textColor"></div>
+                </section>
+
+                <section class="studio-panel" data-panel="scene" hidden>
+                    <div class="form-group"><label>Page background</label><div class="chips" data-chips="bg"></div></div>
+                    <div class="color-row"><label for="c-bg1">Custom background, top</label><input type="color" id="c-bg1" data-key="bg1"></div>
+                    <div class="color-row"><label for="c-bg2">Custom background, bottom</label><input type="color" id="c-bg2" data-key="bg2"></div>
+                    <div class="form-group"><label>Moving background</label><div class="chips" data-chips="particles"></div></div>
+                    <div class="form-group"><label>Winner celebration</label><div class="chips" data-chips="celebration"></div></div>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="winLogo"><span>Show my logo on the winner screen</span></label></div>
+                </section>
+
+                <section class="studio-panel" data-panel="spin" hidden>
+                    <div class="form-group"><label for="durationEdit">Spin time in seconds (1 to 120)</label><input type="number" id="durationEdit" data-key="duration" min="1" max="120" step="0.5"></div>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="raffle"><span>Raffle mode (lets you remove each winner)</span></label></div>
+                    <div class="form-group"><label class="checkbox-label"><input type="checkbox" data-key="sound"><span>Sound effects</span></label></div>
+                    <button class="danger-btn" type="button" onclick="resetDefaults()">Reset design and entries</button>
+                    <p class="field-hint" style="margin-top:18px;">
+                        <a href="https://play.google.com/store/apps/details?id=com.miczthemike.spinthewheel&amp;pcampaignid=web_share" target="_blank" rel="noopener" style="color:#34d399;">Get the Android app on Google Play</a> &bull;
+                        <a href="privacy.html" target="_blank" style="color:#cbd5e1;">Privacy policy</a>
+                    </p>
+                </section>
             </div>
-            <div style="text-align: center; margin-top: 10px;">
-                <a href="privacy.html" target="_blank" style="color: #94a3b8; font-size: 0.8rem; text-decoration: underline;">App Privacy Policy</a>
+            <div class="studio-foot">
+                <button class="secondary-btn" type="button" onclick="undoDesign()">Undo changes</button>
+                <button class="secondary-btn done" type="button" onclick="closeModal('settingsModal')">Done</button>
             </div>
         </div>
     </div>
@@ -916,6 +1050,7 @@ Prize 6</textarea>
         let currentRotation = 0;
         let isSpinning = false;
         let lastWinner = "";
+        let lastWinnerIndex = -1;
         let audioCtx = null;
         let soundEnabled = true;
         const MAX_ENTRIES = 100;
@@ -923,24 +1058,291 @@ Prize 6</textarea>
         const MAX_SPIN_DURATION_SECONDS = 120;
         const defaultNames = ["Prize 1", "Prize 2", "Prize 3", "Prize 4", "Prize 5", "Prize 6"];
 
-        // Settings config
-        let config = {
-            duration: 5,
-            title: "SPIN & WIN",
-            btnText: "SPIN NOW",
-            raffle: false,
-            sound: true,
-            logoData: "",
-            theme: "aurora"
-        };
-
+        // --- Design options ---
         const wheelThemes = {
             aurora: ["#00d9c5", "#3778ff", "#9b5cff", "#ed4fa3", "#ff8c56", "#ffd166"],
             sunset: ["#ff595e", "#ff924c", "#ffca3a", "#f15bb5", "#9b5de5", "#5a4fcf"],
             ocean: ["#00b4d8", "#0077b6", "#48cae4", "#4361ee", "#4cc9f0", "#4895ef"],
             candy: ["#ff70a6", "#ff9770", "#ffd670", "#e9ff70", "#70d6ff", "#c77dff"],
-            classic: ["#ef476f", "#ffd166", "#06d6a0", "#118ab2", "#8e5cff", "#ff8c42"]
+            classic: ["#ef476f", "#ffd166", "#06d6a0", "#118ab2", "#8e5cff", "#ff8c42"],
+            casino: ["#b3001b", "#14110f", "#d4a017", "#14110f"],
+            luxury: ["#1c1c22", "#c9a24b", "#2b2b33", "#8c6d2c"],
+            neon: ["#ff2bd6", "#1b1036", "#00f0ff", "#2a1458", "#b6ff00", "#1b1036"],
+            forest: ["#2d6a4f", "#95d5b2", "#40916c", "#d8b25c", "#1b4332", "#74c69d"],
+            christmas: ["#c1121f", "#f8f4e8", "#1b7a3d", "#f2c14e"],
+            love: ["#ff4d6d", "#ffd6e0", "#c9184a", "#ff8fa3"],
+            pastel: ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#bdb2ff"],
+            corporate: ["#0b3c78", "#e8eef6", "#1f6fc2", "#9fb8d6"]
         };
+        const themeNames = { love: 'Sweetheart' };
+        const titleCase = s => s[0].toUpperCase() + s.slice(1);
+        const fonts = {
+            modern: { label: 'Modern', css: "'Segoe UI', Roboto, sans-serif", weight: 700 },
+            rounded: { label: 'Rounded', family: 'Fredoka', weight: 600 },
+            bold: { label: 'Poster', family: 'Bebas Neue', weight: 400 },
+            elegant: { label: 'Elegant', family: 'Playfair Display', weight: 700 },
+            script: { label: 'Script', family: 'Pacifico', weight: 400 },
+            future: { label: 'Futuristic', family: 'Orbitron', weight: 700 }
+        };
+        const pointerShapes = {
+            gem: '<path d="M22 8H78L94 36 50 100 6 36Z" fill="currentColor"/><path d="M22 8 34 36 50 100 6 36Z" fill="#fff" opacity=".32"/><path d="M34 36H66L50 100Z" fill="#fff" opacity=".14"/><path d="M78 8 66 36 50 100 94 36Z" fill="#000" opacity=".2"/><path d="M22 8H78L94 36 50 100 6 36Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>',
+            arrow: '<path d="M50 100 10 14H90Z" fill="currentColor" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M50 92 50 18H84Z" fill="#000" opacity=".16"/>',
+            pin: '<path d="M50 100C24 66 12 52 12 36A38 34 0 0 1 88 36C88 52 76 66 50 100Z" fill="currentColor" stroke="#fff" stroke-width="5"/><circle cx="50" cy="36" r="14" fill="#fff"/>',
+            needle: '<path d="M50 100 32 22Q50 -8 68 22Z" fill="currentColor" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="22" r="7" fill="#fff"/>',
+            heart: '<path d="M50 100C14 66 4 48 8 28 12 8 38 4 50 26 62 4 88 8 92 28 96 48 86 66 50 100Z" fill="currentColor" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'
+        };
+        const backgrounds = {
+            midnight: ['#0c3350', '#070b18'], royal: ['#3b1a78', '#0d0722'], ruby: ['#6b0f1a', '#16040a'], emerald: ['#0f5a41', '#04150f'],
+            sunset: ['#8a2f5c', '#1c0f33'], black: ['#1d1d22', '#050506'], rose: ['#8f2d56', '#250a1c'], sky: ['#bfe3ff', '#f4f9ff']
+        };
+        const options = {
+            theme: Object.fromEntries(Object.keys(wheelThemes).map(k => [k, themeNames[k] || titleCase(k)])),
+            finish: { glossy: 'Glossy', gradient: 'Gradient', metallic: 'Metallic', layered: 'Layered', flat: 'Flat' },
+            rim: { dark: 'Dark', gold: 'Gold', silver: 'Silver', candy: 'Candy stripe', neon: 'Neon', slim: 'Slim' },
+            pointer: { gem: 'Gem', arrow: 'Arrow', pin: 'Pin', needle: 'Needle', heart: 'Heart' },
+            logoShape: { circle: 'Circle', rounded: 'Rounded', square: 'Square', none: 'No frame' },
+            logoFit: { cover: 'Fill the frame', contain: 'Show whole picture' },
+            font: Object.fromEntries(Object.entries(fonts).map(([k, f]) => [k, f.label])),
+            textMode: { auto: 'Automatic', white: 'White', dark: 'Dark', custom: 'Custom' },
+            bg: { ...Object.fromEntries(Object.keys(backgrounds).map(k => [k, titleCase(k)])), custom: 'Custom' },
+            particles: { dots: 'Dots', stars: 'Stars', snow: 'Snow', bubbles: 'Bubbles', confetti: 'Confetti', none: 'None' },
+            celebration: { confetti: 'Confetti', fireworks: 'Fireworks', stars: 'Gold stars', rain: 'Confetti rain', none: 'None' }
+        };
+        const ranges = { divider: [0, 10, 1], pointerSize: [8, 18, 1], logoSize: [8, 55, 1], logoZoom: [50, 250, 5], logoRing: [0, 16, 1], textSize: [60, 160, 5], duration: [1, MAX_SPIN_DURATION_SECONDS, 0.5] };
+        const textLimits = { title: 40, subtitle: 70, btnText: 24, winText: 40 };
+        const colorKeys = ['pointerColor', 'accent', 'ringColor', 'logoBg', 'textColor', 'bg1', 'bg2'];
+
+        const defaultConfig = {
+            duration: 5, title: "SPIN & WIN", subtitle: "Make a choice. Leave it to chance.", btnText: "SPIN NOW", winText: "🎉 YOU WON!",
+            raffle: false, sound: true, logoData: "",
+            theme: "aurora", customColors: [], finish: "glossy", rim: "dark", lights: true, pegs: true, divider: 3,
+            pointer: "gem", pointerSize: 12, pointerColor: "#ff3d81", accent: "#9af7ff",
+            logoShow: true, logoSize: 18, logoZoom: 100, logoShape: "circle", logoFit: "cover", logoRing: 4, ringColor: "#9af7ff", logoBg: "#ffffff", logoGlow: true, logoSpin: false,
+            font: "modern", textSize: 100, textMode: "auto", textColor: "#ffffff",
+            bg: "midnight", bg1: "#0c3350", bg2: "#070b18", particles: "dots", celebration: "confetti", winLogo: false
+        };
+        let config = { ...defaultConfig };
+
+        // Every style sets the same keys, so one style never leaves leftovers from another.
+        const stylePack = (label, theme, finish, rim, lights, pointer, pointerColor, accent, font, bg, particles, celebration) =>
+            ({ label, set: { theme, finish, rim, lights, pegs: rim !== 'slim', divider: finish === 'flat' ? 4 : 3, pointer, pointerColor, accent, ringColor: accent, font, textMode: 'auto', bg, particles, celebration } });
+        const stylePacks = {
+            aurora: stylePack('Aurora', 'aurora', 'glossy', 'dark', true, 'gem', '#ff3d81', '#9af7ff', 'modern', 'midnight', 'dots', 'confetti'),
+            casino: stylePack('Casino', 'casino', 'glossy', 'gold', true, 'arrow', '#e01e37', '#ffd45e', 'bold', 'ruby', 'none', 'rain'),
+            neon: stylePack('Neon night', 'neon', 'gradient', 'neon', false, 'needle', '#b6ff00', '#00f0ff', 'future', 'black', 'stars', 'fireworks'),
+            luxury: stylePack('Luxury', 'luxury', 'metallic', 'gold', false, 'gem', '#f1d58a', '#f1d58a', 'elegant', 'black', 'stars', 'stars'),
+            candy: stylePack('Candy pop', 'candy', 'glossy', 'candy', false, 'pin', '#ff4f9a', '#ffb3d6', 'rounded', 'rose', 'bubbles', 'confetti'),
+            christmas: stylePack('Christmas', 'christmas', 'gradient', 'gold', true, 'arrow', '#1b9a4a', '#ffe08a', 'script', 'emerald', 'snow', 'rain'),
+            love: stylePack('Sweetheart', 'love', 'gradient', 'silver', false, 'heart', '#ff2e63', '#ffb3c6', 'script', 'rose', 'bubbles', 'confetti'),
+            party: stylePack('Party', 'classic', 'layered', 'dark', true, 'pin', '#ffd166', '#ffd166', 'rounded', 'royal', 'confetti', 'fireworks'),
+            corporate: stylePack('Corporate', 'corporate', 'flat', 'slim', false, 'arrow', '#1f6fc2', '#2f86e0', 'modern', 'sky', 'none', 'confetti')
+        };
+
+        // --- Color helpers ---
+        const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+        const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+        const isLight = hex => { const [r, g, b] = rgb(hex); return (r * 299 + g * 587 + b * 114) / 1000 > 150; };
+        const isHex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+        const currentPalette = () => config.theme === 'custom' ? config.customColors : wheelThemes[config.theme];
+        function sliceColor(i, total) {
+            const p = currentPalette();
+            // Avoid the same color on both sides where the wheel closes.
+            if (total > 1 && i === total - 1 && i % p.length === 0) return p.length > 2 ? p[1] : mix(p[0], p[1], 0.5);
+            return p[i % p.length];
+        }
+
+        function cleanConfig(saved) {
+            const c = { ...defaultConfig };
+            if (!saved || typeof saved !== 'object') return c;
+            const colors = Array.isArray(saved.customColors) ? saved.customColors.filter(isHex).slice(0, 10) : [];
+            c.customColors = colors;
+            for (const key of Object.keys(defaultConfig)) {
+                const v = saved[key];
+                if (v === undefined || key === 'customColors') continue;
+                if (options[key]) { if (Object.hasOwn(options[key], v) || (key === 'theme' && v === 'custom' && colors.length > 1)) c[key] = v; }
+                else if (ranges[key]) { if (Number.isFinite(Number(v)) && v !== '') c[key] = Math.max(ranges[key][0], Math.min(ranges[key][1], Number(v))); }
+                else if (textLimits[key]) { if (typeof v === 'string') c[key] = v.slice(0, textLimits[key]); }
+                else if (colorKeys.includes(key)) { if (isHex(v)) c[key] = v; }
+                else if (key === 'logoData') { if (typeof v === 'string' && v.startsWith('data:image/')) c[key] = v; }
+                else if (typeof v === 'boolean') c[key] = v;
+            }
+            return c;
+        }
+
+        // --- Apply the design to the page ---
+        const $ = id => document.getElementById(id);
+        const loadedFonts = new Set(['modern']);
+        function ensureFont(key) {
+            if (loadedFonts.has(key)) return;
+            loadedFonts.add(key);
+            const f = fonts[key];
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = `https://fonts.googleapis.com/css2?family=${f.family.replace(/ /g, '+')}:wght@${f.weight}&display=swap`;
+            link.onload = () => document.fonts.load(`${f.weight} 40px "${f.family}"`).then(() => requestDraw(true)).catch(() => {});
+            link.onerror = () => loadedFonts.delete(key);
+            document.head.appendChild(link);
+        }
+        const fontCss = key => fonts[key].css || `"${fonts[key].family}", 'Segoe UI', sans-serif`;
+
+        function applyDesign() {
+            const root = document.documentElement.style;
+            ensureFont(config.font);
+            root.setProperty('--wheel-font', fontCss(config.font));
+            root.setProperty('--accent', config.accent);
+            root.setProperty('--primary-color', config.accent);
+            root.setProperty('--accent-2', mix(config.accent, currentPalette()[2 % currentPalette().length], 0.35));
+            root.setProperty('--accent-ink', isLight(config.accent) ? '#08111e' : '#ffffff');
+            root.setProperty('--ring', config.ringColor);
+            root.setProperty('--logo-size', config.logoSize);
+            root.setProperty('--logo-zoom', config.logoZoom / 100);
+            root.setProperty('--logo-ring', config.logoRing + 'px');
+            root.setProperty('--logo-bg', config.logoBg);
+
+            const logo = document.querySelector('.center-logo');
+            logo.className = `center-logo shape-${config.logoShape} fit-${config.logoFit}${config.logoGlow ? ' glow' : ''}${config.logoShow ? '' : ' is-hidden'}`;
+            const src = config.logoData || 'micz-corner-wheel-logo.webp';
+            if ($('logoImg').getAttribute('src') !== src) $('logoImg').src = src;
+
+            pointerEl.innerHTML = pointerShapes[config.pointer];
+            pointerEl.style.color = config.pointerColor;
+            pointerEl.style.width = config.pointerSize + '%';
+            pointerEl.style.top = (7.5 - config.pointerSize) + '%'; // the tip always reaches past the rim
+
+            const [top, bottom] = config.bg === 'custom' ? [config.bg1, config.bg2] : backgrounds[config.bg];
+            root.setProperty('--scene', `radial-gradient(ellipse at 50% 25%, ${top}, ${bottom} 78%) ${bottom}`);
+            document.body.style.background = `radial-gradient(ellipse at 50% 25%, ${top}, ${bottom} 78%) fixed ${bottom}`;
+            document.body.classList.toggle('light-bg', isLight(top));
+            $('mainTitle').innerText = config.title || defaultConfig.title;
+            document.querySelector('.subtitle').innerText = config.subtitle;
+            if (!isSpinning) spinBtn.innerText = config.btnText || defaultConfig.btnText;
+            $('winnerHeaderDisplay').innerText = config.winText || defaultConfig.winText;
+            soundEnabled = config.sound;
+            updateSoundIcon();
+            setParticles();
+            startLights();
+            requestDraw(true);
+        }
+
+        // --- Design studio controls ---
+        let saveTimer = 0;
+        function changeDesign(changes) {
+            Object.assign(config, changes);
+            applyDesign();
+            syncStudio();
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(saveState, 250);
+        }
+        window.addEventListener('pagehide', () => { if (saveTimer) saveState(); });
+
+        function buildStudio() {
+            for (const [key, pack] of Object.entries(stylePacks)) {
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'pack'; b.dataset.pack = key;
+                const colors = wheelThemes[pack.set.theme], step = 100 / 6;
+                const stops = Array.from({ length: 6 }, (_, i) => `${colors[i % colors.length]} ${i * step}% ${(i + 1) * step}%`).join(',');
+                b.innerHTML = `<i style="background:conic-gradient(${stops});border-color:${pack.set.accent}"></i>${pack.label}`;
+                b.onclick = () => changeDesign({ ...pack.set });
+                $('packGrid').appendChild(b);
+            }
+            document.querySelectorAll('[data-chips]').forEach(box => {
+                const key = box.dataset.chips;
+                box.setAttribute('role', 'group');
+                box.setAttribute('aria-label', box.previousElementSibling.textContent);
+                for (const [value, label] of Object.entries(options[key])) {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'chip'; b.dataset.value = value;
+                    if (key === 'theme') b.innerHTML = `<b style="background:linear-gradient(90deg,${wheelThemes[value].join(',')})"></b>`;
+                    if (key === 'bg' && value !== 'custom') b.innerHTML = `<b style="background:linear-gradient(90deg,${backgrounds[value].join(',')})"></b>`;
+                    if (key === 'pointer') b.innerHTML = `<svg viewBox="-4 -4 108 108" aria-hidden="true">${pointerShapes[value]}</svg>`;
+                    b.append(label);
+                    b.onclick = () => changeDesign({ [key]: value });
+                    box.appendChild(b);
+                }
+            });
+            document.querySelectorAll('#settingsModal [data-key]').forEach(input => {
+                const key = input.dataset.key;
+                if (input.type === 'range') [input.min, input.max, input.step] = ranges[key];
+                input.addEventListener('input', () => {
+                    if (input.type === 'checkbox') return changeDesign({ [key]: input.checked });
+                    if (input.type === 'number') {
+                        const n = parseFloat(input.value);
+                        if (n >= ranges[key][0] && n <= ranges[key][1]) changeDesign({ [key]: n });
+                        return;
+                    }
+                    if (input.type === 'range') return changeDesign({ [key]: Number(input.value) });
+                    const extra = key === 'textColor' ? { textMode: 'custom' } : (key === 'bg1' || key === 'bg2') ? { bg: 'custom' } : {};
+                    changeDesign({ [key]: input.value, ...extra });
+                });
+                input.addEventListener('change', () => { if (input.type === 'number') input.value = config[key]; });
+            });
+            const tabs = [...document.querySelectorAll('.studio-tabs button')];
+            const showTab = tab => {
+                tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+                document.querySelectorAll('.studio-panel').forEach(p => { p.hidden = p.dataset.panel !== tab.dataset.tab; });
+                document.querySelector('.studio-body').scrollTop = 0;
+            };
+            document.querySelectorAll('.studio-panel').forEach(p => p.setAttribute('role', 'tabpanel'));
+            tabs.forEach((tab, i) => {
+                tab.onclick = () => showTab(tab);
+                tab.onkeydown = e => {
+                    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+                    if (d) { const next = tabs[(i + d + tabs.length) % tabs.length]; showTab(next); next.focus(); }
+                };
+            });
+            showTab(tabs[0]);
+        }
+
+        function syncStudio() {
+            document.querySelectorAll('[data-chips]').forEach(box => [...box.children].forEach(b => b.setAttribute('aria-pressed', config[box.dataset.chips] === b.dataset.value)));
+            document.querySelectorAll('.pack').forEach(b => b.setAttribute('aria-pressed', Object.entries(stylePacks[b.dataset.pack].set).every(([k, v]) => config[k] === v)));
+            document.querySelectorAll('#settingsModal [data-key]').forEach(input => {
+                const v = config[input.dataset.key];
+                if (input.type === 'checkbox') input.checked = v;
+                else if (input !== document.activeElement || input.type === 'range' || input.type === 'color') input.value = v;
+                if (input.type === 'range') input.previousElementSibling.querySelector('output').textContent = v + input.dataset.unit;
+            });
+            const palette = currentPalette(), box = $('swatches');
+            let inputs = [...box.querySelectorAll('input')];
+            if (inputs.length !== palette.length) {
+                box.innerHTML = '';
+                inputs = palette.map((_, i) => {
+                    const input = document.createElement('input');
+                    input.type = 'color';
+                    input.setAttribute('aria-label', `Slice color ${i + 1}`);
+                    input.oninput = () => { const c = [...currentPalette()]; c[i] = input.value; changeDesign({ theme: 'custom', customColors: c }); };
+                    box.appendChild(input);
+                    return input;
+                });
+                const tool = (text, label, disabled, fn) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'secondary-btn'; b.textContent = text; b.disabled = disabled;
+                    b.setAttribute('aria-label', label); b.onclick = fn; box.appendChild(b);
+                };
+                tool('−', 'Remove the last color', palette.length <= 2, () => changeDesign({ theme: 'custom', customColors: currentPalette().slice(0, -1) }));
+                tool('+', 'Add a color', palette.length >= 10, () => changeDesign({ theme: 'custom', customColors: [...currentPalette(), '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')] }));
+            }
+            inputs.forEach((input, i) => { input.value = palette[i]; });
+        }
+
+        function surpriseMe() {
+            const pick = key => { const keys = Object.keys(options[key]).filter(k => k !== 'custom'); return keys[Math.floor(Math.random() * keys.length)]; };
+            const theme = pick('theme');
+            const bright = [...wheelThemes[theme]].sort((a, b) => Math.max(...rgb(b)) - Math.max(...rgb(a)));
+            const accent = mix(bright[0], '#ffffff', 0.35);
+            changeDesign({
+                theme, accent, ringColor: accent, pointerColor: bright[1], textMode: 'auto', pegs: Math.random() > 0.3, lights: Math.random() > 0.4,
+                finish: pick('finish'), rim: pick('rim'), pointer: pick('pointer'), font: pick('font'), bg: pick('bg'), particles: pick('particles'), celebration: ['confetti', 'fireworks', 'stars', 'rain'][Math.floor(Math.random() * 4)]
+            });
+        }
+
+        let designBefore = null;
+        function undoDesign() {
+            if (!designBefore) return;
+            document.activeElement.blur();
+            changeDesign({ ...designBefore });
+            $('logoStatus').textContent = '';
+        }
 
         const presets = {
             prizes: ["Prize 1", "Prize 2", "Prize 3", "Prize 4", "Prize 5", "Prize 6"],
@@ -957,6 +1359,7 @@ Prize 6</textarea>
                 localStorage.setItem('stw_config', JSON.stringify(config));
             } catch (e) {
                 console.warn('LocalStorage save failed:', e);
+                showWheelMessage('Could not save on this device');
             }
         }
 
@@ -973,7 +1376,7 @@ Prize 6</textarea>
 
                 const savedConfig = localStorage.getItem('stw_config');
                 if (savedConfig) {
-                    config = { ...config, ...JSON.parse(savedConfig) };
+                    config = cleanConfig(JSON.parse(savedConfig));
                 }
             } catch (e) {
                 console.warn('LocalStorage load failed:', e);
@@ -981,24 +1384,10 @@ Prize 6</textarea>
 
             // Sync UI elements with loaded state
             names = names.slice(0, MAX_ENTRIES);
-            config.duration = Math.max(1, Math.min(MAX_SPIN_DURATION_SECONDS, Number(config.duration) || 5));
-            if (!wheelThemes[config.theme]) config.theme = "aurora";
             document.getElementById('namesInput').value = names.join('\n');
-            document.getElementById('themeSelect').value = config.theme;
-            document.getElementById('mainTitle').innerText = config.title;
-            document.getElementById('titleEdit').value = config.title;
-            document.getElementById('spinBtn').innerText = config.btnText;
-            document.getElementById('btnEdit').value = config.btnText;
-            document.getElementById('durationEdit').value = config.duration;
-            document.getElementById('raffleMode').checked = config.raffle;
-            document.getElementById('soundFxToggle').checked = config.sound;
-            soundEnabled = config.sound;
-            updateSoundIcon();
-
-            if (config.logoData) {
-                document.getElementById('logoImg').src = config.logoData;
-            }
             updateEntryCount();
+            applyDesign();
+            syncStudio();
         }
 
         // --- Web Audio API FX ---
@@ -1065,8 +1454,8 @@ Prize 6</textarea>
         function toggleSound() {
             soundEnabled = !soundEnabled;
             config.sound = soundEnabled;
-            document.getElementById('soundFxToggle').checked = soundEnabled;
             updateSoundIcon();
+            syncStudio();
             saveState();
         }
 
@@ -1113,58 +1502,183 @@ Prize 6</textarea>
         }
 
         // --- Wheel Drawing ---
-        function drawWheel() {
-            const numSegments = Math.max(1, names.length);
-            const segmentAngle = (2 * Math.PI) / numSegments;
-            const radius = canvas.width / 2;
-            if (wheelArtworkDirty) {
-                const palette = wheelThemes[config.theme] || wheelThemes.aurora;
-                wheelArtworkCtx.clearRect(0, 0, wheelArtwork.width, wheelArtwork.height);
-                wheelArtworkCtx.save();
-                wheelArtworkCtx.translate(radius, radius);
+        const rimArtwork = document.createElement('canvas');
+        rimArtwork.width = rimArtwork.height = canvas.width;
+        const R = canvas.width / 2;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const rimWidth = () => config.lights ? 58 : { slim: 12, neon: 30 }[config.rim] || 46;
+        let drawQueued = false;
+        function requestDraw(dirty) {
+            if (dirty) wheelArtworkDirty = true;
+            if (drawQueued) return;
+            drawQueued = true;
+            requestAnimationFrame(() => { drawQueued = false; drawWheel(); });
+        }
 
-                for (let i = 0; i < numSegments; i++) {
-                    wheelArtworkCtx.beginPath();
-                    wheelArtworkCtx.moveTo(0, 0);
-                    wheelArtworkCtx.arc(0, 0, radius, i * segmentAngle, (i + 1) * segmentAngle);
-                    wheelArtworkCtx.fillStyle = palette[i % palette.length];
-                    wheelArtworkCtx.fill();
-                    wheelArtworkCtx.strokeStyle = 'rgba(0,0,0,0.15)';
-                    wheelArtworkCtx.lineWidth = 2;
-                    wheelArtworkCtx.stroke();
-
-                    wheelArtworkCtx.save();
-                    wheelArtworkCtx.rotate(i * segmentAngle + segmentAngle / 2);
-                    wheelArtworkCtx.fillStyle = 'white';
-                    const fontSize = Math.max(12, Math.min(32, 280 / numSegments));
-                    wheelArtworkCtx.font = `bold ${fontSize}px sans-serif`;
-                    wheelArtworkCtx.textAlign = 'right';
-                    wheelArtworkCtx.shadowColor = 'rgba(0, 0, 0, 0.6)';
-                    wheelArtworkCtx.shadowBlur = 4;
-                    wheelArtworkCtx.shadowOffsetX = 1;
-                    wheelArtworkCtx.shadowOffsetY = 1;
-
-                    let text = names[i] || "";
-                    if (text.length > 20) text = text.substring(0, 18) + "..";
-                    wheelArtworkCtx.fillText(text, radius - 40, fontSize / 3);
-                    wheelArtworkCtx.restore();
-                }
-
-                wheelArtworkCtx.restore();
-                wheelArtworkCtx.beginPath();
-                wheelArtworkCtx.arc(radius, radius, radius - 6, 0, Math.PI * 2);
-                wheelArtworkCtx.strokeStyle = '#d9fbff';
-                wheelArtworkCtx.lineWidth = 10;
-                wheelArtworkCtx.stroke();
-                wheelArtworkDirty = false;
+        function sliceFill(c, color, a0, a1, r) {
+            if (config.finish === 'flat' || config.finish === 'layered') return color;
+            if (config.finish === 'metallic') {
+                const spread = Math.min(a1 - a0, Math.PI) / 2, mid = (a0 + a1) / 2, d = r * 0.75 * Math.sin(spread);
+                const x = Math.cos(mid + Math.PI / 2) * d, y = Math.sin(mid + Math.PI / 2) * d;
+                const g = c.createLinearGradient(-x + Math.cos(mid) * r * 0.5, -y + Math.sin(mid) * r * 0.5, x + Math.cos(mid) * r * 0.5, y + Math.sin(mid) * r * 0.5);
+                g.addColorStop(0, mix(color, '#000000', 0.35)); g.addColorStop(0.45, mix(color, '#ffffff', 0.35));
+                g.addColorStop(0.6, color); g.addColorStop(1, mix(color, '#000000', 0.4));
+                return g;
             }
+            const g = c.createRadialGradient(0, 0, 0, 0, 0, r);
+            g.addColorStop(0, mix(color, '#ffffff', 0.28)); g.addColorStop(0.6, color); g.addColorStop(1, mix(color, '#000000', 0.28));
+            return g;
+        }
 
+        function drawSlices() {
+            const c = wheelArtworkCtx, n = Math.max(1, names.length), seg = (2 * Math.PI) / n, r = R - rimWidth() + 2;
+            c.clearRect(0, 0, canvas.width, canvas.height);
+            c.save();
+            c.translate(R, R);
+            const font = fonts[config.font], family = fontCss(config.font);
+            const logoR = config.logoShow ? R * config.logoSize / 100 * ({ circle: 1, rounded: 1.2, square: 1.3, none: 1.1 })[config.logoShape] : 0;
+            const pegGap = Math.max(config.pegs && n <= 40 ? 40 : 26, 122 - rimWidth());
+            const room = Math.max(60, r - pegGap - Math.max(logoR, 50) - 14);
+            const maxSize = Math.max(13, Math.min(54, seg * r * 0.5)) * config.textSize / 100;
+
+            for (let i = 0; i < n; i++) {
+                const a0 = i * seg, a1 = a0 + seg, color = sliceColor(i, n);
+                c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, a0, a1); c.closePath();
+                c.fillStyle = sliceFill(c, color, a0, a1, r);
+                c.fill();
+                if (config.finish === 'layered') {
+                    [[0.86, 1, 'rgba(0,0,0,.2)'], [0, 0.42, 'rgba(255,255,255,.2)']].forEach(([from, to, shade]) => {
+                        c.beginPath(); c.arc(0, 0, r * to, a0, a1); c.arc(0, 0, r * from, a1, a0, true); c.closePath();
+                        c.fillStyle = shade; c.fill();
+                    });
+                }
+                c.save();
+                c.rotate(a0 + seg / 2);
+                const dark = config.textMode === 'dark' || (config.textMode === 'auto' && isLight(color));
+                c.fillStyle = config.textMode === 'custom' ? config.textColor : dark ? '#111827' : '#ffffff';
+                c.textAlign = 'right'; c.textBaseline = 'middle';
+                if (!dark) { c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 6; c.shadowOffsetY = 1; }
+                let text = names[i] || '', size = maxSize;
+                const setFont = () => { c.font = `${font.weight} ${size}px ${family}`; };
+                setFont();
+                const width = c.measureText(text).width;
+                if (width > room) { size = Math.max(Math.min(17, size), size * room / width); setFont(); }
+                if (c.measureText(text).width > room) {
+                    const chars = Array.from(text);
+                    while (chars.length > 1 && c.measureText(chars.join('') + '…').width > room) chars.pop();
+                    text = chars.join('') + '…';
+                }
+                c.fillText(text, r - pegGap, 0);
+                c.restore();
+            }
+            if (n > 1) for (let i = 0; i < n; i++) {
+                c.save();
+                c.rotate(i * seg);
+                if (config.divider) {
+                    c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = config.divider;
+                    c.beginPath(); c.moveTo(0, 0); c.lineTo(r, 0); c.stroke();
+                }
+                if (config.pegs && n <= 40) {
+                    c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 5;
+                    const g = c.createRadialGradient(r - 17, -3, 1, r - 15, 0, 10);
+                    g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#a9b4c4');
+                    c.fillStyle = g; c.beginPath(); c.arc(r - 15, 0, 9, 0, 7); c.fill();
+                }
+                c.restore();
+            }
+            c.restore();
+        }
+
+        function drawRim() {
+            const c = rimArtwork.getContext('2d'), w = rimWidth(), r = R - w;
+            c.clearRect(0, 0, canvas.width, canvas.height);
+            c.save();
+            c.translate(R, R);
+            if (config.finish === 'glossy') {
+                const g = c.createLinearGradient(0, -r, 0, r * 0.1);
+                g.addColorStop(0, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,.02)');
+                c.save(); c.beginPath(); c.arc(0, 0, r, 0, 7); c.clip();
+                c.fillStyle = g; c.beginPath(); c.ellipse(0, -r * 0.52, r * 0.86, r * 0.5, 0, 0, 7); c.fill(); c.restore();
+            }
+            const inner = c.createRadialGradient(0, 0, r * 0.86, 0, 0, r);
+            inner.addColorStop(0, 'rgba(0,0,0,0)'); inner.addColorStop(1, 'rgba(0,0,0,.3)');
+            c.fillStyle = inner; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+
+            const ring = (radius, width, style) => { c.beginPath(); c.arc(0, 0, radius, 0, 7); c.lineWidth = width; c.strokeStyle = style; c.stroke(); };
+            const mid = R - w / 2 - 1, metal = colors => {
+                const g = c.createLinearGradient(-R, -R, R, R);
+                colors.forEach((col, i) => g.addColorStop(i / (colors.length - 1), col));
+                return g;
+            };
+            if (config.rim === 'gold') ring(mid, w, metal(['#fff3b0', '#c98f1b', '#ffe27a', '#8f5d0c', '#ffdf70', '#b57a14', '#fff0a8']));
+            else if (config.rim === 'silver') ring(mid, w, metal(['#ffffff', '#8e99a8', '#eef2f7', '#667080', '#f4f7fa', '#8e99a8', '#ffffff']));
+            else if (config.rim === 'candy') {
+                ring(mid, w, '#ffffff');
+                for (let i = 0; i < 36; i += 2) {
+                    const a = i * Math.PI / 18, b = a + Math.PI / 18, twist = 0.09;
+                    c.beginPath(); c.arc(0, 0, R - 2, a + twist, b + twist); c.arc(0, 0, r, b, a, true); c.closePath();
+                    c.fillStyle = config.accent === '#ffffff' ? '#ff4f9a' : mix(currentPalette()[0], config.accent, 0.15); c.fill();
+                }
+            } else if (config.rim === 'neon') {
+                ring(mid, w, '#0a0a14');
+                c.shadowColor = config.accent; c.shadowBlur = 26;
+                ring(r + 5, 7, config.accent); ring(r + 5, 3, '#ffffff');
+                c.shadowBlur = 0;
+            } else if (config.rim === 'slim') ring(mid, w, '#f4f8ff');
+            else ring(mid, w, metal(['#3a4763', '#141b2d', '#2a3650', '#0b1020', '#33405c']));
+            if (config.rim !== 'slim' && config.rim !== 'neon') { ring(R - 3, 4, 'rgba(255,255,255,.45)'); ring(r + 2, 5, 'rgba(0,0,0,.35)'); ring(r - 1, 2, 'rgba(255,255,255,.6)'); }
+            c.restore();
+        }
+
+        const bulb = (() => {
+            const make = on => {
+                const s = document.createElement('canvas'); s.width = s.height = 60;
+                const c = s.getContext('2d'), g = c.createRadialGradient(30, 30, 2, 30, 30, on ? 30 : 13);
+                if (on) { g.addColorStop(0, '#ffffff'); g.addColorStop(0.32, '#fff2b8'); g.addColorStop(0.45, 'rgba(255,205,90,.75)'); g.addColorStop(1, 'rgba(255,190,60,0)'); }
+                else { g.addColorStop(0, '#c9a868'); g.addColorStop(0.9, '#6d5429'); g.addColorStop(1, 'rgba(60,45,20,0)'); }
+                c.fillStyle = g; c.fillRect(0, 0, 60, 60);
+                return s;
+            };
+            return [make(false), make(true)];
+        })();
+        let lightStep = 0, lightTimer = 0;
+        function startLights() {
+            clearInterval(lightTimer);
+            if (config.lights && !reduceMotion) lightTimer = setInterval(() => { lightStep++; if (!document.hidden && !isSpinning) requestDraw(); }, 420);
+        }
+
+        function drawWheel() {
+            if (wheelArtworkDirty) { drawSlices(); drawRim(); wheelArtworkDirty = false; }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.save();
-            ctx.translate(radius, radius);
+            ctx.translate(R, R);
+            ctx.save();
             ctx.rotate(currentRotation);
-            ctx.drawImage(wheelArtwork, -radius, -radius);
+            ctx.drawImage(wheelArtwork, -R, -R);
             ctx.restore();
+            ctx.drawImage(rimArtwork, -R, -R);
+            if (config.lights) {
+                const step = isSpinning && !reduceMotion ? Math.floor(performance.now() / 110) : lightStep, at = R - rimWidth() / 2;
+                for (let i = 0; i < 24; i++) {
+                    const a = (i + 0.5) * Math.PI / 12, on = reduceMotion || (isSpinning ? (i + 300000 - step % 3) % 3 === 0 : (i + step) % 2 === 0);
+                    ctx.drawImage(bulb[on ? 1 : 0], Math.cos(a) * at - 30, Math.sin(a) * at - 30);
+                }
+            }
+            ctx.restore();
+            document.querySelector('.center-logo').style.transform = `translate(-50%, -50%) rotate(${config.logoSpin ? currentRotation : 0}rad)`;
+        }
+
+        // --- Winner celebration ---
+        let confettiFire = null;
+        function celebrate() {
+            if (config.celebration === 'none' || typeof confetti !== 'function') return;
+            if (!confettiFire) confettiFire = confetti.create($('confettiCanvas'), { resize: true, disableForReducedMotion: true });
+            const colors = currentPalette();
+            const repeat = (times, gap, fn) => { for (let i = 0; i < times; i++) setTimeout(fn, i * gap); };
+            if (config.celebration === 'fireworks') repeat(7, 260, () => confettiFire({ particleCount: 60, spread: 360, startVelocity: 28, ticks: 70, gravity: 0.7, colors, origin: { x: 0.15 + Math.random() * 0.7, y: 0.15 + Math.random() * 0.35 } }));
+            else if (config.celebration === 'stars') repeat(4, 220, () => confettiFire({ particleCount: 45, spread: 120, startVelocity: 38, shapes: ['star', 'circle'], colors: ['#ffe27a', '#ffc933', '#fff6d0'], scalar: 1.2, origin: { y: 0.55 } }));
+            else if (config.celebration === 'rain') repeat(24, 110, () => confettiFire({ particleCount: 7, angle: 270, spread: 60, startVelocity: 12, ticks: 260, colors, origin: { x: Math.random(), y: -0.05 } }));
+            else confettiFire({ particleCount: 160, spread: 80, colors, origin: { y: 0.6 } });
         }
 
         // --- Spin Handler ---
@@ -1215,7 +1729,7 @@ Prize 6</textarea>
                 } else {
                     isSpinning = false;
                     spinBtn.disabled = false;
-                    spinBtn.innerText = config.btnText;
+                    spinBtn.innerText = config.btnText || defaultConfig.btnText;
                     calculateWinner();
                 }
             }
@@ -1231,12 +1745,20 @@ Prize 6</textarea>
             let winningIndex = Math.floor((pointerAngle - normalizedRotation + Math.PI * 4) % (Math.PI * 2) / segmentAngle);
 
             lastWinner = names[winningIndex];
+            lastWinnerIndex = winningIndex;
+            const winColor = sliceColor(winningIndex, numSegments);
+            $('winnerModal').style.setProperty('--win', Math.max(...rgb(winColor)) < 110 ? config.accent : winColor);
+            $('winnerLogoContainer').innerHTML = '';
+            if (config.winLogo) {
+                const logo = new Image();
+                logo.src = $('logoImg').src;
+                logo.alt = '';
+                $('winnerLogoContainer').appendChild(logo);
+            }
             document.getElementById('winnerName').innerText = lastWinner;
 
             playWinSound();
-            if (typeof confetti === 'function') {
-                confetti({ particleCount: 160, spread: 80, origin: { y: 0.6 } });
-            }
+            celebrate();
             openModal('winnerModal');
 
             if (config.raffle && names.length > 1) {
@@ -1248,7 +1770,7 @@ Prize 6</textarea>
 
         function removeWinner() {
             if (names.length <= 1) return;
-            const winnerIndex = names.indexOf(lastWinner);
+            const winnerIndex = names[lastWinnerIndex] === lastWinner ? lastWinnerIndex : names.indexOf(lastWinner);
             if (winnerIndex !== -1) names.splice(winnerIndex, 1);
             document.getElementById('namesInput').value = names.join('\n');
             updateEntryCount();
@@ -1302,54 +1824,48 @@ Prize 6</textarea>
         }
 
         function handleLogo(e) {
-            if (!e.target.files || !e.target.files[0]) return;
-            const file = e.target.files[0];
-            if (!file.type.startsWith('image/')) {
-                showWheelMessage('Choose an image file');
-                e.target.value = '';
-                return;
-            }
-            if (file.size > 2 * 1024 * 1024) {
-                showWheelMessage('Logo must be 2 MB or smaller');
-                e.target.value = '';
-                return;
-            }
+            const file = e.target.files && e.target.files[0];
+            e.target.value = '';
+            if (!file) return;
+            const status = text => { $('logoStatus').textContent = text; };
+            if (!file.type.startsWith('image/')) return status('Choose an image file.');
+            if (file.size > 15 * 1024 * 1024) return status('Choose a picture of 15 MB or smaller.');
+            const animated = file.type === 'image/gif';
+            if (animated && file.size > 2 * 1024 * 1024) return status('Animated GIFs must be 2 MB or smaller.');
             const reader = new FileReader();
-            reader.onload = function(event) {
-                config.logoData = event.target.result;
-                document.getElementById('logoImg').src = config.logoData;
-                saveState();
-            };
-            reader.onerror = function() {
-                showWheelMessage('Could not read that image');
+            reader.onerror = () => status('Could not read that picture.');
+            reader.onload = () => {
+                const img = new Image();
+                img.onerror = () => status('Could not open that picture. Try a PNG or JPG.');
+                img.onload = () => {
+                    let data = reader.result;
+                    if (!animated) {
+                        // Shrink large photos so the design always fits in the device storage.
+                        const w = img.naturalWidth || 640, h = img.naturalHeight || 640;
+                        const scale = Math.min(file.type === 'image/svg+xml' ? Infinity : 1, 640 / Math.max(w, h));
+                        const c = document.createElement('canvas');
+                        c.width = Math.max(1, Math.round(w * scale));
+                        c.height = Math.max(1, Math.round(h * scale));
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        data = c.toDataURL('image/webp', 0.92);
+                    }
+                    changeDesign({ logoData: data, logoShow: true });
+                    status('Picture added. Use the sliders below to size it.');
+                };
+                img.src = reader.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function saveSettings() {
-            config.title = document.getElementById('titleEdit').value.trim() || "SPIN & WIN";
-            config.btnText = document.getElementById('btnEdit').value.trim() || "SPIN NOW";
-            config.title = config.title.slice(0, 40);
-            config.btnText = config.btnText.slice(0, 24);
-            config.duration = Math.max(1, Math.min(MAX_SPIN_DURATION_SECONDS, parseFloat(document.getElementById('durationEdit').value) || 5));
-            config.raffle = document.getElementById('raffleMode').checked;
-            config.sound = document.getElementById('soundFxToggle').checked;
-            config.theme = wheelThemes[document.getElementById('themeSelect').value] ? document.getElementById('themeSelect').value : 'aurora';
-            soundEnabled = config.sound;
-
-            document.getElementById('mainTitle').innerText = config.title;
-            document.getElementById('spinBtn').innerText = config.btnText;
-            updateSoundIcon();
-
-            saveState();
-            wheelArtworkDirty = true;
-            drawWheel();
-            closeModal('settingsModal');
-            showWheelMessage('Design saved');
+        function removeLogo() {
+            changeDesign({ logoData: '' });
+            $('logoStatus').textContent = 'Default logo restored.';
         }
 
         function resetDefaults() {
             if (confirm("Reset all settings and list entries to default?")) {
+                clearTimeout(saveTimer);
+                saveTimer = 0;
                 localStorage.removeItem('stw_names');
                 localStorage.removeItem('stw_config');
                 location.reload();
@@ -1358,13 +1874,23 @@ Prize 6</textarea>
 
         function openModal(id) {
             document.getElementById(id).style.display = 'flex';
+            if (id === 'settingsModal') {
+                designBefore = JSON.parse(JSON.stringify(config));
+                document.body.classList.add('design-open');
+                if (window.matchMedia('(orientation: portrait) and (max-width: 900px)').matches) document.querySelector('.wheel-container').scrollIntoView({ block: 'start' });
+                document.querySelector('.studio-tabs [aria-selected="true"]').focus({ preventScroll: true });
+            }
+            if (id === 'winnerModal') document.querySelector('#winnerModal .spin-btn').focus({ preventScroll: true });
             if (id === 'namesModal') {
                 updateEntryCount();
                 document.getElementById('entryError').textContent = '';
                 document.getElementById('namesInput').focus();
             }
         }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            if (id === 'settingsModal') document.body.classList.remove('design-open');
+        }
 
         function updateFullscreenButton() {
             const stage = document.getElementById('wheelStage');
@@ -1411,9 +1937,6 @@ Prize 6</textarea>
         window.addEventListener('resize', updateFullscreenButton);
 
         document.getElementById('namesInput').addEventListener('input', updateEntryCount);
-        document.getElementById('settingsModal').addEventListener('click', event => {
-            if (event.target === event.currentTarget) closeModal('settingsModal');
-        });
         document.getElementById('namesModal').addEventListener('click', event => {
             if (event.target === event.currentTarget) closeModal('namesModal');
         });
@@ -1425,54 +1948,70 @@ Prize 6</textarea>
             }
         });
 
-        // --- Particle Background ---
+        // --- Moving background ---
         const pCanvas = document.getElementById('particle-bg');
         const pCtx = pCanvas.getContext('2d');
-        let particles = [];
+        let particles = [], particleStyle = '';
 
         function resize() {
             pCanvas.width = window.innerWidth;
             pCanvas.height = window.innerHeight;
+            if (reduceMotion) drawParticles();
         }
         window.addEventListener('resize', resize);
-        resize();
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * pCanvas.width;
-                this.y = Math.random() * pCanvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = Math.random() * 1 - 0.5;
-                this.speedY = Math.random() * 1 - 0.5;
+        function setParticles() {
+            const colors = currentPalette();
+            if (particleStyle !== config.particles) {
+                particleStyle = config.particles;
+                particles = Array.from({ length: { dots: 50, stars: 90, snow: 80, bubbles: 32, confetti: 50, none: 0 }[particleStyle] }, () => ({ x: Math.random(), y: Math.random(), s: Math.random(), p: Math.random() * 7, vx: Math.random() - 0.5, vy: Math.random() - 0.5 }));
             }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > pCanvas.width) this.x = 0;
-                if (this.x < 0) this.x = pCanvas.width;
-                if (this.y > pCanvas.height) this.y = 0;
-                if (this.y < 0) this.y = pCanvas.height;
-            }
-            draw() {
-                pCtx.fillStyle = 'rgba(255,255,255,0.4)';
-                pCtx.beginPath();
-                pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                pCtx.fill();
-            }
+            particles.forEach((p, i) => { p.c = colors[i % colors.length]; });
+            pCanvas.style.opacity = { dots: 0.35, stars: 0.9, snow: 0.8, bubbles: 0.5, confetti: 0.6 }[particleStyle] || 0;
+            if (reduceMotion) drawParticles();
         }
 
-        for (let i = 0; i < 50; i++) particles.push(new Particle());
+        function drawParticles() {
+            const w = pCanvas.width, h = pCanvas.height, dot = document.body.classList.contains('light-bg') ? '#3b6ea5' : '#ffffff';
+            pCtx.clearRect(0, 0, w, h);
+            for (const p of particles) {
+                const x = p.x * w, y = p.y * h;
+                pCtx.globalAlpha = particleStyle === 'stars' ? 0.25 + 0.75 * Math.abs(Math.sin(p.p)) : 1;
+                pCtx.fillStyle = dot;
+                pCtx.beginPath();
+                if (particleStyle === 'confetti') {
+                    pCtx.save(); pCtx.translate(x, y); pCtx.rotate(p.p); pCtx.fillStyle = p.c; pCtx.fillRect(-5, -3, 10, 6 * Math.abs(Math.cos(p.p)) + 1); pCtx.restore();
+                } else if (particleStyle === 'bubbles') {
+                    pCtx.arc(x, y, 8 + p.s * 26, 0, 7); pCtx.strokeStyle = dot; pCtx.lineWidth = 2; pCtx.stroke(); pCtx.globalAlpha = 0.15; pCtx.fill();
+                } else {
+                    pCtx.arc(x, y, (particleStyle === 'snow' ? 1.5 + p.s * 3 : particleStyle === 'stars' ? 0.6 + p.s * 1.5 : 1 + p.s * 2), 0, 7); pCtx.fill();
+                }
+            }
+            pCtx.globalAlpha = 1;
+        }
 
         function animateParticles() {
-            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
+            const w = pCanvas.width || 1, h = pCanvas.height || 1;
+            for (const p of particles) {
+                p.p += particleStyle === 'confetti' ? 0.04 : 0.015;
+                if (particleStyle === 'snow' || particleStyle === 'confetti') { p.y += (0.5 + p.s) / h; p.x += Math.sin(p.p) * 0.4 / w; }
+                else if (particleStyle === 'bubbles') { p.y -= (0.3 + p.s * 0.6) / h; p.x += Math.sin(p.p) * 0.3 / w; }
+                else if (particleStyle === 'dots') { p.x += p.vx / w; p.y += p.vy / h; }
+                if (p.y > 1.05) p.y = -0.05; if (p.y < -0.05) p.y = 1.05;
+                if (p.x > 1.05) p.x = -0.05; if (p.x < -0.05) p.x = 1.05;
+            }
+            if (particles.length || particleStyle === 'none') drawParticles();
             requestAnimationFrame(animateParticles);
         }
 
         // --- Init ---
+        // The windows live inside the wheel stage so they also work in fullscreen.
+        ['namesModal', 'settingsModal', 'winnerModal'].forEach(id => $('wheelStage').appendChild($(id)));
+        document.querySelector('.center-logo').addEventListener('click', () => spinBtn.click());
+        resize();
+        buildStudio();
         loadSavedState();
-        animateParticles();
-        drawWheel();
+        if (!reduceMotion) animateParticles();
     </script>
 </body>
 </html>

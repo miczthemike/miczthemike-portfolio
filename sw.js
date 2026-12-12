@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miczthemike-v9';
+const CACHE_NAME = 'miczthemike-v10';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
@@ -9,6 +9,7 @@ const PRECACHE_ASSETS = [
     '/sudoku-for-kids.html',
     '/manifest.json',
     '/miczthemike.ico',
+    '/micz-corner-wheel-logo.webp',
     '/apple-touch-icon.png',
     '/icon-192.png',
     '/icon-maskable-192.png',
