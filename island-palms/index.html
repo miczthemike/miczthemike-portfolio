@@ -8,33 +8,25 @@
   <meta name="keywords" content="The Island Palms Homestay, Lucap Wharf accommodation, Hundred Islands hotel, Alaminos Pangasinan homestay, Boulevard St Lucap, barkada room Lucap, pet friendly hotel Alaminos">
   <meta name="author" content="The Island Palms Homestay">
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://miczthemike.online/island-palms/">
   <meta property="og:title" content="The Island Palms Homestay | Gateway to Hundred Islands">
   <meta property="og:description" content="Steps away from Lucap Wharf. Rest, recharge, and explore with pristine coastal comforts, barkada suites, and direct island-hopping concierge.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
 
-  <!-- Favicon -->
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
 
-  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-  <!-- FontAwesome Icons 6.5.1 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ====================================================
-       INTERACTIVE TIER SWITCHER DOCK (FLOATING DEMO CONTROL)
-       ==================================================== -->
   <aside class="tier-bar-wrapper" id="tierBarWrapper" aria-label="Interactive Demo Controls">
     <div class="container">
       <div class="tier-bar">
@@ -72,7 +64,6 @@
     </div>
   </aside>
 
-  <!-- Live Tier Status & Limitations Banner -->
   <div class="tier-status-banner" id="tier-status-bar">
     <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
       <span id="tier-status-text">
@@ -84,8 +75,6 @@
     </div>
   </div>
 
-
-  <!-- Top Announcement & Status Bar -->
   <aside class="top-announcement" aria-label="Wharf Status and Quick Info">
     <div class="container top-bar-inner">
       <div class="top-bar-left">
@@ -112,7 +101,6 @@
     </div>
   </aside>
 
-  <!-- Main Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-container">
       <a href="./" class="brand-link" aria-label="The Island Palms Homestay Home">
@@ -123,7 +111,6 @@
         </div>
       </a>
 
-      <!-- Desktop Nav -->
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
           <li><a href="#about" class="nav-link">Why Choose Us</a></li>
@@ -149,7 +136,6 @@
     </div>
   </header>
 
-  <!-- Mobile Drawer Menu -->
   <div class="mobile-nav-drawer" id="mobileDrawer">
     <div class="drawer-header">
       <div class="brand-link">
@@ -182,7 +168,7 @@
   </div>
 
   <main>
-    <!-- Section 1: Hero Header -->
+
     <section class="hero-section" id="hero">
       <div class="hero-bg-media">
         <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" alt="Hundred Islands Pangasinan coastal tropical waters">
@@ -219,11 +205,10 @@
       </div>
     </section>
 
-    <!-- Interactive Floating Quick-Reservation Bar -->
     <section class="quick-reserve-wrapper">
       <div class="container">
         <form class="quick-reserve-bar" id="quickReserveForm" action="#rooms">
-          <!-- Check-in -->
+
           <div class="reserve-field-group">
             <label class="reserve-label" for="checkInInput">
               <i class="fa-solid fa-calendar-days"></i> Check-in Date
@@ -233,7 +218,6 @@
             </div>
           </div>
 
-          <!-- Check-out -->
           <div class="reserve-field-group">
             <label class="reserve-label" for="checkOutInput">
               <i class="fa-solid fa-calendar-check"></i> Check-out Date
@@ -244,7 +228,6 @@
             </div>
           </div>
 
-          <!-- Guests -->
           <div class="reserve-field-group">
             <label class="reserve-label" for="guestsSelect">
               <i class="fa-solid fa-users"></i> Guests
@@ -261,7 +244,6 @@
             </div>
           </div>
 
-          <!-- Room Type -->
           <div class="reserve-field-group">
             <label class="reserve-label" for="roomTypeSelect">
               <i class="fa-solid fa-door-open"></i> Preferred Room
@@ -277,7 +259,6 @@
             </div>
           </div>
 
-          <!-- Action Button -->
           <div class="reserve-action">
             <button type="submit" class="btn btn-sunset reserve-submit-btn">
               <i class="fa-solid fa-magnifying-glass"></i> Check Availability
@@ -296,7 +277,6 @@
       </div>
     </section>
 
-    <!-- Section 2: Value Propositions Strip -->
     <section class="value-props-strip" id="about">
       <div class="container">
         <div class="props-grid">
@@ -391,7 +371,6 @@
       </div>
     </section>
 
-    <!-- Section 3: Interactive Room Showcase -->
     <section class="section section-palm-tint" id="rooms">
       <div class="container">
         <div class="section-header">
@@ -404,7 +383,6 @@
           </p>
         </div>
 
-        <!-- Filter Pills -->
         <div class="room-filter-nav">
           <button type="button" class="room-filter-pill active" data-filter="all">
             <i class="fa-solid fa-border-all"></i> All Rooms (4)
@@ -423,12 +401,10 @@
           </button>
         </div>
 
-        <!-- Dynamic Rooms Grid (Populated by JS) -->
         <div class="rooms-grid" id="roomsContainer">
-          <!-- Rendered via script.js -->
+
         </div>
 
-        <!-- Why Book Direct Banner -->
         <div style="margin-top: 50px; background: #ffffff; border-radius: var(--radius-xl); padding: 28px 32px; border: 1.5px dashed var(--palm-500); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
           <div style="display: flex; align-items: center; gap: 16px;">
             <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--palm-100); color: var(--palm-700); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
@@ -450,13 +426,9 @@
       </div>
     </section>
 
-    
-    <!-- ====================================================
-         SECTION: PRIVATE HOMESTAY GROUP BUYOUT (TIER 3 EXCLUSIVE)
-         ==================================================== -->
     <section class="section section-palm-tint" id="buyout" style="position: relative;">
       <div class="container">
-        <!-- Tier 3 Lock Overlay -->
+
         <div class="tier-locked-overlay" id="tier3-buyout-lock" style="display: none;">
           <div class="lock-card">
             <div class="lock-icon-badge">🏢</div>
@@ -481,7 +453,7 @@
         </div>
 
         <div class="buyout-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; align-items: start;">
-          <!-- Buyout Package Specs -->
+
           <div class="buyout-card" style="background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-md);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
               <span class="badge" style="background: rgba(24, 99, 63, 0.12); color: var(--palm-700); font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px;">24 Guests Max Capacity</span>
@@ -505,7 +477,6 @@
             </div>
           </div>
 
-          <!-- Buyout Date Estimator Box -->
           <div class="buyout-calc-box" style="background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-md);">
             <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
               <i class="fa-solid fa-calculator" style="color: var(--palm-600);"></i> Whole-House Cost & Savings
@@ -553,7 +524,6 @@
       </div>
     </section>
 
-    <!-- Section 4: Hundred Islands Tour Add-on Planner -->
     <section class="section tour-planner-section" id="tours">
       <div class="container">
         <div class="section-header">
@@ -566,8 +536,6 @@
           </p>
         </div>
 
-        
-        <!-- Tier 1 Tour Planner Lock Overlay -->
         <div class="tier-locked-overlay" id="tour-tier-lock" style="display: none;">
           <div class="lock-card">
             <div class="lock-icon-badge">🔒</div>
@@ -582,9 +550,9 @@
         </div>
 
         <div class="planner-layout" id="plannerLayoutBox" style="position: relative;">
-          <!-- Left Column: Add-ons Categories -->
+
           <div class="planner-options-col">
-            <!-- Boats -->
+
             <div class="addons-category-block">
               <h3 class="category-block-title">
                 <i class="fa-solid fa-ship"></i> 1. Official Lucap Wharf Island Hopping Boats
@@ -593,32 +561,29 @@
                 Standard day tour covers Governor's Island, Quezon Island, Children's Island, and Marcos Island. Free wharf boarding dispatch.
               </p>
               <div class="addons-grid" id="boatAddonsGrid">
-                <!-- Rendered via JS -->
+
               </div>
             </div>
 
-            <!-- Snorkel & Adventure -->
             <div class="addons-category-block">
               <h3 class="category-block-title">
                 <i class="fa-solid fa-person-swimming"></i> 2. Marine Gear & Island Excursions
               </h3>
               <div class="addons-grid" id="activityAddonsGrid">
-                <!-- Rendered via JS -->
+
               </div>
             </div>
 
-            <!-- Food & BBQ -->
             <div class="addons-category-block">
               <h3 class="category-block-title">
                 <i class="fa-solid fa-utensils"></i> 3. Coastal Dining & Grilling Experience
               </h3>
               <div class="addons-grid" id="foodAddonsGrid">
-                <!-- Rendered via JS -->
+
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Interactive Trip Summary Card -->
           <div class="planner-summary-col">
             <div class="planner-summary-card">
               <div class="summary-card-header">
@@ -628,14 +593,12 @@
                 <span class="eyebrow-pill" style="margin-bottom: 0;">Live Estimate</span>
               </div>
 
-              <!-- Selected Items List -->
               <div class="summary-items-list" id="plannerSelectedItems">
-                <!-- Populated via script.js -->
+
               </div>
 
               <div class="summary-divider"></div>
 
-              <!-- Totals Breakdown -->
               <div class="summary-totals-block">
                 <div class="total-line">
                   <span>Room Accommodation:</span>
@@ -667,7 +630,6 @@
       </div>
     </section>
 
-    <!-- Section 5: Neighborhood Guide & Interactive Map -->
     <section class="section neighborhood-section" id="neighborhood">
       <div class="container">
         <div class="section-header">
@@ -681,7 +643,7 @@
         </div>
 
         <div class="neighborhood-layout">
-          <!-- Stylized Interactive Map Container -->
+
           <div class="map-visual-container">
             <div class="map-header-bar">
               <div class="map-header-title">
@@ -692,56 +654,46 @@
               </a>
             </div>
 
-            <!-- Stylized SVG Map -->
             <div class="map-svg-wrap">
               <svg class="map-svg-canvas" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Ocean / Coastal Water -->
+
                 <path d="M 0,0 L 600,0 L 600,140 Q 450,160 300,135 Q 150,110 0,150 Z" fill="#b9e4fd"/>
                 <path d="M 0,0 L 600,0 L 600,120 Q 420,135 250,115 Q 100,95 0,130 Z" fill="#88cff9"/>
 
-                <!-- Small Coastal Islands / Hundred Islands Silhouette -->
                 <circle cx="120" cy="50" r="18" fill="#2d6a4f"/>
                 <circle cx="210" cy="35" r="26" fill="#1b4332"/>
                 <circle cx="340" cy="48" r="22" fill="#2d6a4f"/>
                 <circle cx="480" cy="40" r="30" fill="#1b4332"/>
                 <text x="300" y="25" fill="#0c4a6e" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">HUNDRED ISLANDS NATIONAL PARK WATERS</text>
 
-                <!-- Lucap Wharf Pier & Docks -->
                 <rect x="360" y="100" width="30" height="75" fill="#786657" rx="3"/>
                 <rect x="340" y="100" width="70" height="15" fill="#4a3f35" rx="3"/>
                 <rect x="345" y="125" width="60" height="10" fill="#4a3f35" rx="2"/>
 
-                <!-- Mainland Coast / Land Area -->
                 <path d="M 0,150 Q 150,110 300,135 Q 450,160 600,140 L 600,380 L 0,380 Z" fill="#f4efe6"/>
 
-                <!-- Boulevard Street (The Main Road) -->
                 <path d="M 60,330 L 220,270 L 375,175" stroke="#ded3c5" stroke-width="26" stroke-linecap="round"/>
                 <path d="M 60,330 L 220,270 L 375,175" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
                 <path d="M 60,330 L 220,270 L 375,175" stroke="#f59e0b" stroke-dasharray="6,6" stroke-width="2"/>
                 <text x="210" y="240" fill="#475b6d" font-size="10" font-weight="700" transform="rotate(-30 210,240)">BOULEVARD STREET</text>
 
-                <!-- Walking Shortcut Footpath -->
                 <path d="M 120,308 Q 230,250 365,170" stroke="#10b981" stroke-width="3" stroke-dasharray="4,4" fill="none"/>
 
-                <!-- Boardwalk along coast -->
                 <path d="M 375,170 L 510,165" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
                 <text x="440" y="185" fill="#92400e" font-size="9" font-weight="700">SUNSET BOARDWALK</text>
 
-                <!-- Maxine by the Sea landmark -->
                 <circle cx="150" cy="290" r="7" fill="#b45309"/>
                 <text x="145" y="280" fill="#92400e" font-size="8" font-weight="700">Maxine by the Sea</text>
 
-                <!-- PIN 1: The Island Palms Homestay -->
                 <g class="map-svg-pin" data-pin="homestay" style="cursor: pointer; transition: transform 0.2s ease;">
                   <circle cx="100" cy="315" r="14" fill="#124d30"/>
                   <circle cx="100" cy="315" r="22" stroke="#1e7b4e" stroke-width="2" opacity="0.6"/>
                   <text x="100" y="320" fill="#ffffff" font-size="12" font-weight="900" text-anchor="middle">★</text>
-                  <!-- Label Box -->
+
                   <rect x="5" y="340" width="190" height="26" fill="#0a311d" rx="6"/>
                   <text x="100" y="357" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">THE ISLAND PALMS HOMESTAY</text>
                 </g>
 
-                <!-- PIN 2: Lucap Wharf & Boat Terminal -->
                 <g class="map-svg-pin" data-pin="wharf" style="cursor: pointer; transition: transform 0.2s ease;">
                   <circle cx="375" cy="170" r="13" fill="#114269"/>
                   <circle cx="375" cy="170" r="20" stroke="#3094db" stroke-width="2" opacity="0.6"/>
@@ -750,7 +702,6 @@
                   <text x="375" y="216" fill="#ffffff" font-size="9" font-weight="700" text-anchor="middle">LUCAP WHARF (3 min)</text>
                 </g>
 
-                <!-- PIN 3: Tourism Info Office -->
                 <g class="map-svg-pin" data-pin="tourism" style="cursor: pointer; transition: transform 0.2s ease;">
                   <circle cx="310" cy="205" r="11" fill="#0284c7"/>
                   <text x="310" y="209" fill="#ffffff" font-size="9" font-weight="900" text-anchor="middle">i</text>
@@ -758,7 +709,6 @@
                   <text x="277" y="189" fill="#ffffff" font-size="8" font-weight="700" text-anchor="middle">TOURISM INFO (2 min)</text>
                 </g>
 
-                <!-- PIN 4: Lucap Lighthouse -->
                 <g class="map-svg-pin" data-pin="lighthouse" style="cursor: pointer; transition: transform 0.2s ease;">
                   <circle cx="510" cy="165" r="12" fill="#d95e16"/>
                   <text x="510" y="169" fill="#ffffff" font-size="10" font-weight="900" text-anchor="middle">🗼</text>
@@ -768,7 +718,6 @@
               </svg>
             </div>
 
-            <!-- Map Legend -->
             <div class="map-legend-bar">
               <div class="map-legend-items">
                 <span class="legend-chip">
@@ -787,7 +736,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Walking Route Hotspots -->
           <div class="places-list-col">
             <div class="walking-guide-header">
               <h3 class="walking-guide-title">Neighborhood & Landmark Proximity</h3>
@@ -860,7 +808,6 @@
               </div>
             </div>
 
-            <!-- Insider Local Tip -->
             <div class="insider-tip-box">
               <i class="fa-solid fa-lightbulb"></i>
               <div class="insider-tip-text">
@@ -875,7 +822,6 @@
       </div>
     </section>
 
-    <!-- Section 6: FAQ Accordion -->
     <section class="section faq-section" id="faq">
       <div class="container">
         <div class="section-header">
@@ -889,7 +835,7 @@
         </div>
 
         <div class="faq-wrapper">
-          <!-- Item 1 -->
+
           <div class="faq-card open">
             <button type="button" class="faq-trigger">
               <span>What are your check-in and check-out times?</span>
@@ -902,7 +848,6 @@
             </div>
           </div>
 
-          <!-- Item 2 -->
           <div class="faq-card">
             <button type="button" class="faq-trigger">
               <span>Is parking available for our car or family van?</span>
@@ -915,7 +860,6 @@
             </div>
           </div>
 
-          <!-- Item 3 -->
           <div class="faq-card">
             <button type="button" class="faq-trigger">
               <span>What is your pet policy for dogs and cats?</span>
@@ -928,7 +872,6 @@
             </div>
           </div>
 
-          <!-- Item 4 -->
           <div class="faq-card">
             <button type="button" class="faq-trigger">
               <span>How far is the homestay from the Lucap Wharf boat docks?</span>
@@ -941,7 +884,6 @@
             </div>
           </div>
 
-          <!-- Item 5 -->
           <div class="faq-card">
             <button type="button" class="faq-trigger">
               <span>Can we cook or bring fresh seafood from the Lucap Market?</span>
@@ -954,7 +896,6 @@
             </div>
           </div>
 
-          <!-- Item 6 -->
           <div class="faq-card">
             <button type="button" class="faq-trigger">
               <span>How fast is the Wi-Fi for remote work or video streaming?</span>
@@ -970,7 +911,6 @@
       </div>
     </section>
 
-    <!-- Section 6: Guest Reviews & Multi-Platform Verified Ratings -->
     <section class="section reviews-section" id="reviews">
       <div class="container">
         <div class="section-header">
@@ -983,9 +923,8 @@
           </p>
         </div>
 
-        <!-- Multi-Platform OTA Showcase Grid -->
         <div class="ota-ratings-grid">
-          <!-- Booking.com -->
+
           <a href="https://www.booking.com/hotel/ph/the-island-palms-homestay.html" target="_blank" rel="noopener" class="ota-card booking-ota" title="View The Island Palms Homestay on Booking.com">
             <div class="ota-card-top">
               <div class="ota-badge-icon booking-icon">B.</div>
@@ -1002,7 +941,6 @@
             </div>
           </a>
 
-          <!-- Agoda -->
           <a href="https://www.agoda.com/the-island-palms-homestay/hotel/alaminos-city-ph.html" target="_blank" rel="noopener" class="ota-card agoda-ota" title="View The Island Palms Homestay on Agoda">
             <div class="ota-card-top">
               <div class="ota-badge-icon agoda-icon">agoda</div>
@@ -1019,7 +957,6 @@
             </div>
           </a>
 
-          <!-- Trip.com -->
           <a href="https://au.trip.com/hotels/alaminos-hotel-detail-136106333/the-island-palms-homestay/" target="_blank" rel="noopener" class="ota-card trip-ota" title="View The Island Palms Homestay on Trip.com">
             <div class="ota-card-top">
               <div class="ota-badge-icon trip-icon">Trip.com</div>
@@ -1036,7 +973,6 @@
             </div>
           </a>
 
-          <!-- Hotels.com -->
           <a href="https://www.hoteles.com/en/ho4377009568/the-island-palms-homestay/" target="_blank" rel="noopener" class="ota-card hotels-ota" title="View The Island Palms Homestay on Hotels.com">
             <div class="ota-card-top">
               <div class="ota-badge-icon hotels-icon">H.com</div>
@@ -1053,7 +989,6 @@
             </div>
           </a>
 
-          <!-- Traveloka -->
           <a href="https://www.traveloka.com/en-ph/hotel/philippines/the-island-palms-homestay-9000008521220" target="_blank" rel="noopener" class="ota-card traveloka-ota" title="View The Island Palms Homestay on Traveloka">
             <div class="ota-card-top">
               <div class="ota-badge-icon traveloka-icon">
@@ -1072,7 +1007,6 @@
             </div>
           </a>
 
-          <!-- Facebook Official Page -->
           <a href="https://www.facebook.com/TheIslandPalmsHomestay/" target="_blank" rel="noopener" class="ota-card facebook-ota" title="Visit The Island Palms Homestay on Facebook">
             <div class="ota-card-top">
               <div class="ota-badge-icon facebook-icon">
@@ -1092,7 +1026,6 @@
           </a>
         </div>
 
-        <!-- Google Maps Highlight Banner -->
         <div class="google-reviews-header-card">
           <div class="google-brand-block">
             <div class="google-g-badge">
@@ -1122,9 +1055,8 @@
           </a>
         </div>
 
-        <!-- Verified Reviews Grid -->
         <div class="reviews-grid">
-          <!-- Review: Agoda Verified Review -->
+
           <div class="review-card">
             <div>
               <div class="review-source-tag" style="background: #e6f7f2; color: #0b7956;">
@@ -1146,7 +1078,6 @@
             </div>
           </div>
 
-          <!-- Review: Booking.com Verified Stay -->
           <div class="review-card">
             <div>
               <div class="review-source-tag" style="background: #e8f0fe; color: #003580;">
@@ -1168,7 +1099,6 @@
             </div>
           </div>
 
-          <!-- Review 1: Google Maps Local Guide -->
           <div class="review-card">
             <div>
               <div class="review-source-tag">
@@ -1190,7 +1120,6 @@
             </div>
           </div>
 
-          <!-- Review 2: Rooftop & Amenities -->
           <div class="review-card">
             <div>
               <div class="review-source-tag">
@@ -1212,7 +1141,6 @@
             </div>
           </div>
 
-          <!-- Review 3: Family Quad Room -->
           <div class="review-card">
             <div>
               <div class="review-source-tag">
@@ -1234,7 +1162,6 @@
             </div>
           </div>
 
-          <!-- Review 4: Cleanliness & Fast Wi-Fi -->
           <div class="review-card">
             <div>
               <div class="review-source-tag">
@@ -1256,7 +1183,6 @@
             </div>
           </div>
 
-          <!-- Review 5: Pet-Friendly Experience -->
           <div class="review-card">
             <div>
               <div class="review-source-tag">
@@ -1278,7 +1204,6 @@
             </div>
           </div>
 
-          <!-- Review 6: Barkada Group Trip -->
           <div class="review-card">
             <div>
               <div class="review-source-tag">
@@ -1306,7 +1231,6 @@
     </section>
   </main>
 
-  <!-- Interactive Direct Booking Modal -->
   <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="booking-modal-card">
       <div class="modal-header-top">
@@ -1323,7 +1247,6 @@
         </p>
       </div>
 
-      <!-- Step Progress Bar -->
       <div class="modal-step-progress">
         <div class="step-indicator-item active" id="stepInd1">
           <span class="step-number-pill">1</span>
@@ -1341,9 +1264,8 @@
         </div>
       </div>
 
-      <!-- Scrollable Form Area -->
       <div class="modal-scroll-body">
-        <!-- STEP 1: Guest Details & Dates Confirmation -->
+
         <div class="booking-step-panel active" id="bookingStep1">
           <div class="form-grid-2">
             <div class="form-group">
@@ -1364,7 +1286,7 @@
             <div class="form-group">
               <label class="form-label" for="modalRoomSelect">Selected Room</label>
               <select id="modalRoomSelect" class="form-select">
-                <!-- Populated via script.js -->
+
               </select>
             </div>
           </div>
@@ -1396,7 +1318,6 @@
             <textarea id="guestNotes" class="form-textarea" rows="2" placeholder="e.g. Early luggage drop off, bringing 1 small dog, parking slot for HiAce van..."></textarea>
           </div>
 
-          <!-- Price Calculation Box -->
           <div style="background: var(--sand-100); border-radius: var(--radius-md); padding: 16px 20px; border: 1px solid var(--sand-300);">
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.88rem;">
               <span id="modalStayDuration">1 Night Stay</span>
@@ -1416,7 +1337,6 @@
           </div>
         </div>
 
-        <!-- STEP 2: Payment Choice -->
         <div class="booking-step-panel" id="bookingStep2">
           <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
             Select your preferred payment method. To secure your dates, you may pay a <strong>50% reservation deposit (<span id="depositAmtDisplay">₱925</span>)</strong> or pay <strong>Cash upon Check-in</strong>.
@@ -1456,7 +1376,6 @@
             </div>
           </div>
 
-          <!-- GCash Details Box -->
           <div class="payment-details-box" id="gcashInstructions">
             <div class="qr-code-placeholder">
               <i class="fa-solid fa-qrcode"></i>
@@ -1476,7 +1395,6 @@
             </div>
           </div>
 
-          <!-- Maya Details Box -->
           <div class="payment-details-box" id="mayaInstructions" style="display: none;">
             <div class="qr-code-placeholder">
               <i class="fa-solid fa-qrcode"></i>
@@ -1493,7 +1411,6 @@
             </div>
           </div>
 
-          <!-- Bank Transfer Details Box -->
           <div class="payment-details-box" id="bankInstructions" style="display: none;">
             <div class="account-copy-row" style="margin-bottom: 8px;">
               <div>
@@ -1515,7 +1432,6 @@
             </div>
           </div>
 
-          <!-- Cash upon Check-in Details Box -->
           <div class="payment-details-box" id="cashInstructions" style="display: none;">
             <div style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5;">
               <i class="fa-solid fa-circle-check" style="color: var(--palm-600);"></i>
@@ -1524,7 +1440,6 @@
           </div>
         </div>
 
-        <!-- STEP 3: Direct Confirmation Banner -->
         <div class="booking-step-panel" id="bookingStep3">
           <div class="confirmation-card">
             <div class="confirm-success-icon">
@@ -1539,10 +1454,9 @@
             <div class="booking-ref-badge" id="bookingRefDisplay">IPH-2026-8841</div>
 
             <div class="confirm-summary-box" id="confirmSummaryDetails">
-              <!-- Rendered via JS -->
+
             </div>
 
-            <!-- Instant Host Communication CTAs -->
             <div class="confirm-action-buttons">
               <button type="button" class="btn btn-messenger btn-lg btn-block" id="btnConfirmMessenger">
                 <i class="fa-brands fa-facebook-messenger"></i> Send Booking to Facebook Messenger
@@ -1563,7 +1477,6 @@
         </div>
       </div>
 
-      <!-- Modal Footer Navigation Buttons -->
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" id="btnModalBack" style="display: none;">
           <i class="fa-solid fa-arrow-left"></i> Back
@@ -1578,7 +1491,6 @@
     </div>
   </div>
 
-  <!-- Mobile Sticky Bottom Booking Bar -->
   <aside class="mobile-sticky-bar" aria-label="Quick Mobile Booking Action">
     <div class="mobile-price-preview">
       <span class="mobile-price-label">Direct Rates From</span>
@@ -1589,11 +1501,10 @@
     </button>
   </aside>
 
-  <!-- Section 7: Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <!-- Col 1: Brand & Proximity -->
+
         <div>
           <div class="footer-brand-title">
             <img src="logo-512.png" alt="The Island Palms Homestay Logo" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #fff; padding: 2px;">
@@ -1608,7 +1519,6 @@
           </div>
         </div>
 
-        <!-- Col 2: Quick Links -->
         <div>
           <h4 class="footer-heading">Quick Links</h4>
           <ul class="footer-links">
@@ -1622,7 +1532,6 @@
           </ul>
         </div>
 
-        <!-- Col 3: Room Types -->
         <div>
           <h4 class="footer-heading">Room Categories</h4>
           <ul class="footer-links">
@@ -1634,7 +1543,6 @@
           </ul>
         </div>
 
-        <!-- Col 4: Contact & Location Pin -->
         <div>
           <h4 class="footer-heading">Visit & Contact Us</h4>
           <div class="footer-contact-item">
@@ -1678,7 +1586,6 @@
     </div>
   </footer>
 
-  <!-- Floating Contact Widget (Messenger & Mobile Phone) -->
   <div class="floating-chat-widget" id="floatingChatWidget">
     <div class="chat-options" id="chatOptions" aria-hidden="true">
       <a href="https://m.me/TheIslandPalmsHomestay" data-external class="chat-option messenger-btn" aria-label="Message The Island Palms Homestay on Facebook Messenger">
@@ -1715,16 +1622,12 @@
     <div class="chat-tooltip" id="chatTooltip">Message or Call The Island Palms!</div>
   </div>
 
-  <!-- Scripts -->
   <script src="script.js?v=2.0.2"></script>
 
-  <!-- ====================================================
-       COMPARE ALL 3 TIERS MODAL (SIDE-BY-SIDE FEATURE MATRIX)
-       ==================================================== -->
   <div class="tier-modal-backdrop" id="tierComparisonModal" role="dialog" aria-modal="true" style="display: none;">
     <div class="tier-modal-dialog">
       <button class="tier-modal-close" onclick="closeTierModal()" aria-label="Close Comparison">&times;</button>
-      
+
       <div style="text-align: center; margin-bottom: 1.5rem;">
         <span class="eyebrow-pill" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-layer-group"></i> Website as a Service (WaaS)</span>
         <h3 style="font-size: 1.5rem; font-weight: 900; color: var(--text-primary);">Compare Website Packages for The Island Palms</h3>

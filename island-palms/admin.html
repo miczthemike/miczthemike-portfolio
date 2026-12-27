@@ -5,18 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Host Portal & Booking Engine | The Island Palms Homestay</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  
-  <!-- Font Awesome 6 Pro / Free CDN -->
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* Island Palms Coastal Brand Palette */
+
       --palm-950: #04140c;
       --palm-900: #0a2718;
       --palm-850: #0d3521;
@@ -42,7 +40,7 @@
       --card-bg: rgba(8, 28, 46, 0.78);
       --card-border: rgba(48, 148, 219, 0.22);
       --card-hover-border: rgba(56, 189, 248, 0.48);
-      
+
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -51,7 +49,7 @@
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-xl: 22px;
-      
+
       --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
       --shadow-glow: 0 0 25px rgba(2, 132, 199, 0.28);
     }
@@ -71,11 +69,6 @@
       position: relative;
     }
 
-    /* -------------------------------------------------------------
-       VANTA.NET 3D INTERACTIVE ANIMATED BACKGROUND
-       Powered by Three.js (r121) & Vanta.NET
-       Logo-matching theme: Signature Island Palms Coastal Blue
-       ------------------------------------------------------------- */
     .vanta-background-container {
       position: fixed;
       inset: 0;
@@ -96,7 +89,6 @@
       pointer-events: none;
     }
 
-    /* Main App Container */
     .app-root {
       position: relative;
       z-index: 1;
@@ -105,7 +97,6 @@
       min-height: 100vh;
     }
 
-    /* Top Bar / Navigation Header */
     .portal-header {
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -327,7 +318,6 @@
       color: #f87171;
     }
 
-    /* Main Content Area */
     .main-container {
       flex: 1;
       padding: 24px;
@@ -338,7 +328,6 @@
       overflow-x: hidden;
     }
 
-    /* Glass Cards */
     .glass-card {
       background: var(--card-bg);
       backdrop-filter: blur(16px);
@@ -358,9 +347,6 @@
       border-color: var(--card-hover-border);
     }
 
-    /* -------------------------------------------------------------
-       SECTION 1: DASHBOARD STATS / KPIS
-       ------------------------------------------------------------- */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -434,9 +420,6 @@
       font-weight: 700;
     }
 
-    /* -------------------------------------------------------------
-       SECTION 2: CALENDAR VIEW
-       ------------------------------------------------------------- */
     .calendar-section-header {
       display: flex;
       flex-wrap: wrap;
@@ -545,7 +528,6 @@
       transform: translateY(-1px);
     }
 
-    /* Calendar Grid */
     .calendar-grid-container {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -704,9 +686,6 @@
       text-decoration: line-through;
     }
 
-    /* -------------------------------------------------------------
-       SECTION 3: BOOKINGS QUEUE / TABLE
-       ------------------------------------------------------------- */
     .table-controls {
       display: flex;
       flex-wrap: wrap;
@@ -906,9 +885,6 @@
       color: #fca5a5;
     }
 
-    /* -------------------------------------------------------------
-       SECTION 4: ANALYTICS & REVENUE CHARTS
-       ------------------------------------------------------------- */
     .analytics-grid {
       display: grid;
       grid-template-columns: 2fr 1fr;
@@ -1026,9 +1002,6 @@
       background: linear-gradient(90deg, #10b981, #38bdf8);
     }
 
-    /* -------------------------------------------------------------
-       SECTION 5: USER MANAGEMENT (ADMIN ONLY)
-       ------------------------------------------------------------- */
     .user-mgmt-header {
       display: flex;
       align-items: center;
@@ -1076,9 +1049,6 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    /* -------------------------------------------------------------
-       MODALS & DRAWERS
-       ------------------------------------------------------------- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1212,7 +1182,6 @@
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
     }
 
-    /* Restricted overlay for non-admin on User Management */
     .restricted-box {
       text-align: center;
       padding: 60px 20px;
@@ -1238,7 +1207,6 @@
       margin: 0 auto 20px;
     }
 
-    /* Toast notification */
     .toast-pill {
       position: fixed;
       bottom: 24px;
@@ -1265,9 +1233,6 @@
       opacity: 1;
     }
 
-    /* -------------------------------------------------------------
-       RESPONSIVE ADAPTATIONS: TABLETS & MOBILE SCREENS
-       ------------------------------------------------------------- */
     @media (max-width: 1024px) {
       .portal-header {
         padding: 12px 18px;
@@ -1336,7 +1301,7 @@
       }
 
       .user-details {
-        display: none; /* Keep avatar & role icon only on mobile for clean header */
+        display: none;
       }
 
       .user-profile-badge {
@@ -1345,7 +1310,7 @@
       }
 
       .sync-btn span {
-        display: none; /* Icon-only on mobile */
+        display: none;
       }
 
       .sync-btn {
@@ -1367,7 +1332,6 @@
         border-radius: var(--radius-md);
       }
 
-      /* KPI Cards on Mobile */
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
@@ -1396,7 +1360,6 @@
         font-size: 0.65rem;
       }
 
-      /* Calendar Section Controls */
       .calendar-section-header {
         flex-direction: column;
         align-items: stretch;
@@ -1429,7 +1392,6 @@
         justify-content: center;
       }
 
-      /* Calendar Grid Responsive Scale */
       .calendar-grid-container {
         grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
         gap: 3px !important;
@@ -1503,7 +1465,6 @@
         text-overflow: ellipsis !important;
       }
 
-      /* Table Controls & Search */
       .table-controls {
         flex-direction: column;
         align-items: stretch;
@@ -1538,13 +1499,12 @@
       }
 
       .admin-table {
-        min-width: 720px; /* Preserve columns with smooth horizontal touch scrolling */
+        min-width: 720px;
       }
 
-      /* Modals on Mobile */
       .modal-backdrop {
         padding: 10px;
-        align-items: flex-end; /* Bottom drawer on mobile */
+        align-items: flex-end;
       }
 
       .modal-box {
@@ -1639,21 +1599,19 @@
       }
 
       .booking-pill i {
-        display: none; /* Hide icon on narrowest screens to save space for guest name */
+        display: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Vanta.NET 3D Interactive Animated Background -->
   <div id="vanta-bg" class="vanta-background-container">
     <div class="vanta-overlay-mask"></div>
   </div>
 
   <div class="app-root">
 
-    <!-- Top Navigation Header -->
     <header class="portal-header">
       <a href="index.html" class="header-brand" title="View Public Homestay Website">
         <img src="logo-512.png" alt="Island Palms Logo" class="brand-logo-img">
@@ -1663,7 +1621,6 @@
         </div>
       </a>
 
-      <!-- Central Tabs -->
       <nav class="header-center-nav">
         <button class="nav-tab-btn active" data-tab="tab-calendar">
           <i class="fa-solid fa-calendar-days"></i> Calendar
@@ -1680,7 +1637,6 @@
         </button>
       </nav>
 
-      <!-- Right Header Actions -->
       <div class="header-actions">
         <button class="sync-btn" id="btnSyncSheets" title="Sync Live Bookings with Google Sheets">
           <i class="fa-solid fa-rotate"></i>
@@ -1700,14 +1656,10 @@
       </div>
     </header>
 
-    <!-- Main Content Area -->
     <main class="main-container">
 
-      <!-- ============================================================== -->
-      <!-- TAB 1: CALENDAR & OCCUPANCY VIEW -->
-      <!-- ============================================================== -->
       <section id="tab-calendar" class="tab-pane active">
-        <!-- KPI Ribbon -->
+
         <div class="kpi-grid">
           <div class="glass-card kpi-card" style="--kpi-color: #34d399; --kpi-glow: rgba(52,211,153,0.25);">
             <div class="kpi-header">
@@ -1746,7 +1698,6 @@
           </div>
         </div>
 
-        <!-- Calendar Container -->
         <div class="glass-card">
           <div class="calendar-section-header">
             <div class="calendar-title-group">
@@ -1773,7 +1724,6 @@
             </div>
           </div>
 
-          <!-- Day Headers -->
           <div class="calendar-grid-container" style="margin-bottom: 6px;">
             <div class="cal-day-name">Sun</div>
             <div class="cal-day-name">Mon</div>
@@ -1784,16 +1734,12 @@
             <div class="cal-day-name">Sat</div>
           </div>
 
-          <!-- Dynamic 35/42 Calendar Cells -->
           <div class="calendar-grid-container" id="calendarGridBody">
-            <!-- Rendered by JS -->
+
           </div>
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 2: BOOKINGS LIST & VERIFICATION QUEUE -->
-      <!-- ============================================================== -->
       <section id="tab-bookings" class="tab-pane" style="display: none;">
         <div class="glass-card">
           <div class="table-controls">
@@ -1826,19 +1772,16 @@
                 </tr>
               </thead>
               <tbody id="bookingsTableBody">
-                <!-- Rendered by JS -->
+
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 3: ANALYTICS & REVENUE REPORTS -->
-      <!-- ============================================================== -->
       <section id="tab-analytics" class="tab-pane" style="display: none;">
         <div class="analytics-grid">
-          <!-- Monthly Revenue Chart Card -->
+
           <div class="glass-card">
             <div class="chart-header">
               <div class="chart-title">
@@ -1849,11 +1792,10 @@
             </div>
 
             <div class="chart-bars-wrap" id="analyticsChartWrap">
-              <!-- Rendered via JS -->
+
             </div>
           </div>
 
-          <!-- Room Occupancy Breakdown -->
           <div class="glass-card">
             <div class="chart-header">
               <div class="chart-title">
@@ -1863,15 +1805,12 @@
             </div>
 
             <div id="roomPopularityList">
-              <!-- Rendered via JS -->
+
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 4: USER & ROLE MANAGEMENT -->
-      <!-- ============================================================== -->
       <section id="tab-users" class="tab-pane" style="display: none;">
         <div class="glass-card" id="userManagementBox">
           <div class="user-mgmt-header">
@@ -1897,13 +1836,12 @@
                 </tr>
               </thead>
               <tbody id="userTableBody">
-                <!-- Rendered by JS -->
+
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Restricted Staff Box (Shown only when logged in as Staff) -->
         <div class="glass-card restricted-box" id="userRestrictedBox" style="display: none;">
           <div class="restricted-icon"><i class="fa-solid fa-lock"></i></div>
           <div class="restricted-title">Admin Access Required</div>
@@ -1915,9 +1853,6 @@
     </main>
   </div>
 
-  <!-- ============================================================== -->
-  <!-- MODAL 1: RESERVATION DETAILS & VERIFICATION -->
-  <!-- ============================================================== -->
   <div class="modal-backdrop" id="modalBookingDetails">
     <div class="modal-box">
       <button class="modal-close-btn" onclick="closeModal('modalBookingDetails')">&times;</button>
@@ -1988,9 +1923,6 @@
     </div>
   </div>
 
-  <!-- ============================================================== -->
-  <!-- MODAL 2: MANUAL / WALK-IN BOOKING -->
-  <!-- ============================================================== -->
   <div class="modal-backdrop" id="modalManualBooking">
     <div class="modal-box">
       <button class="modal-close-btn" onclick="closeModal('modalManualBooking')">&times;</button>
@@ -2052,9 +1984,6 @@
     </div>
   </div>
 
-  <!-- ============================================================== -->
-  <!-- MODAL 3: ADD USER (ADMIN ONLY) -->
-  <!-- ============================================================== -->
   <div class="modal-backdrop" id="modalAddUser">
     <div class="modal-box">
       <button class="modal-close-btn" onclick="closeModal('modalAddUser')">&times;</button>
@@ -2089,29 +2018,23 @@
     </div>
   </div>
 
-  <!-- Toast Notification Pill -->
   <div class="toast-pill" id="adminToast">
     <i class="fa-solid fa-circle-check" style="color: #34d399;"></i>
     <span id="toastMsg">Action completed successfully</span>
   </div>
 
-  <!-- Script Logic -->
   <script>
     (function () {
       'use strict';
 
-      // -------------------------------------------------------------
-      // 1. CONFIGURATION & STATE MANAGEMENT
-      // -------------------------------------------------------------
       const CONFIG = {
-        // Connected Google Apps Script Web App URL
+
         ENDPOINT: 'https://script.google.com/macros/s/AKfycby3VD1DBAjL6s9Rew11LLbV7zAGvHoMFVgLrePORxPAbCkRNdsK8WYjmDWBA9rMBZR0ow/exec',
         STORAGE_KEY: 'iph_active_reservations_db',
         USERS_KEY: 'iph_admin_users_db',
         CURRENT_USER_KEY: 'iph_current_auth_user'
       };
 
-      // Room catalogue
       const ROOMS = [
         { id: 'palm-bliss', name: 'Palm Bliss Couple Room', price: 1850 },
         { id: 'deluxe-seaview', name: 'Deluxe Sea-View Suite', price: 2950 },
@@ -2119,7 +2042,6 @@
         { id: 'coastal-garden', name: 'Coastal Garden Family Loft', price: 3200 }
       ];
 
-      // Default Users Setup
       const DEFAULT_USERS = [
         { id: 'u1', name: 'Mike Paned (Host)', username: 'admin', role: 'admin', status: 'Active' },
         { id: 'u2', name: 'Front Desk Duty Staff', username: 'staff', role: 'staff', status: 'Active' },
@@ -2138,7 +2060,6 @@
         isSyncing: false
       };
 
-      // Initialize Users
       function initAuth() {
         const storedUsers = localStorage.getItem(CONFIG.USERS_KEY);
         if (storedUsers) {
@@ -2152,7 +2073,7 @@
         if (storedAuth) {
           state.currentUser = JSON.parse(storedAuth);
         } else {
-          // Default to Admin
+
           state.currentUser = state.users[0];
           localStorage.setItem(CONFIG.CURRENT_USER_KEY, JSON.stringify(state.currentUser));
         }
@@ -2185,7 +2106,6 @@
         }
       }
 
-      // Switch Role Toggle (Convenient for Host testing)
       document.getElementById('btnSwitchRole').onclick = () => {
         const isCurrentAdmin = state.currentUser.role === 'admin';
         state.currentUser = isCurrentAdmin ? state.users[1] : state.users[0];
@@ -2201,9 +2121,6 @@
         showToast('Elevated to Administrator privileges.');
       };
 
-      // -------------------------------------------------------------
-      // 2. DATA SYNC (GOOGLE SHEETS & LOCAL CACHE)
-      // -------------------------------------------------------------
       async function syncBookings() {
         if (state.isSyncing) return;
         state.isSyncing = true;
@@ -2214,7 +2131,7 @@
         syncText.textContent = 'Syncing...';
 
         try {
-          // Attempt remote fetch from Google Apps Script
+
           const remoteUrl = `${CONFIG.ENDPOINT}?action=getAllBookings&nocache=${Date.now()}`;
           const res = await fetch(remoteUrl);
           const data = await res.json();
@@ -2243,7 +2160,7 @@
         if (raw) {
           state.bookings = JSON.parse(raw);
         } else {
-          // Provide realistic starter data if completely empty
+
           state.bookings = [
             {
               bookingRef: 'IPH-2026-LIVE',
@@ -2304,9 +2221,6 @@
         }
       }
 
-      // -------------------------------------------------------------
-      // 3. CALENDAR RENDERER
-      // -------------------------------------------------------------
       function renderCalendar() {
         const gridEl = document.getElementById('calendarGridBody');
         const titleEl = document.getElementById('calendarMonthTitle');
@@ -2328,14 +2242,12 @@
         const today = new Date();
         const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
 
-        // Render previous month trailing days
         for (let i = firstDayIndex - 1; i >= 0; i--) {
           const dayNum = prevMonthDays - i;
           const cell = createDayCell(dayNum, true, false, null);
           gridEl.appendChild(cell);
         }
 
-        // Render current month days
         for (let day = 1; day <= daysInMonth; day++) {
           const isToday = isCurrentMonth && today.getDate() === day;
           const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -2344,7 +2256,6 @@
           gridEl.appendChild(cell);
         }
 
-        // Trailing days to fill 35 or 42 cells
         const totalRendered = firstDayIndex + daysInMonth;
         const remaining = (totalRendered > 35 ? 42 : 35) - totalRendered;
         for (let d = 1; d <= remaining; d++) {
@@ -2406,7 +2317,6 @@
           });
         }
 
-        // Cell tap opens booking details or logs quick walk-in reservation
         if (!isOtherMonth) {
           cell.style.cursor = 'pointer';
           cell.onclick = () => {
@@ -2425,9 +2335,6 @@
         return cell;
       }
 
-      // -------------------------------------------------------------
-      // 4. BOOKINGS TABLE & VERIFICATION QUEUE
-      // -------------------------------------------------------------
       function renderBookingsTable() {
         const tbody = document.getElementById('bookingsTableBody');
         const searchTerm = document.getElementById('bookingSearchInput').value.toLowerCase().trim();
@@ -2461,7 +2368,6 @@
           const user = state.currentUser;
           const isAdmin = user && user.role === 'admin';
 
-          // Verification action button available to BOTH Admin and Staff
           let actionButtons = `
             <div class="action-btn-group">
               ${isPending ? `<button class="btn-verify-action" onclick="window.verifyBookingDirect('${b.bookingRef}')" title="Verify & Confirm Deposit"><i class="fa-solid fa-check-double"></i> Verify</button>` : ''}
@@ -2487,22 +2393,17 @@
           tbody.appendChild(tr);
         });
 
-        // Update pending counter badge
         const pendingCount = state.bookings.filter(b => b.status === 'Pending Deposit').length;
         const pendingBadge = document.getElementById('pendingBadgeCount');
         pendingBadge.textContent = pendingCount;
         pendingBadge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
       }
 
-      // -------------------------------------------------------------
-      // 5. ANALYTICS & KPIS
-      // -------------------------------------------------------------
       function renderAnalytics() {
         const valid = state.bookings.filter(b => b.status !== 'Cancelled');
         const confirmed = valid.filter(b => b.status === 'Confirmed');
         const pending = valid.filter(b => b.status === 'Pending Deposit');
 
-        // Parse revenue
         let totalRevenue = 0;
         let totalDeposits = 0;
 
@@ -2515,19 +2416,16 @@
           }
         });
 
-        // KPIs
         document.getElementById('statActiveBookings').textContent = valid.length;
         document.getElementById('statPendingCount').textContent = `${pending.length} Pending`;
         document.getElementById('statGrossRevenue').textContent = `₱${totalRevenue.toLocaleString()}`;
         document.getElementById('statDepositsSecured').textContent = `₱${totalDeposits.toLocaleString()}`;
 
-        // Estimated Occupancy Rate (30 days * 4 suites = 120 room nights)
         let bookedNights = 0;
         valid.forEach(b => bookedNights += (parseInt(b.nights, 10) || 1));
         const occupancyPct = Math.min(100, Math.round((bookedNights / 120) * 100));
         document.getElementById('statOccupancyRate').textContent = `${occupancyPct}%`;
 
-        // Monthly Bars Chart
         const chartWrap = document.getElementById('analyticsChartWrap');
         chartWrap.innerHTML = '';
 
@@ -2547,7 +2445,6 @@
           chartWrap.appendChild(col);
         });
 
-        // Room Popularity List
         const roomList = document.getElementById('roomPopularityList');
         roomList.innerHTML = '';
 
@@ -2571,9 +2468,6 @@
         });
       }
 
-      // -------------------------------------------------------------
-      // 6. USER MANAGEMENT
-      // -------------------------------------------------------------
       function renderUsers() {
         const tbody = document.getElementById('userTableBody');
         tbody.innerHTML = '';
@@ -2603,9 +2497,6 @@
         });
       }
 
-      // -------------------------------------------------------------
-      // 7. ACTIONS & MODALS
-      // -------------------------------------------------------------
       function openBookingModal(booking) {
         state.activeBookingForModal = booking;
         document.getElementById('modalDetailRef').textContent = booking.bookingRef;
@@ -2628,7 +2519,6 @@
         if (b) openBookingModal(b);
       };
 
-      // Direct verification button
       window.verifyBookingDirect = async function (ref) {
         const booking = state.bookings.find(item => item.bookingRef === ref);
         if (!booking) return;
@@ -2638,7 +2528,6 @@
         renderAll();
         showToast(`Reservation ${ref} verified & confirmed!`);
 
-        // Send atomic update to Google Sheets
         try {
           await fetch(CONFIG.ENDPOINT, {
             method: 'POST',
@@ -2654,7 +2543,6 @@
         }
       };
 
-      // Delete/Cancel booking (Admin Only)
       window.deleteBookingDirect = function (ref) {
         if (state.currentUser.role !== 'admin') {
           alert('⚠️ Permission Denied: Only Administrators can cancel or delete reservations.');
@@ -2669,7 +2557,6 @@
         }
       };
 
-      // Toggle User Role
       window.toggleUserRole = function (id) {
         if (state.currentUser.role !== 'admin') {
           alert('Permission Denied: Only Admins can modify team roles.');
@@ -2698,7 +2585,6 @@
         document.getElementById(id).classList.remove('active');
       };
 
-      // Save Booking Status from modal
       document.getElementById('btnSaveBookingStatus').onclick = async () => {
         const b = state.activeBookingForModal;
         if (!b) return;
@@ -2710,7 +2596,6 @@
         renderAll();
         showToast(`Updated ${b.bookingRef} status to: ${newStatus}`);
 
-        // Sync to remote sheet
         try {
           await fetch(CONFIG.ENDPOINT, {
             method: 'POST',
@@ -2726,7 +2611,6 @@
         }
       };
 
-      // Manual Booking Submission
       document.getElementById('formManualBooking').onsubmit = async (e) => {
         e.preventDefault();
         const ref = 'IPH-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
@@ -2764,7 +2648,6 @@
         renderAll();
         showToast(`Manual booking created! Reference: ${ref}`);
 
-        // Push to Google Sheets
         try {
           await fetch(CONFIG.ENDPOINT, {
             method: 'POST',
@@ -2776,7 +2659,6 @@
         }
       };
 
-      // Add User Form
       document.getElementById('formAddUser').onsubmit = (e) => {
         e.preventDefault();
         const name = document.getElementById('newUserName').value.trim();
@@ -2798,7 +2680,6 @@
         showToast(`Added team member: ${name} (${role.toUpperCase()})`);
       };
 
-      // Toast Helper
       function showToast(msg) {
         const toast = document.getElementById('adminToast');
         document.getElementById('toastMsg').textContent = msg;
@@ -2806,7 +2687,6 @@
         setTimeout(() => toast.classList.remove('show'), 3500);
       }
 
-      // Render Master Loop
       function renderAll() {
         renderCalendar();
         renderBookingsTable();
@@ -2814,10 +2694,6 @@
         renderUsers();
       }
 
-      // -------------------------------------------------------------
-      // 8. EVENT LISTENERS & SETUP
-      // -------------------------------------------------------------
-      // Tabs Switcher
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
@@ -2830,7 +2706,6 @@
         };
       });
 
-      // Calendar Nav
       document.getElementById('btnCalPrev').onclick = () => {
         state.selectedMonth--;
         if (state.selectedMonth < 0) {
@@ -2860,7 +2735,6 @@
         renderCalendar();
       };
 
-      // Filter pills on Table
       document.querySelectorAll('.filter-pill').forEach(pill => {
         pill.onclick = () => {
           document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
@@ -2885,14 +2759,12 @@
         document.getElementById('modalAddUser').classList.add('active');
       };
 
-      // Bootstrap
       initAuth();
       syncBookings();
 
     })();
   </script>
 
-  <!-- Three.js (r121) & Vanta.NET 3D Animated Background Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
   <script>
@@ -2911,8 +2783,8 @@
               minWidth: 200.00,
               scale: 1.00,
               scaleMobile: 1.00,
-              color: 0x38bdf8,            // Signature Island Palms coastal logo blue
-              backgroundColor: 0x061929,  // Deep coastal ocean night
+              color: 0x38bdf8,
+              backgroundColor: 0x061929,
               points: 12.00,
               maxDistance: 22.00,
               spacing: 16.00,

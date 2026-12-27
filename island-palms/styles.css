@@ -1,12 +1,7 @@
-/* ==========================================================================
-   THE ISLAND PALMS HOMESTAY - MODERN COASTAL HOSPITALITY STYLESHEET
-   Location: Boulevard St, Lucap, Alaminos City, Pangasinan
-   Proximity: 3-Min Walk to Lucap Wharf & Hundred Islands Gateway
-   ========================================================================== */
 
-/* --- CSS Variables & Theme Tokens --- */
+
 :root {
-  /* Coastal Palette */
+
   --palm-900: #0a311d;
   --palm-800: #124d30;
   --palm-700: #18633f;
@@ -52,12 +47,10 @@
   --text-muted: #73879a;
   --text-white: #ffffff;
 
-  /* Typography */
   --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Elevation & Shadows */
   --shadow-sm: 0 2px 8px rgba(12, 43, 69, 0.05);
   --shadow-md: 0 8px 24px rgba(12, 43, 69, 0.08);
   --shadow-lg: 0 16px 36px rgba(12, 43, 69, 0.12);
@@ -65,20 +58,17 @@
   --shadow-palm: 0 10px 30px rgba(24, 99, 63, 0.22);
   --shadow-glow: 0 0 25px rgba(40, 160, 103, 0.25);
 
-  /* Radii */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-full: 9999px;
 
-  /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-bounce: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* --- Reset & Global Baseline --- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -119,7 +109,6 @@ a {
   transition: color var(--transition-fast);
 }
 
-/* --- Layout Utility Classes --- */
 .container {
   width: 100%;
   max-width: 1240px;
@@ -199,7 +188,6 @@ a {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* --- Top Utility Bar --- */
 .top-announcement {
   background: var(--ocean-950);
   color: #ffffff;
@@ -268,7 +256,6 @@ a {
   100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(58, 232, 149, 0); }
 }
 
-/* --- Main Navigation Header --- */
 .site-header {
   position: sticky;
   top: 0;
@@ -294,7 +281,6 @@ a {
   height: 78px;
 }
 
-/* Brand Logo */
 .brand-link {
   display: flex;
   align-items: center;
@@ -354,7 +340,6 @@ a {
   white-space: nowrap;
 }
 
-/* Nav Links */
 .nav-menu {
   display: flex;
   align-items: center;
@@ -397,7 +382,6 @@ a {
   gap: 12px;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -499,7 +483,6 @@ a {
   padding: 8px;
 }
 
-/* --- Hero Section --- */
 .hero-section {
   position: relative;
   min-height: 88vh;
@@ -632,7 +615,6 @@ a {
   color: #5eead4;
 }
 
-/* --- Floating Quick-Reservation Bar --- */
 .quick-reserve-wrapper {
   position: relative;
   z-index: 10;
@@ -723,7 +705,6 @@ a {
   padding: 0 28px;
 }
 
-/* Quick Bar Promo Ribbon */
 .quick-reserve-footer {
   display: flex;
   align-items: center;
@@ -753,7 +734,6 @@ a {
   font-weight: 600;
 }
 
-/* --- Value Propositions Strip --- */
 .value-props-strip {
   padding: 50px 0;
   background: #ffffff;
@@ -827,7 +807,6 @@ a {
   margin-top: 4px;
 }
 
-/* --- Room Showcase --- */
 .room-filter-nav {
   display: flex;
   align-items: center;
@@ -871,7 +850,6 @@ a {
   gap: 32px;
 }
 
-/* Room Card */
 .room-card {
   background: #ffffff;
   border-radius: var(--radius-xl);
@@ -970,7 +948,6 @@ a {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-/* Room Card Body */
 .room-card-body {
   padding: 24px;
   display: flex;
@@ -1047,7 +1024,6 @@ a {
   color: var(--ocean-600);
 }
 
-/* Room Price & Action Footer */
 .room-card-footer {
   margin-top: auto;
   padding-top: 18px;
@@ -1115,7 +1091,6 @@ a {
   margin-top: 2px;
 }
 
-/* --- Hundred Islands Tour Add-on Planner --- */
 .tour-planner-section {
   position: relative;
   background: linear-gradient(180deg, var(--sand-100) 0%, #ffffff 100%);
@@ -1272,7 +1247,6 @@ a {
   text-align: center;
 }
 
-/* Planner Summary Sticky Box */
 .planner-summary-card {
   position: sticky;
   top: 100px;
@@ -1400,7 +1374,6 @@ a {
   font-size: 1rem;
 }
 
-/* --- Interactive Map & Neighborhood Guide --- */
 .neighborhood-section {
   background: var(--surface-white);
 }
@@ -1412,7 +1385,6 @@ a {
   align-items: start;
 }
 
-/* Custom Interactive Map Stylized Container */
 .map-visual-container {
   background: var(--sand-100);
   border-radius: var(--radius-xl);
@@ -1495,7 +1467,6 @@ a {
 .legend-dot.wharf { background-color: var(--ocean-600); }
 .legend-dot.lighthouse { background-color: var(--sunset-500); }
 
-/* Walking Distance Guide Cards */
 .walking-guide-header {
   margin-bottom: 20px;
 }
@@ -1593,7 +1564,6 @@ a {
   color: var(--text-muted);
 }
 
-/* Local Insider Tip Box */
 .insider-tip-box {
   margin-top: 24px;
   background: linear-gradient(135deg, var(--ocean-900), var(--ocean-950));
@@ -1623,7 +1593,6 @@ a {
   line-height: 1.5;
 }
 
-/* --- FAQ Accordion Section --- */
 .faq-section {
   background: var(--sand-50);
 }
@@ -1703,7 +1672,6 @@ a {
   line-height: 1.65;
 }
 
-/* --- Reviews & Guest Trust --- */
 .reviews-section {
   background: #ffffff;
 }
@@ -1853,7 +1821,6 @@ a {
   color: var(--text-muted);
 }
 
-/* --- Multi-Platform Verified Ratings Showcase --- */
 .ota-ratings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -2016,7 +1983,6 @@ a {
   color: var(--palm-500);
 }
 
-/* --- Direct Booking Modal (Multi-Step Checkout) --- */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -2099,7 +2065,6 @@ a {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Modal Multi-Step Indicator */
 .modal-step-progress {
   display: flex;
   align-items: center;
@@ -2158,7 +2123,6 @@ a {
   margin: 0 12px;
 }
 
-/* Modal Body Scroll Area */
 .modal-scroll-body {
   padding: 28px;
   overflow-y: auto;
@@ -2173,7 +2137,6 @@ a {
   display: block;
 }
 
-/* Form Groups inside Modal */
 .form-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2221,7 +2184,6 @@ a {
   box-shadow: 0 0 0 3px rgba(40, 160, 103, 0.15);
 }
 
-/* Payment Method Cards */
 .payment-methods-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2297,7 +2259,6 @@ a {
   color: var(--text-muted);
 }
 
-/* Payment Instructions Box */
 .payment-details-box {
   background: var(--sand-100);
   border-radius: var(--radius-md);
@@ -2345,7 +2306,6 @@ a {
   color: var(--text-primary);
 }
 
-/* Step 3: Confirmation Banner & Action Center */
 .confirmation-card {
   text-align: center;
   padding: 10px 0;
@@ -2406,7 +2366,6 @@ a {
   box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
 }
 
-/* Modal Footer Buttons */
 .modal-footer {
   padding: 18px 28px;
   background: #ffffff;
@@ -2417,12 +2376,10 @@ a {
   gap: 12px;
 }
 
-/* --- Quick View Room Modal --- */
 .quick-view-modal-card {
   max-width: 650px;
 }
 
-/* --- Floating Mobile CTA Bar --- */
 .mobile-sticky-bar {
   display: none;
   position: fixed;
@@ -2460,7 +2417,6 @@ a {
   line-height: 1;
 }
 
-/* --- Footer --- */
 .site-footer {
   background: var(--ocean-950);
   color: #ffffff;
@@ -2570,7 +2526,6 @@ a {
   text-decoration: underline;
 }
 
-/* Toast Notification */
 .toast-notice {
   position: fixed;
   bottom: 24px;
@@ -2601,7 +2556,6 @@ a {
   color: #4ade80;
 }
 
-/* --- Mobile Navigation Drawer --- */
 .mobile-nav-drawer {
   position: fixed;
   top: 0;
@@ -2659,9 +2613,8 @@ a {
   gap: 12px;
 }
 
-/* --- Responsive Media Queries --- */
 @media (max-width: 1080px) {
-  /* Top Utility Bar */
+
   .top-announcement {
     padding: 6px 0;
   }
@@ -2676,10 +2629,9 @@ a {
   }
   .top-bar-left .top-item:first-child,
   .top-bar-right > .top-item:last-child {
-    display: none; /* Hide full street address and raw phone string on tablet/mobile to keep bar compact */
+    display: none;
   }
 
-  /* Main Navigation Header: Switch to Drawer */
   .nav-menu {
     display: none !important;
   }
@@ -2689,14 +2641,13 @@ a {
     justify-content: center;
   }
   .nav-actions .btn:not(.btn-trigger-booking) {
-    display: none; /* Hide secondary buttons from header; keep Book Direct and hamburger */
+    display: none;
   }
   .nav-actions .btn-trigger-booking {
     padding: 8px 14px;
     font-size: 0.85rem;
   }
 
-  /* Hero Section */
   .hero-section {
     min-height: auto;
     padding: 40px 0 85px 0;
@@ -2726,7 +2677,6 @@ a {
     margin-bottom: 28px;
   }
 
-  /* Floating Quick-Reservation Bar */
   .quick-reserve-bar {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
@@ -2739,7 +2689,6 @@ a {
     width: 100%;
   }
 
-  /* Planner & Neighborhood Layouts */
   .planner-layout {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -2753,7 +2702,6 @@ a {
     gap: 24px;
   }
 
-  /* Grid Layouts on Tablet */
   .rooms-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -2770,7 +2718,7 @@ a {
 
 @media (max-width: 768px) {
   .top-announcement {
-    display: none; /* Mobile displays status inside hero & drawer */
+    display: none;
   }
   .site-header {
     height: 68px;
@@ -2804,7 +2752,7 @@ a {
     display: flex;
   }
   body {
-    padding-bottom: 74px; /* Space for mobile sticky bar */
+    padding-bottom: 74px;
   }
   .footer-grid {
     grid-template-columns: 1fr;
@@ -2827,7 +2775,6 @@ a {
   }
 }
 
-/* --- Floating Contact Widget (Messenger & Mobile Phone) --- */
 .floating-chat-widget {
   position: fixed;
   bottom: 28px;
@@ -2998,7 +2945,6 @@ a {
   transform: translateX(0);
 }
 
-/* --- Print Stylesheet for Guest Voucher --- */
 @media print {
   body * {
     visibility: hidden;
@@ -3024,10 +2970,6 @@ a {
   }
 }
 
-
-/* ====================================================
-   DEMO TIER SWITCHER & DUAL-THEME STYLING
-   ==================================================== */
 .tier-bar-wrapper {
   position: sticky;
   top: 0;
@@ -3177,7 +3119,6 @@ a {
   background: rgba(24, 99, 63, 0.16);
 }
 
-/* Tier Status Banner */
 .tier-status-banner {
   background: rgba(24, 99, 63, 0.08);
   border-bottom: 1px solid rgba(24, 99, 63, 0.18);
@@ -3217,7 +3158,6 @@ a {
   color: #93c5fd;
 }
 
-/* Tier Locked Feature Overlays */
 .tier-locked-overlay {
   position: absolute;
   top: 0;
@@ -3256,7 +3196,6 @@ a {
   margin-bottom: 0.5rem;
 }
 
-/* Compare Tiers Modal */
 .tier-modal-backdrop {
   position: fixed;
   top: 0;
@@ -3313,7 +3252,6 @@ a {
   color: var(--text-primary);
 }
 
-/* Dark Theme Global Overrides */
 [data-theme="dark"] {
   --surface-white: #06131e;
   --surface-card: #0b1f30;

@@ -46,7 +46,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Ambient background mesh */
     .bg-mesh {
       position: fixed;
       top: 0;
@@ -54,7 +53,7 @@
       right: 0;
       bottom: 0;
       z-index: -1;
-      background: 
+      background:
         radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.08) 0%, transparent 42%),
         radial-gradient(circle at 88% 35%, rgba(16, 185, 129, 0.07) 0%, transparent 45%),
         radial-gradient(circle at 50% 85%, rgba(2, 132, 199, 0.05) 0%, transparent 50%),
@@ -69,9 +68,6 @@
       padding: 0 1.25rem;
     }
 
-    /* ====================================================
-       DEMO TIER SWITCHER (STICKY FLOATING CONTROLLER)
-       ==================================================== */
     .tier-bar-wrapper {
       position: sticky;
       top: 0;
@@ -177,7 +173,6 @@
       background: rgba(20, 184, 166, 0.16);
     }
 
-    /* Active Plan Status Banner */
     .tier-status-banner {
       background: rgba(20, 184, 166, 0.1);
       border-bottom: 1px solid rgba(20, 184, 166, 0.2);
@@ -201,9 +196,6 @@
       color: #38bdf8;
     }
 
-    /* ====================================================
-       SITE NAVIGATION HEADER
-       ==================================================== */
     .site-nav {
       padding: 1.1rem 0;
       border-bottom: 1px solid var(--border-color);
@@ -300,9 +292,6 @@
       transform: translateY(-1px);
     }
 
-    /* ====================================================
-       HERO SECTION
-       ==================================================== */
     .hero {
       position: relative;
       padding: 4.8rem 0 3.8rem;
@@ -442,9 +431,6 @@
       color: var(--text-dim);
     }
 
-    /* ====================================================
-       SECTION COMMON STYLES
-       ==================================================== */
     .section-header {
       text-align: center;
       max-width: 680px;
@@ -480,9 +466,6 @@
       font-size: 0.98rem;
     }
 
-    /* ====================================================
-       LIVE INVENTORY & RESTOCK STATUS TRACKER (TIER 2+ FEATURE)
-       ==================================================== */
     .inventory-section {
       padding: 4.5rem 0 3rem;
       position: relative;
@@ -569,7 +552,6 @@
       box-shadow: 0 2px 10px var(--rx-teal-glow);
     }
 
-    /* Inventory Table / Grid */
     .inventory-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -687,7 +669,6 @@
       color: #ffffff;
     }
 
-    /* Lock Overlay for Tier Limitations */
     .tier-lock-overlay {
       position: absolute;
       top: 0;
@@ -740,9 +721,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* ====================================================
-       PRESCRIPTION (RX) & REFILL UPLOAD (TIER 2+ FEATURE)
-       ==================================================== */
     .upload-section {
       padding: 2rem 0 4rem;
     }
@@ -849,7 +827,6 @@
       border-color: var(--rx-teal-light);
     }
 
-    /* Senior Citizen / PWD Verification Box */
     .discount-calc-box {
       background: rgba(20, 184, 166, 0.06);
       border: 1px solid rgba(20, 184, 166, 0.2);
@@ -867,9 +844,6 @@
       cursor: pointer;
     }
 
-    /* ====================================================
-       TIER 3 EXCLUSIVE: PHARMACIST RESTOCK & GENERIC FINDER
-       ==================================================== */
     .tier3-section {
       background: linear-gradient(180deg, rgba(2, 132, 199, 0.08) 0%, transparent 100%);
       border: 1px solid rgba(2, 132, 199, 0.25);
@@ -922,9 +896,6 @@
       font-weight: 700;
     }
 
-    /* ====================================================
-       FOOTER & LOCATION SECTION
-       ==================================================== */
     .location-section {
       padding: 4rem 0 2rem;
       border-top: 1px solid var(--border-color);
@@ -974,9 +945,6 @@
       color: var(--text-dim);
     }
 
-    /* ====================================================
-       MODAL: TIER SPECIFICATION & PRICING MATRIX
-       ==================================================== */
     .modal-backdrop {
       position: fixed;
       top: 0;
@@ -1054,7 +1022,6 @@
       color: #64748b;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1078,9 +1045,6 @@
       transform: translateY(0);
     }
 
-    /* ====================================================
-       RESPONSIVE ADAPTATIONS (MOBILE & TABLETS)
-       ==================================================== */
     @media (max-width: 992px) {
       .hero-title {
         font-size: 2.6rem;
@@ -1126,10 +1090,7 @@
         padding: 1.4rem;
       }
     }
-  
-    /* ====================================================
-       LIGHT THEME & DUAL-THEME SYSTEM
-       ==================================================== */
+
     :root {
       --theme-transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1149,7 +1110,7 @@
     }
 
     [data-theme="light"] .bg-mesh {
-      background: 
+      background:
         radial-gradient(circle at 15% 15%, rgba(13, 148, 136, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05) 0%, transparent 45%),
         #f8fafc !important;
@@ -1174,7 +1135,6 @@
       color: #0f172a !important;
     }
 
-    /* Theme Toggle Button Style */
     .theme-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -1286,12 +1246,8 @@
 </head>
 <body>
 
-  <!-- Ambient background mesh -->
   <div class="bg-mesh"></div>
 
-  <!-- ====================================================
-       INTERACTIVE TIER SWITCHER DOCK (FLOATING DEMO CONTROL)
-       ==================================================== -->
   <aside class="tier-bar-wrapper" aria-label="Interactive Demo Controls">
     <div class="container">
       <div class="tier-bar">
@@ -1329,7 +1285,6 @@
     </div>
   </aside>
 
-  <!-- Dynamic Active Tier Status Banner -->
   <div class="tier-status-banner" id="tier-status-bar">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
       <span id="tier-status-text">
@@ -1339,9 +1294,6 @@
     </div>
   </div>
 
-  <!-- ====================================================
-       SITE NAVIGATION HEADER
-       ==================================================== -->
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="#" class="logo-wrapper">
@@ -1366,9 +1318,6 @@
     </div>
   </header>
 
-  <!-- ====================================================
-       HERO SECTION
-       ==================================================== -->
   <section class="hero">
     <div class="container">
       <div class="hero-content">
@@ -1415,9 +1364,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       LIVE MEDICINE INVENTORY & RESTOCK STATUS TRACKER (TIER 2+ FEATURE)
-       ==================================================== -->
   <section class="inventory-section" id="inventory">
     <div class="container">
       <div class="section-header">
@@ -1430,12 +1376,11 @@
 
       <div class="inventory-container" id="inventory-box">
 
-        <!-- TIER 1 LOCK OVERLAY (Locked in Tier 1) -->
         <div class="tier-lock-overlay" id="inventory-tier-lock">
           <div class="lock-icon-circle">🔒</div>
           <h3 class="lock-title">Live Medicine Inventory is a Tier 2+ Feature</h3>
           <p class="lock-desc">
-            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which features a static price list and OTC catalog. 
+            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which features a static price list and OTC catalog.
             Upgrade to <strong>Tier 2 Interactive (₱1,499/mo)</strong> to unlock real-time stock status (In Stock / Low Stock / Needs Restock) for your patients!
           </p>
           <button class="btn-primary" onclick="switchTier(2)">
@@ -1443,7 +1388,6 @@
           </button>
         </div>
 
-        <!-- Filter & Search Controls -->
         <div class="inventory-controls-bar">
           <div class="search-box-wrap">
             <span class="search-icon">🔍</span>
@@ -1459,10 +1403,8 @@
           </div>
         </div>
 
-        <!-- Medicine Cards Grid -->
         <div class="inventory-grid" id="meds-container">
 
-          <!-- Med 1 -->
           <div class="med-card" data-cat="hypertension" data-name="amlodipine norvasc">
             <div>
               <div class="med-header-row">
@@ -1478,7 +1420,6 @@
             </div>
           </div>
 
-          <!-- Med 2 -->
           <div class="med-card" data-cat="hypertension" data-name="losartan cozaar">
             <div>
               <div class="med-header-row">
@@ -1494,7 +1435,6 @@
             </div>
           </div>
 
-          <!-- Med 3 -->
           <div class="med-card" data-cat="diabetes" data-name="metformin glucophage">
             <div>
               <div class="med-header-row">
@@ -1510,7 +1450,6 @@
             </div>
           </div>
 
-          <!-- Med 4 -->
           <div class="med-card" data-cat="antibiotics" data-name="co-amoxiclav augmentin">
             <div>
               <div class="med-header-row">
@@ -1526,7 +1465,6 @@
             </div>
           </div>
 
-          <!-- Med 5 -->
           <div class="med-card" data-cat="hypertension" data-name="atorvastatin lipitor">
             <div>
               <div class="med-header-row">
@@ -1542,7 +1480,6 @@
             </div>
           </div>
 
-          <!-- Med 6 -->
           <div class="med-card" data-cat="vitamins" data-name="vitamin c zinc immunpro conzace">
             <div>
               <div class="med-header-row">
@@ -1563,14 +1500,10 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       PRESCRIPTION (RX) & REFILL UPLOAD WITH SENIOR/PWD DISCOUNT (TIER 2+ FEATURE)
-       ==================================================== -->
   <section class="upload-section" id="upload-rx">
     <div class="container">
       <div class="rx-card" id="rx-card-box">
 
-        <!-- TIER 1 LOCK OVERLAY (Locked in Tier 1) -->
         <div class="tier-lock-overlay" id="rx-tier-lock">
           <div class="lock-icon-circle">🔒</div>
           <h3 class="lock-title">Online Rx Upload is a Tier 2+ Feature</h3>
@@ -1583,7 +1516,7 @@
         </div>
 
         <div class="rx-grid">
-          <!-- File Dropzone -->
+
           <div>
             <div class="section-pill">Skip the Line • Express Counter</div>
             <h2 style="font-family: var(--font-heading); font-size: 1.85rem; margin-bottom: 0.6rem;">
@@ -1604,7 +1537,6 @@
               </div>
             </div>
 
-            <!-- Discount Calculation preview -->
             <div class="discount-calc-box" style="margin-top: 1.25rem;">
               <label class="discount-checkbox-row">
                 <input type="checkbox" id="senior-pwd-check" onchange="calculateDiscount()">
@@ -1628,7 +1560,6 @@
             </div>
           </div>
 
-          <!-- Patient Refill Details Form -->
           <div class="form-inputs-group">
             <div class="form-row">
               <div>
@@ -1676,14 +1607,10 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       TIER 3 EXCLUSIVE: PHARMACIST RESTOCK & GENERIC FINDER
-       ==================================================== -->
   <section class="tier3-section-wrapper" id="generic-finder">
     <div class="container">
       <div class="tier3-section" id="tier3-box">
 
-        <!-- TIER 1 & 2 LOCK OVERLAY -->
         <div class="tier-lock-overlay" id="tier3-lock">
           <div class="lock-icon-circle" style="border-color: #0284c7; color: #38bdf8;">📊</div>
           <h3 class="lock-title">Pharmacist Restock Dashboard is a Tier 3 Feature</h3>
@@ -1738,7 +1665,6 @@
             </div>
           </div>
 
-          <!-- Pharmacist Restock Reorder Alert Matrix -->
           <div style="background: rgba(7, 16, 24, 0.7); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
@@ -1790,9 +1716,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       LOCATION & OPERATING HOURS SECTION
-       ==================================================== -->
   <section class="location-section" id="location">
     <div class="container">
       <div class="loc-grid">
@@ -1844,7 +1767,6 @@
           </div>
         </div>
 
-        <!-- Simulated Map Box -->
         <div class="map-box">
           <div class="map-card-content">
             <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💊</div>
@@ -1863,9 +1785,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       FOOTER
-       ==================================================== -->
   <footer class="site-footer">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 1rem;">
       <div>&copy; 2026 CarePoint Pharmacy & Wellness. All Rights Reserved.</div>
@@ -1873,13 +1792,10 @@
     </div>
   </footer>
 
-  <!-- ====================================================
-       MODAL: TIER COMPARISON MATRIX
-       ==================================================== -->
   <div class="modal-backdrop" id="tier-modal">
     <div class="modal-dialog">
       <button class="modal-close-btn" onclick="closeTierModal()">&times;</button>
-      
+
       <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem;">
         <span class="tier-brand-tag">Pharmacy Matrix</span>
         <h2 style="font-family: var(--font-heading); font-size: 1.5rem; color: #ffffff;">Compare All 3 Website Tiers</h2>
@@ -1956,23 +1872,18 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast-notification">
     <span id="toast-icon">💊</span>
     <span id="toast-message">Plan switched successfully.</span>
   </div>
 
-  <!-- ====================================================
-       INTERACTIVE JAVASCRIPT ENGINE
-       ==================================================== -->
   <script>
-    let currentTier = 2; // Default to Tier 2 Interactive
+    let currentTier = 2;
 
     window.addEventListener('DOMContentLoaded', () => {
       switchTier(2);
     });
 
-    // Tier Switcher Engine
     function switchTier(tierNum) {
       currentTier = tierNum;
 
@@ -1993,7 +1904,7 @@
       const tier3Lock = document.getElementById('tier3-lock');
 
       if (tierNum === 1) {
-        // TIER 1: Starter (₱899/mo)
+
         statusBar.classList.add('t1');
         statusText.innerHTML = `<strong>Viewing: Tier 1 (₱899/mo Starter Plan)</strong> — Store profile & OTC list. Live Stock Inventory & Rx Upload are locked.`;
         invLock.classList.add('active');
@@ -2001,14 +1912,14 @@
         tier3Lock.classList.add('active');
         showToast("Switched to Tier 1 (₱899/mo). Live Inventory & Rx Upload locked.");
       } else if (tierNum === 2) {
-        // TIER 2: Interactive (₱1,499/mo)
+
         statusText.innerHTML = `<strong>Viewing: Tier 2 (₱1,499/mo Interactive Plan)</strong> — Unlocks Live Medicine Stock Tracker + Rx Upload & Senior/PWD Calculator.`;
         invLock.classList.remove('active');
         rxLock.classList.remove('active');
         tier3Lock.classList.add('active');
         showToast("Switched to Tier 2 (₱1,499/mo). Live inventory & Rx upload active!");
       } else if (tierNum === 3) {
-        // TIER 3: Full Platform (₱2,499/mo)
+
         statusBar.classList.add('t3');
         statusText.innerHTML = `<strong>Viewing: Tier 3 (₱2,499/mo Full Platform Plan)</strong> — All features unlocked including Pharmacist Restock Alerts & PO Generator.`;
         invLock.classList.remove('active');
@@ -2018,7 +1929,6 @@
       }
     }
 
-    // Live Medicine Filtering & Search
     function filterMeds() {
       const q = document.getElementById('med-search-input').value.toLowerCase().trim();
       const cards = document.querySelectorAll('.med-card');
@@ -2059,7 +1969,6 @@
       alert(`We will send an SMS alert to your phone once ${medName} stock arrives at the dispensary tomorrow morning!`);
     }
 
-    // Prescription Upload Simulation
     function handleRxUpload(e) {
       const file = e.target.files[0];
       if (file) {
@@ -2070,7 +1979,6 @@
       }
     }
 
-    // Senior / PWD Discount Calculator
     function calculateDiscount() {
       const isChecked = document.getElementById('senior-pwd-check').checked;
       const detailsBox = document.getElementById('discount-calc-details');
@@ -2102,7 +2010,6 @@
       alert("Supplier Purchase Order (PO-0893) drafted successfully! Automated email dispatched to United Laboratories (UNILAB) & Zuellig Pharma.");
     }
 
-    // Modal controls
     function openTierModal() {
       document.getElementById('tier-modal').classList.add('open');
     }
@@ -2119,10 +2026,7 @@
         toast.classList.remove('show');
       }, 3500);
     }
-  
-    /* ====================================================
-       THEME TOGGLE SYSTEM (DARK / LIGHT MODE)
-       ==================================================== */
+
     function initTheme() {
       const savedTheme = localStorage.getItem('demo_theme') || 'dark';
       applyTheme(savedTheme);

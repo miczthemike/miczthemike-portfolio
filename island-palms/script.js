@@ -1,12 +1,8 @@
-/**
- * The Island Palms Homestay - Interactive Hospitality Application
- * Location: Boulevard St, Lucap, Alaminos City, Pangasinan
- */
+
 
 (function () {
   'use strict';
 
-  // --- State Management ---
   const state = {
     checkIn: '',
     checkOut: '',
@@ -18,7 +14,7 @@
     currentStep: 1,
     selectedPaymentMethod: 'gcash',
     bookingRef: '',
-    paymentType: 'deposit', // 'deposit', 'full', 'cash'
+    paymentType: 'deposit',
     rooms: [
       {
         id: 'palm-bliss',
@@ -231,7 +227,6 @@
     ]
   };
 
-  // --- Helper Functions ---
   const formatCurrency = (amount) => {
     return '₱' + Math.round(amount).toLocaleString('en-PH');
   };
@@ -270,10 +265,9 @@
     return diffDays > 0 ? diffDays : 1;
   };
 
-  // --- Initialization ---
   function initDates() {
-    state.checkIn = getTodayDateString(1); // Tomorrow
-    state.checkOut = getTodayDateString(2); // Day after tomorrow
+    state.checkIn = getTodayDateString(1);
+    state.checkOut = getTodayDateString(2);
     state.nights = calculateNights(state.checkIn, state.checkOut);
 
     const checkInInput = document.getElementById('checkInInput');
@@ -331,7 +325,6 @@
     }
   }
 
-  // --- Room Showcase Rendering & Filtering ---
   function renderRooms(filter = 'all') {
     const container = document.getElementById('roomsContainer');
     if (!container) return;
@@ -414,7 +407,6 @@
       container.appendChild(roomCard);
     });
 
-    // Attach listeners
     container.querySelectorAll('.btn-book-room').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const roomId = e.currentTarget.getAttribute('data-room-id');
@@ -452,7 +444,6 @@
     });
   }
 
-  // --- Add-on & Tour Planner ---
   function renderAddons() {
     const boatsContainer = document.getElementById('boatAddonsGrid');
     const activitiesContainer = document.getElementById('activityAddonsGrid');
@@ -543,7 +534,7 @@
       delete state.selectedAddons[addonId];
       showToast(`Removed "${addon.name}" from tour plan`);
     } else {
-      // If selecting a boat, deselect other boats (since groups usually need 1 boat)
+
       if (addon.category === 'boat') {
         state.addonsCatalog.filter(a => a.category === 'boat').forEach(b => {
           delete state.selectedAddons[b.id];
@@ -622,7 +613,6 @@
         const qty = itemState.qty || 1;
         let lineCost = addon.price * (addon.hasQty ? qty : 1);
 
-        // Special promo: Seafood BBQ Kit is free for 2+ nights!
         let promoText = '';
         if (addon.id === 'bbq-setup' && state.nights >= 2) {
           lineCost = 0;
@@ -645,14 +635,13 @@
       });
     }
 
-    // Calculate totals
     let addonsSum = 0;
     selectedKeys.forEach(key => {
       const itemState = state.selectedAddons[key];
       const addon = state.addonsCatalog.find(a => a.id === key);
       if (addon) {
         if (addon.id === 'bbq-setup' && state.nights >= 2) {
-          // free
+
         } else {
           addonsSum += addon.price * (addon.hasQty ? (itemState.qty || 1) : 1);
         }
@@ -678,7 +667,6 @@
     }
   }
 
-  // --- Direct Booking Modal (Multi-Step Checkout) ---
   function openBookingModal(roomId = null) {
     if (roomId) {
       state.selectedRoomId = roomId;
@@ -688,7 +676,6 @@
     const modal = document.getElementById('bookingModal');
     if (!modal) return;
 
-    // Populate fields
     const modalRoomSelect = document.getElementById('modalRoomSelect');
     if (modalRoomSelect) {
       modalRoomSelect.innerHTML = state.rooms.map(r => `
@@ -748,7 +735,6 @@
     const regularSubtotal = selectedRoom.originalPrice * state.nights;
     const directDiscount = regularSubtotal - roomSubtotal;
 
-    // Add-ons
     let addonsTotal = 0;
     const addonNames = [];
     Object.keys(state.selectedAddons).forEach(k => {
@@ -767,7 +753,6 @@
     const grandTotal = roomSubtotal + addonsTotal;
     const depositAmount = Math.round(grandTotal * 0.5);
 
-    // Update Step 1 summary box
     const modalStayDuration = document.getElementById('modalStayDuration');
     const modalRoomTotalDisplay = document.getElementById('modalRoomTotalDisplay');
     const modalAddonsTotalDisplay = document.getElementById('modalAddonsTotalDisplay');
@@ -790,13 +775,11 @@
       modalDiscountPill.textContent = `Direct Promo: Save ${formatCurrency(directDiscount)}`;
     }
 
-    // Step 2 payment displays
     const depositAmtDisplay = document.getElementById('depositAmtDisplay');
     const fullAmtDisplay = document.getElementById('fullAmtDisplay');
     if (depositAmtDisplay) depositAmtDisplay.textContent = formatCurrency(depositAmount);
     if (fullAmtDisplay) fullAmtDisplay.textContent = formatCurrency(grandTotal);
 
-    // Return calculated summary
     return {
       roomName: selectedRoom.name,
       roomSubtotal,
@@ -811,7 +794,6 @@
   function showStep(stepNumber) {
     state.currentStep = stepNumber;
 
-    // Step panels
     const step1 = document.getElementById('bookingStep1');
     const step2 = document.getElementById('bookingStep2');
     const step3 = document.getElementById('bookingStep3');
@@ -820,7 +802,6 @@
     if (step2) step2.classList.toggle('active', stepNumber === 2);
     if (step3) step3.classList.toggle('active', stepNumber === 3);
 
-    // Indicators
     const ind1 = document.getElementById('stepInd1');
     const ind2 = document.getElementById('stepInd2');
     const ind3 = document.getElementById('stepInd3');
@@ -831,7 +812,6 @@
       ind3.className = `step-indicator-item ${stepNumber === 3 ? 'active' : ''}`;
     }
 
-    // Footer buttons
     const btnModalBack = document.getElementById('btnModalBack');
     const btnModalNext = document.getElementById('btnModalNext');
     const btnModalSubmit = document.getElementById('btnModalSubmit');
@@ -840,7 +820,6 @@
     if (btnModalNext) btnModalNext.style.display = (stepNumber === 1) ? 'inline-flex' : 'none';
     if (btnModalSubmit) btnModalSubmit.style.display = (stepNumber === 2) ? 'inline-flex' : 'none';
 
-    // If step 3, populate confirmation
     if (stepNumber === 3) {
       populateConfirmation();
     }
@@ -853,7 +832,6 @@
     const guestEmail = document.getElementById('guestEmail')?.value.trim() || 'guest@example.com';
     const guestRequests = document.getElementById('guestNotes')?.value.trim() || 'Standard check-in';
 
-    // Generate unique Ref ID
     if (!state.bookingRef) {
       state.bookingRef = 'IPH-' + Math.floor(10000 + Math.random() * 90000);
     }
@@ -891,7 +869,6 @@
       `;
     }
 
-    // Format pre-filled messages
     const formattedMessage = `Hi The Island Palms Homestay! I would like to confirm my direct booking:
 Booking Reference: ${state.bookingRef}
 Guest: ${guestName} (${guestPhone})
@@ -904,7 +881,6 @@ Notes: ${guestRequests}
 
 Looking forward to our stay at The Island Palms Homestay in Lucap!`;
 
-    // Setup Messenger button
     const btnMessenger = document.getElementById('btnConfirmMessenger');
     if (btnMessenger) {
       btnMessenger.onclick = () => {
@@ -913,7 +889,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       };
     }
 
-    // Setup WhatsApp button
     const btnWhatsApp = document.getElementById('btnConfirmWhatsApp');
     if (btnWhatsApp) {
       btnWhatsApp.onclick = () => {
@@ -922,7 +897,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       };
     }
 
-    // Setup Copy button
     const btnCopy = document.getElementById('btnCopySummary');
     if (btnCopy) {
       btnCopy.onclick = () => {
@@ -934,7 +908,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       };
     }
 
-    // Setup Print Voucher
     const btnPrint = document.getElementById('btnPrintVoucher');
     if (btnPrint) {
       btnPrint.onclick = () => {
@@ -943,23 +916,16 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
     }
   }
 
-  // ------------------------------------------------------------------------
-  // GOOGLE SHEETS RESERVATION BACKEND & DOUBLE-BOOKING SHIELD
-  // ------------------------------------------------------------------------
   const GOOGLE_SHEETS_CONFIG = {
-    // Deployed Google Apps Script Web App URL
+
     ENDPOINT: 'https://script.google.com/macros/s/AKfycby3VD1DBAjL6s9Rew11LLbV7zAGvHoMFVgLrePORxPAbCkRNdsK8WYjmDWBA9rMBZR0ow/exec',
     STORAGE_KEY: 'iph_active_reservations_db'
   };
 
-  /**
-   * Evaluates date collisions:
-   * Formula: New_CheckIn < Existing_CheckOut AND New_CheckOut > Existing_CheckIn
-   */
   function checkLocalCollision(roomName, checkInStr, checkOutStr) {
     const rawDb = localStorage.getItem(GOOGLE_SHEETS_CONFIG.STORAGE_KEY);
     const bookings = rawDb ? JSON.parse(rawDb) : [];
-    
+
     const newIn = new Date(checkInStr);
     const newOut = new Date(checkOutStr);
 
@@ -985,7 +951,7 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
   }
 
   function initBookingModalLogic() {
-    // Modal Close
+
     const closeBtn = document.getElementById('modalCloseBtn');
     if (closeBtn) closeBtn.addEventListener('click', closeBookingModal);
 
@@ -1003,7 +969,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       }
     });
 
-    // Step navigation buttons
     const btnNext = document.getElementById('btnModalNext');
     if (btnNext) {
       btnNext.addEventListener('click', async () => {
@@ -1021,7 +986,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
           return;
         }
 
-        // Pre-validation against double booking
         const calc = updateModalCalculations();
         const collision = checkLocalCollision(calc.roomName, state.checkIn, state.checkOut);
         if (collision.isCollision) {
@@ -1052,12 +1016,10 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
         const guestEmail = document.getElementById('guestEmail')?.value.trim() || 'guest@example.com';
         const guestRequests = document.getElementById('guestNotes')?.value.trim() || 'Standard check-in';
 
-        // Lock button during submission
         btnSubmit.disabled = true;
         const originalBtnHtml = btnSubmit.innerHTML;
         btnSubmit.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Securing Dates...`;
 
-        // Generate Ref ID if not set
         if (!state.bookingRef) {
           state.bookingRef = 'IPH-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
         }
@@ -1083,7 +1045,7 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
         };
 
         try {
-          // If a remote Google Apps Script endpoint is configured, submit via API
+
           if (GOOGLE_SHEETS_CONFIG.ENDPOINT) {
             const response = await fetch(GOOGLE_SHEETS_CONFIG.ENDPOINT, {
               method: 'POST',
@@ -1103,7 +1065,7 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
               state.bookingRef = result.bookingRef;
             }
           } else {
-            // Local fallback validation & storage
+
             const collision = checkLocalCollision(calc.roomName, state.checkIn, state.checkOut);
             if (collision.isCollision) {
               alert(`⚠️ Dates Conflict (Double Booking Shield)\n\nSorry, "${calc.roomName}" is already reserved from ${collision.conflict.checkIn} to ${collision.conflict.checkOut}.\n\nPlease select another room type or adjust your dates.`);
@@ -1116,12 +1078,11 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
             localStorage.setItem(GOOGLE_SHEETS_CONFIG.STORAGE_KEY, JSON.stringify(existingList));
           }
 
-          // Advance to Confirmation Step
           showStep(3);
           showToast('Reservation secured! Reference: ' + state.bookingRef);
         } catch (err) {
           console.warn("Google Sheets submission fallback:", err);
-          // Still advance to Step 3 so the customer is not stranded
+
           showStep(3);
           showToast('Provisional reservation hold generated! Reference: ' + state.bookingRef);
         } finally {
@@ -1131,7 +1092,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       });
     }
 
-    // Payment Option selector
     const paymentOptions = document.querySelectorAll('.payment-card-option');
     paymentOptions.forEach(card => {
       card.addEventListener('click', (e) => {
@@ -1140,7 +1100,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
         target.classList.add('selected');
         state.selectedPaymentMethod = target.getAttribute('data-payment-method');
 
-        // Switch instructions
         const gcashBox = document.getElementById('gcashInstructions');
         const mayaBox = document.getElementById('mayaInstructions');
         const bankBox = document.getElementById('bankInstructions');
@@ -1159,7 +1118,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       });
     });
 
-    // Copy Account Numbers
     document.querySelectorAll('.btn-copy-account').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const num = e.currentTarget.getAttribute('data-copy-num');
@@ -1172,7 +1130,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
     });
   }
 
-  // --- Quick View Modal ---
   function openQuickViewModal(roomId) {
     const room = state.rooms.find(r => r.id === roomId);
     if (!room) return;
@@ -1251,7 +1208,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
     }
   }
 
-  // --- FAQ Accordion ---
   function initFaqAccordion() {
     const faqCards = document.querySelectorAll('.faq-card');
     faqCards.forEach(card => {
@@ -1262,7 +1218,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
         trigger.addEventListener('click', () => {
           const isOpen = card.classList.contains('open');
 
-          // Close all other cards for a clean accordion experience
           faqCards.forEach(c => {
             c.classList.remove('open');
             const cnt = c.querySelector('.faq-content');
@@ -1278,7 +1233,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
     });
   }
 
-  // --- Interactive Map Hotspots ---
   function initInteractiveMap() {
     const placeCards = document.querySelectorAll('.place-item-card');
     const mapPins = document.querySelectorAll('.map-svg-pin');
@@ -1311,7 +1265,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
     });
   }
 
-  // --- Navigation & Mobile Drawer ---
   function initNavigation() {
     const header = document.querySelector('.site-header');
     window.addEventListener('scroll', () => {
@@ -1338,14 +1291,12 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       });
     }
 
-    // Close drawer when clicking any link inside
     drawer?.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         drawer.classList.remove('active');
       });
     });
 
-    // Quick reserve form submit action
     const reserveForm = document.getElementById('quickReserveForm');
     if (reserveForm) {
       reserveForm.addEventListener('submit', (e) => {
@@ -1353,13 +1304,11 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
         const roomTypeSelect = document.getElementById('roomTypeSelect');
         const selectedType = roomTypeSelect ? roomTypeSelect.value : 'all';
 
-        // Scroll to rooms section
         const roomsSection = document.getElementById('rooms');
         if (roomsSection) {
           roomsSection.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Apply room filter if not all
         if (selectedType !== 'all') {
           const filterBtn = document.querySelector(`.room-filter-pill[data-filter="${selectedType}"]`);
           if (filterBtn) {
@@ -1371,14 +1320,12 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       });
     }
 
-    // Connect top Book Now CTA
     document.querySelectorAll('.btn-trigger-booking').forEach(btn => {
       btn.addEventListener('click', () => {
         openBookingModal();
       });
     });
 
-    // Connect Add All to Booking from Tour Planner
     const addAllToBookingBtn = document.getElementById('addAllToBookingBtn');
     if (addAllToBookingBtn) {
       addAllToBookingBtn.addEventListener('click', () => {
@@ -1387,7 +1334,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
     }
   }
 
-  // --- Floating Contact Widget (Messenger & Mobile Phone) ---
   function initFloatingChatWidget() {
     const chatWidget = document.getElementById('floatingChatWidget');
     const chatTrigger = document.getElementById('chatTriggerBtn');
@@ -1409,7 +1355,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       if (chatOptions) chatOptions.setAttribute('aria-hidden', String(!isOpen));
     });
 
-    // Open external links (Messenger) cleanly via window.open so the page never navigates away or pops
     chatWidget.querySelectorAll('[data-external]').forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1418,14 +1363,12 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
       });
     });
 
-    // Close when tapping/clicking outside
     document.addEventListener('click', (e) => {
       if (chatWidget.classList.contains('is-open') && !chatWidget.contains(e.target)) {
         closeWidget();
       }
     });
 
-    // Close on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && chatWidget.classList.contains('is-open')) {
         closeWidget();
@@ -1433,7 +1376,6 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
     });
   }
 
-  // --- Main Bootstrapping ---
   document.addEventListener('DOMContentLoaded', () => {
     initDates();
     renderRooms('all');
@@ -1448,16 +1390,11 @@ Looking forward to our stay at The Island Palms Homestay in Lucap!`;
 
 })();
 
-
-/* ====================================================
-   DEMO TIER SWITCHER & BUYOUT LOGIC
-   ==================================================== */
-let currentDemoTier = 2; // Default to Tier 2 Interactive
+let currentDemoTier = 2;
 
 function switchTier(tierNum) {
   currentDemoTier = tierNum;
 
-  // 1. Update button states
   document.querySelectorAll('.tier-btn').forEach(btn => btn.classList.remove('active', 'tier-1', 'tier-3'));
   const activeBtn = document.getElementById(`btn-tier-${tierNum}`);
   if (activeBtn) {
@@ -1466,7 +1403,6 @@ function switchTier(tierNum) {
     if (tierNum === 3) activeBtn.classList.add('tier-3');
   }
 
-  // 2. Update status banner
   const statusBar = document.getElementById('tier-status-bar');
   const statusText = document.getElementById('tier-status-text');
   if (statusBar && statusText) {
@@ -1523,7 +1459,6 @@ function showDemoToast(msg) {
   }, 3000);
 }
 
-// Theme Switcher Logic
 function initTheme() {
   const savedTheme = localStorage.getItem('island_palms_theme') || 'light';
   applyTheme(savedTheme);
@@ -1553,7 +1488,6 @@ function applyTheme(theme) {
   }
 }
 
-// Whole-House Buyout Calculator Logic
 function calculateBuyout() {
   const nightsSelect = document.getElementById('buyoutNights');
   const guestsRange = document.getElementById('buyoutGuestsRange');
@@ -1570,11 +1504,11 @@ function calculateBuyout() {
 
   const baseRate = 16500;
   let totalCost = baseRate * nights;
-  if (nights === 3) totalCost = totalCost * 0.95; // 5% discount
-  if (nights >= 5) totalCost = totalCost * 0.90; // 10% discount
+  if (nights === 3) totalCost = totalCost * 0.95;
+  if (nights >= 5) totalCost = totalCost * 0.90;
 
   const perPersonPerNight = Math.round(totalCost / nights / guests);
-  const otaEst = Math.round(totalCost * 1.35); // 35% Agoda markup + fees
+  const otaEst = Math.round(totalCost * 1.35);
   const savedPeso = otaEst - Math.round(totalCost);
 
   perPersonText.textContent = `₱${perPersonPerNight.toLocaleString()} / night`;
@@ -1589,13 +1523,11 @@ function sendBuyoutInquiry() {
   window.open(`https://wa.me/639491661887?text=${msg}`, '_blank');
 }
 
-// Intercept booking buttons if in Tier 1
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
-  switchTier(2); // Start in Tier 2 Interactive
+  switchTier(2);
   calculateBuyout();
 
-  // Intercept booking trigger clicks when in Tier 1
   document.querySelectorAll('.btn-trigger-booking').forEach(btn => {
     btn.addEventListener('click', (e) => {
       if (currentDemoTier === 1) {

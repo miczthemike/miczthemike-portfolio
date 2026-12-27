@@ -52,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
   menuSearch?.addEventListener("input", updateMenu);
   updateMenu();
 
-  // Floating Chat Widget Toggle
   const chatWidget = document.getElementById("floatingChatWidget");
   const chatTrigger = document.getElementById("chatTriggerBtn");
   const chatOptions = document.getElementById("chatOptions");
@@ -73,7 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (chatOptions) chatOptions.setAttribute("aria-hidden", String(!isOpen));
   });
 
-  // Open external links (Messenger) via window.open so the page never navigates away
   chatWidget?.querySelectorAll("[data-external]").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
@@ -82,7 +80,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Close when clicking outside
   document.addEventListener("click", (event) => {
     if (chatWidget && chatWidget.classList.contains("is-open") && !chatWidget.contains(event.target)) {
       closeWidget();

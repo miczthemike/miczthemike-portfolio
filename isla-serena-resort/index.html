@@ -46,12 +46,11 @@
       scroll-behavior: smooth;
     }
 
-    /* Ambient background mesh */
     .bg-mesh {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       z-index: -1;
-      background: 
+      background:
         radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 85% 35%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 50% 80%, rgba(13, 148, 136, 0.06) 0%, transparent 50%),
@@ -66,9 +65,6 @@
       padding: 0 1.25rem;
     }
 
-    /* ====================================================
-       DEMO TIER SWITCHER (STICKY FLOATING CONTROLLER)
-       ==================================================== */
     .tier-bar-wrapper {
       position: sticky;
       top: 0;
@@ -175,7 +171,6 @@
       background: rgba(6, 182, 212, 0.16);
     }
 
-    /* Active Plan Status Banner */
     .tier-status-banner {
       background: rgba(6, 182, 212, 0.1);
       border-bottom: 1px solid rgba(6, 182, 212, 0.2);
@@ -199,9 +194,6 @@
       color: #c4b5fd;
     }
 
-    /* ====================================================
-       SITE NAVIGATION HEADER
-       ==================================================== */
     .site-nav {
       padding: 1.1rem 0;
       border-bottom: 1px solid var(--border-color);
@@ -297,9 +289,6 @@
       transform: translateY(-1px);
     }
 
-    /* ====================================================
-       HERO SECTION
-       ==================================================== */
     .hero {
       position: relative;
       padding: 5.5rem 0 4.5rem;
@@ -425,9 +414,6 @@
       color: var(--text-dim);
     }
 
-    /* ====================================================
-       SECTION COMMON STYLES
-       ==================================================== */
     .section-header {
       text-align: center;
       max-width: 680px;
@@ -463,9 +449,6 @@
       font-size: 0.98rem;
     }
 
-    /* ====================================================
-       VILLAS & ROOMS SHOWCASE
-       ==================================================== */
     .villas-section {
       padding: 4.5rem 0 3rem;
     }
@@ -593,9 +576,6 @@
       color: #061118;
     }
 
-    /* ====================================================
-       INTERACTIVE BOOKING CALENDAR & RATE ENGINE (TIER 2+ FEATURE)
-       ==================================================== */
     .booking-section {
       padding: 4rem 0;
     }
@@ -652,7 +632,6 @@
       border-color: var(--resort-cyan);
     }
 
-    /* Booking Summary Card */
     .summary-card-inner {
       background: linear-gradient(145deg, #091724, #050d15);
       border: 1px solid rgba(6, 182, 212, 0.25);
@@ -682,7 +661,6 @@
       border-top: 1px dashed rgba(255, 255, 255, 0.12);
     }
 
-    /* Lock Overlay for Tier Limitations */
     .tier-lock-overlay {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -732,9 +710,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* ====================================================
-       TIER 3 EXCLUSIVE: WEDDINGS & PRIVATE BUYOUTS
-       ==================================================== */
     .tier3-section {
       background: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, transparent 100%);
       border: 1px solid rgba(139, 92, 246, 0.25);
@@ -750,7 +725,6 @@
       gap: 2.5rem;
     }
 
-    /* Location & Map */
     .location-section {
       padding: 4rem 0 2rem;
       border-top: 1px solid var(--border-color);
@@ -800,9 +774,6 @@
       color: var(--text-dim);
     }
 
-    /* ====================================================
-       MODAL: TIER COMPARISON MATRIX
-       ==================================================== */
     .modal-backdrop {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -867,7 +838,6 @@
     .matrix-check { color: #10b981; font-weight: bold; }
     .matrix-cross { color: #64748b; }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px; right: 24px;
@@ -888,7 +858,6 @@
 
     .toast.show { transform: translateY(0); }
 
-    /* Responsive */
     @media (max-width: 992px) {
       .hero-title { font-size: 2.6rem; }
       .villas-grid { grid-template-columns: repeat(2, 1fr); }
@@ -906,10 +875,7 @@
       .booking-card { padding: 1.4rem; }
       .tier3-section { padding: 1.4rem; }
     }
-  
-    /* ====================================================
-       LIGHT THEME & DUAL-THEME SYSTEM
-       ==================================================== */
+
     :root {
       --theme-transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -929,7 +895,7 @@
     }
 
     [data-theme="light"] .bg-mesh {
-      background: 
+      background:
         radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.05) 0%, transparent 45%),
         #f8fafc !important;
@@ -954,7 +920,6 @@
       color: #0f172a !important;
     }
 
-    /* Theme Toggle Button Style */
     .theme-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -1066,12 +1031,8 @@
 </head>
 <body>
 
-  <!-- Ambient background mesh -->
   <div class="bg-mesh"></div>
 
-  <!-- ====================================================
-       INTERACTIVE TIER SWITCHER DOCK (FLOATING DEMO CONTROL)
-       ==================================================== -->
   <aside class="tier-bar-wrapper" aria-label="Interactive Demo Controls">
     <div class="container">
       <div class="tier-bar">
@@ -1109,7 +1070,6 @@
     </div>
   </aside>
 
-  <!-- Dynamic Active Tier Status Banner -->
   <div class="tier-status-banner" id="tier-status-bar">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
       <span id="tier-status-text">
@@ -1119,9 +1079,6 @@
     </div>
   </div>
 
-  <!-- ====================================================
-       SITE NAVIGATION HEADER
-       ==================================================== -->
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="#" class="logo-wrapper">
@@ -1146,9 +1103,6 @@
     </div>
   </header>
 
-  <!-- ====================================================
-       HERO SECTION
-       ==================================================== -->
   <section class="hero">
     <div class="container">
       <div class="hero-content">
@@ -1195,9 +1149,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       VILLAS & ROOMS CATALOG
-       ==================================================== -->
   <section class="villas-section" id="villas">
     <div class="container">
       <div class="section-header">
@@ -1209,7 +1160,7 @@
       </div>
 
       <div class="villas-grid">
-        <!-- Villa 1 -->
+
         <div class="villa-card">
           <div class="villa-img-box">
             <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Deluxe Ocean Suite" class="villa-img">
@@ -1228,7 +1179,6 @@
           </div>
         </div>
 
-        <!-- Villa 2 -->
         <div class="villa-card">
           <div class="villa-img-box">
             <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Private Pool Villa" class="villa-img">
@@ -1247,7 +1197,6 @@
           </div>
         </div>
 
-        <!-- Villa 3 -->
         <div class="villa-card">
           <div class="villa-img-box">
             <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Family Garden Suite" class="villa-img">
@@ -1269,19 +1218,15 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       INTERACTIVE BOOKING CALENDAR & RATE ENGINE (TIER 2+ FEATURE)
-       ==================================================== -->
   <section class="booking-section" id="booking">
     <div class="container">
       <div class="booking-card" id="booking-card-box">
 
-        <!-- TIER 1 LOCK OVERLAY -->
         <div class="tier-lock-overlay" id="booking-tier-lock">
           <div class="lock-icon-circle">🔒</div>
           <h3 class="lock-title">Online Reservation & Date Picker is a Tier 2+ Feature</h3>
           <p class="lock-desc">
-            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which directs guests to message via Messenger or call. 
+            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which directs guests to message via Messenger or call.
             Upgrade to <strong>Tier 2 Interactive (₱1,499/mo)</strong> to unlock automated live date pickers, instant rate calculations, and Senior/PWD discounts!
           </p>
           <button class="btn-primary" onclick="switchTier(2)">
@@ -1290,7 +1235,7 @@
         </div>
 
         <div class="booking-grid">
-          <!-- Inputs Column -->
+
           <div class="form-inputs-group">
             <div>
               <div class="section-pill">Live Rate Engine</div>
@@ -1333,7 +1278,6 @@
               </div>
             </div>
 
-            <!-- Senior / PWD Discount Checkbox -->
             <div style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 8px; padding: 0.85rem;">
               <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--resort-cyan); cursor: pointer; font-size: 0.88rem; font-weight: 700;">
                 <input type="checkbox" id="bk-senior-check" onchange="calculateBooking()">
@@ -1353,7 +1297,6 @@
             </div>
           </div>
 
-          <!-- Summary Column -->
           <div class="summary-card-inner">
             <div>
               <span class="section-pill" style="margin-bottom: 0.5rem;">Stay Quotation</span>
@@ -1398,14 +1341,10 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       TIER 3 EXCLUSIVE: WEDDINGS & PRIVATE BUYOUTS
-       ==================================================== -->
   <section class="tier3-section-wrapper" id="weddings">
     <div class="container">
       <div class="tier3-section" id="tier3-box">
 
-        <!-- TIER 1 & 2 LOCK OVERLAY -->
         <div class="tier-lock-overlay" id="tier3-lock">
           <div class="lock-icon-circle" style="border-color: #8b5cf6; color: #c4b5fd;">💍</div>
           <h3 class="lock-title">Weddings & Full Resort Buyouts is a Tier 3 Feature</h3>
@@ -1435,7 +1374,6 @@
             </div>
           </div>
 
-          <!-- Wedding Inquiry Form -->
           <div style="background: rgba(6, 17, 24, 0.7); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <span style="font-weight: 700; color: #ffffff; font-size: 1.1rem; display: block; margin-bottom: 0.3rem;">Request Event Lookbook & Rates</span>
@@ -1471,9 +1409,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       LOCATION & GETTING HERE
-       ==================================================== -->
   <section class="location-section" id="location">
     <div class="container">
       <div class="loc-grid">
@@ -1540,9 +1475,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       FOOTER
-       ==================================================== -->
   <footer class="site-footer">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 1rem;">
       <div>&copy; 2026 Isla Serena Beach Resort & Private Villas. All Rights Reserved.</div>
@@ -1550,13 +1482,10 @@
     </div>
   </footer>
 
-  <!-- ====================================================
-       MODAL: TIER COMPARISON MATRIX
-       ==================================================== -->
   <div class="modal-backdrop" id="tier-modal">
     <div class="modal-dialog">
       <button class="modal-close-btn" onclick="closeTierModal()">&times;</button>
-      
+
       <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem;">
         <span class="tier-brand-tag">Resort Matrix</span>
         <h2 style="font-family: var(--font-serif); font-size: 1.5rem; color: #ffffff;">Compare All 3 Website Tiers</h2>
@@ -1633,17 +1562,13 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast-notification">
     <span id="toast-icon">🏝️</span>
     <span id="toast-message">Plan switched successfully.</span>
   </div>
 
-  <!-- ====================================================
-       INTERACTIVE JAVASCRIPT ENGINE
-       ==================================================== -->
   <script>
-    let currentTier = 2; // Default to Tier 2 Interactive
+    let currentTier = 2;
     let currentRoomRate = 8500;
     let currentRoomName = "Serena Private Pool Villa";
 
@@ -1652,7 +1577,6 @@
       switchTier(2);
     });
 
-    // Tier Switcher Engine
     function switchTier(tierNum) {
       currentTier = tierNum;
 
@@ -1672,20 +1596,20 @@
       const tier3Lock = document.getElementById('tier3-lock');
 
       if (tierNum === 1) {
-        // TIER 1: Starter (₱899/mo)
+
         statusBar.classList.add('t1');
         statusText.innerHTML = `<strong>Viewing: Tier 1 (₱899/mo Starter Plan)</strong> — Villa showcase & resort info. Date picker & instant booking calculator are locked.`;
         bookingLock.classList.add('active');
         tier3Lock.classList.add('active');
         showToast("Switched to Tier 1 (₱899/mo). Booking calendar locked.");
       } else if (tierNum === 2) {
-        // TIER 2: Interactive (₱1,499/mo)
+
         statusText.innerHTML = `<strong>Viewing: Tier 2 (₱1,499/mo Interactive Plan)</strong> — Unlocks Live Villa Booking Calendar + Instant Rate Calculator & Senior/PWD Discount.`;
         bookingLock.classList.remove('active');
         tier3Lock.classList.add('active');
         showToast("Switched to Tier 2 (₱1,499/mo). Booking calendar active!");
       } else if (tierNum === 3) {
-        // TIER 3: Full Platform (₱2,499/mo)
+
         statusBar.classList.add('t3');
         statusText.innerHTML = `<strong>Viewing: Tier 3 (₱2,499/mo Full Platform Plan)</strong> — All features unlocked including Destination Weddings & Full Resort Buyouts.`;
         bookingLock.classList.remove('active');
@@ -1710,7 +1634,7 @@
 
       const cin = new Date(document.getElementById('bk-checkin').value);
       const cout = new Date(document.getElementById('bk-checkout').value);
-      
+
       let nights = Math.max(1, Math.round((cout - cin) / (1000 * 60 * 60 * 24)));
       if (isNaN(nights) || nights < 1) nights = 1;
 
@@ -1739,7 +1663,6 @@
       document.getElementById('bk-guest-phone').value = '';
     }
 
-    // Modal controls
     function openTierModal() {
       document.getElementById('tier-modal').classList.add('open');
     }
@@ -1756,10 +1679,7 @@
         toast.classList.remove('show');
       }, 3500);
     }
-  
-    /* ====================================================
-       THEME TOGGLE SYSTEM (DARK / LIGHT MODE)
-       ==================================================== */
+
     function initTheme() {
       const savedTheme = localStorage.getItem('demo_theme') || 'dark';
       applyTheme(savedTheme);

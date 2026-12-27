@@ -227,7 +227,6 @@ h2 { margin-bottom: 15px; font-size: clamp(34px, 4.4vw, 52px); font-weight: 600;
   .sticky-cta a + a { background: var(--blue-deep); }
 }
 
-/* Floating Contact Widget (Messenger & Phone) */
 .floating-chat-widget {
   position: fixed;
   bottom: 24px;

@@ -6,8 +6,7 @@
     <title>Royal Rumble Simulator Extreme | Micz The Mike</title>
     <meta name="description" content="Extreme 2D Royal Rumble wrestling battle royale simulator with dynamic physics, finisher animations, sound FX, and crowd atmosphere.">
     <link rel="icon" href="miczthemike.ico" type="image/x-icon">
-    
-    <!-- Google Fonts -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&family=Impact&display=swap" rel="stylesheet">
@@ -47,13 +46,12 @@
             flex-direction: column;
             align-items: center;
             overflow-x: hidden;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 0%, rgba(255, 204, 0, 0.08) 0%, transparent 60%),
                 radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
             padding-bottom: 30px;
         }
 
-        /* Top Header Bar */
         header {
             width: 100%;
             max-width: 1200px;
@@ -119,7 +117,6 @@
             background: rgba(255, 204, 0, 0.1);
         }
 
-        /* Title & Timer Banner */
         .title-section {
             text-align: center;
             margin: 6px 0 14px 0;
@@ -159,7 +156,6 @@
             margin-top: 4px;
         }
 
-        /* Arena & Game Container */
         #game-container {
             display: flex;
             flex-wrap: wrap;
@@ -175,7 +171,6 @@
             backdrop-filter: blur(12px);
         }
 
-        /* Canvas Stage */
         .stage-wrapper {
             position: relative;
             display: flex;
@@ -201,7 +196,6 @@
             aspect-ratio: 1 / 1;
         }
 
-        /* Live Stage Speed Controls Bar */
         .stage-controls {
             display: flex;
             justify-content: space-between;
@@ -239,7 +233,6 @@
             box-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
         }
 
-        /* UI Side Panel */
         #ui-panel {
             width: 380px;
             max-width: 100%;
@@ -274,7 +267,6 @@
             color: var(--text-muted);
         }
 
-        /* Buttons & Inputs */
         #controls {
             display: flex;
             gap: 10px;
@@ -355,7 +347,6 @@
             box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
         }
 
-        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -384,7 +375,6 @@
             margin-top: 3px;
         }
 
-        /* Live Commentary Feed */
         #ticker-box {
             height: 145px;
             overflow-y: auto;
@@ -423,7 +413,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Top Eliminators Leaderboard */
         .leaderboard-list {
             display: flex;
             flex-direction: column;
@@ -452,7 +441,6 @@
             font-size: 0.72rem;
         }
 
-        /* Winner Celebration Overlay Banner */
         #winner-banner {
             display: none;
             position: absolute;
@@ -537,7 +525,6 @@
 </head>
 <body>
 
-    <!-- Top Navigation Header -->
     <header>
         <a href="index.html" class="back-link">
             <i class="fa-solid fa-arrow-left"></i> Portfolio Home
@@ -555,22 +542,18 @@
         </div>
     </header>
 
-    <!-- Title & Timer -->
     <div class="title-section">
         <h1><i class="fa-solid fa-fire-flame-curved" style="color: #ffcc00;"></i> Royal Rumble Simulator</h1>
         <div class="title-badge">2D PHYSICS WRESTLING BATTLE ROYALE • EXTREME EDITION</div>
         <div class="timer-display" id="match-timer">02:00</div>
     </div>
 
-    <!-- Main Container -->
     <div id="game-container">
-        
-        <!-- Canvas Stage Area -->
+
         <div class="stage-wrapper">
             <div id="canvas-holder">
                 <canvas id="ringCanvas" width="600" height="600"></canvas>
 
-                <!-- Winner Banner Overlay -->
                 <div id="winner-banner">
                     <div class="winner-trophy">🏆</div>
                     <div class="winner-label">Royal Rumble Champion</div>
@@ -579,7 +562,6 @@
                 </div>
             </div>
 
-            <!-- Canvas Bottom Controls -->
             <div class="stage-controls">
                 <div style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
                     <i class="fa-solid fa-circle-dot" style="color: #10b981; font-size: 0.6rem;"></i> <span id="ring-status-text">Arena Ready</span>
@@ -592,10 +574,8 @@
             </div>
         </div>
 
-        <!-- UI Sidebar Panel -->
         <div id="ui-panel">
 
-            <!-- Primary Match Setup -->
             <div class="panel-box">
                 <h3><span><i class="fa-solid fa-sliders"></i> Match Configuration</span></h3>
                 <div style="display: flex; gap: 10px; margin-bottom: 10px;">
@@ -646,7 +626,6 @@ Gunther
 LA Knight</textarea>
             </div>
 
-            <!-- Control Action Buttons -->
             <div id="controls">
                 <button id="startBtn" class="btn-action btn-start">
                     <i class="fa-solid fa-play"></i> Start Rumble
@@ -656,7 +635,6 @@ LA Knight</textarea>
                 </button>
             </div>
 
-            <!-- Match Live Stats -->
             <div class="panel-box">
                 <h3><span><i class="fa-solid fa-chart-simple"></i> Match Telemetry</span></h3>
                 <div class="stats-grid">
@@ -679,7 +657,6 @@ LA Knight</textarea>
                 </div>
             </div>
 
-            <!-- Top Eliminators Leaderboard -->
             <div class="panel-box">
                 <h3><span><i class="fa-solid fa-skull-crossbones"></i> Most Eliminations</span></h3>
                 <div class="leaderboard-list" id="leaderboard-list">
@@ -689,7 +666,6 @@ LA Knight</textarea>
                 </div>
             </div>
 
-            <!-- Commentary Feed -->
             <div class="panel-box">
                 <h3><span><i class="fa-solid fa-bullhorn"></i> Ringside Commentary</span></h3>
                 <div id="ticker-box"></div>
@@ -699,11 +675,8 @@ LA Knight</textarea>
 
     </div>
 
-    <!-- Game Engine & Audio Logic -->
     <script>
-    /* ==========================================================================
-       1. SYNTHESIZED WEB AUDIO SOUND ENGINE (Zero External Audio Files Needed)
-       ========================================================================== */
+
     class SoundFX {
         constructor() {
             this.ctx = null;
@@ -725,8 +698,7 @@ LA Knight</textarea>
             this.init();
             if (!this.ctx) return;
             const now = this.ctx.currentTime;
-            
-            // Authentic brass ring bell tone
+
             [587.33, 880, 1174.66].forEach((freq, i) => {
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
@@ -764,8 +736,7 @@ LA Knight</textarea>
             this.init();
             if (!this.ctx) return;
             const now = this.ctx.currentTime;
-            
-            // Sub-bass heavy slam
+
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = 'sawtooth';
@@ -803,8 +774,7 @@ LA Knight</textarea>
             this.init();
             if (!this.ctx) return;
             const now = this.ctx.currentTime;
-            
-            // Dramatic crowd whistle / siren descent
+
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = 'sawtooth';
@@ -841,7 +811,6 @@ LA Knight</textarea>
 
     const sound = new SoundFX();
 
-    // Sound Toggle Button
     const soundToggleBtn = document.getElementById('soundToggleBtn');
     soundToggleBtn.addEventListener('click', () => {
         sound.enabled = !sound.enabled;
@@ -856,9 +825,6 @@ LA Knight</textarea>
         }
     });
 
-    /* ==========================================================================
-       2. ARENA & ENGINE CONSTANTS
-       ========================================================================== */
     const CANVAS = document.getElementById('ringCanvas');
     const CTX = CANVAS.getContext('2d');
 
@@ -881,10 +847,8 @@ LA Knight</textarea>
     let floatingTexts = [];
     let flashbulbs = [];
 
-    // Screen shake vector
     let shakeIntensity = 0;
 
-    // Ropes elastic physics (Top, Right, Bottom, Left)
     const ropes = [
         { flex: 0, target: 0 },
         { flex: 0, target: 0 },
@@ -892,14 +856,12 @@ LA Knight</textarea>
         { flex: 0, target: 0 }
     ];
 
-    // Winner celebration
     let celebrationActive = false;
     let celebrationWinner = null;
     let celebrationStart = 0;
     let winnerWalking = false;
     let timeLimitElimination = false;
 
-    // Iconic Wrestling Finishers dictionary
     const SIGNATURE_MOVES = [
         "Stone Cold Stunner", "Rock Bottom", "RKO out of nowhere", "Tombstone Piledriver",
         "Sweet Chin Music", "Pedigree", "Spear", "F-5", "Attitude Adjustment", "Chokeslam",
@@ -907,7 +869,6 @@ LA Knight</textarea>
         "Cross Rhodes", "Pop-Up Powerbomb", "Helluva Kick", "Brogue Kick", "Powerbomb"
     ];
 
-    // DOM Elements
     const startBtn = document.getElementById('startBtn');
     const pauseBtn = document.getElementById('pauseBtn');
     const tickerBox = document.getElementById('ticker-box');
@@ -925,7 +886,6 @@ LA Knight</textarea>
     const ringStatusText = document.getElementById('ring-status-text');
     const leaderboardList = document.getElementById('leaderboard-list');
 
-    // Utility random
     const rnd = (a, b) => Math.random() * (b - a) + a;
 
     function applyScreenShake(amount) {
@@ -947,7 +907,6 @@ LA Knight</textarea>
         matchTimer.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    /* Speed selection pills */
     document.querySelectorAll('.speed-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
@@ -956,9 +915,6 @@ LA Knight</textarea>
         });
     });
 
-    /* ==========================================================================
-       3. SPECIAL EFFECTS & PARTICLES (Sparks, Floating Text, Shockwaves)
-       ========================================================================== */
     class Particle {
         constructor(x, y, color, speedScale = 1) {
             this.x = x;
@@ -1096,9 +1052,6 @@ LA Knight</textarea>
         shockwaves.push(new Shockwave(x, y, color));
     }
 
-    /* ==========================================================================
-       4. SUPERSTAR WRESTLER ENTITY
-       ========================================================================== */
     class Superstar {
         constructor(id, name) {
             this.id = id;
@@ -1112,7 +1065,6 @@ LA Knight</textarea>
             this.stamina = 100;
             this.eliminations = 0;
 
-            // Elimination trajectory animation over the ropes
             this.isFlyingOut = false;
             this.flightProgress = 0;
             this.startX = 0;
@@ -1122,13 +1074,11 @@ LA Knight</textarea>
             this.flightArcHeight = 0;
             this.rotation = 0;
 
-            // Combat animation states
             this.attackCooldown = rnd(10, 40);
             this.isStriking = 0;
             this.facingAngle = 0;
             this.walkPhase = rnd(0, 6.28);
 
-            // Wrestler Archetypes
             const archetypes = ['Striker', 'Giant', 'High-Flyer', 'Technician'];
             this.type = archetypes[Math.floor(Math.random() * archetypes.length)];
 
@@ -1136,38 +1086,38 @@ LA Knight</textarea>
                 this.radius = 16;
                 this.speed = rnd(0.85, 1.25);
                 this.weight = 90;
-                this.color = '#ff3344'; // Red
+                this.color = '#ff3344';
                 this.strikePower = 18;
             } else if (this.type === 'High-Flyer') {
                 this.radius = 11;
                 this.speed = rnd(2.1, 2.8);
                 this.weight = 40;
-                this.color = '#00f0ff'; // Cyan
+                this.color = '#00f0ff';
                 this.strikePower = 10;
             } else if (this.type === 'Striker') {
                 this.radius = 13;
                 this.speed = rnd(1.6, 2.2);
                 this.weight = 60;
-                this.color = '#ffcc00'; // Gold
+                this.color = '#ffcc00';
                 this.strikePower = 15;
             } else {
                 this.radius = 12;
                 this.speed = rnd(1.7, 2.3);
                 this.weight = 52;
-                this.color = '#c084fc'; // Purple
+                this.color = '#c084fc';
                 this.strikePower = 12;
             }
         }
 
         update(roster) {
             if (this.isEliminated) {
-                // If catapulted over ropes, update high arc flight physics
+
                 if (this.isFlyingOut) {
                     this.flightProgress += 0.045;
                     this.rotation += 0.25;
                     const t = this.flightProgress;
                     this.x = (1 - t) * this.startX + t * this.targetFlightX;
-                    // Parabolic arc z-height
+
                     const arcZ = Math.sin(t * Math.PI) * this.flightArcHeight;
                     this.y = ((1 - t) * this.startY + t * this.targetFlightY) - arcZ;
 
@@ -1180,17 +1130,15 @@ LA Knight</textarea>
                 return;
             }
 
-            // Passive stamina recovery
             if (this.stamina < 100) {
                 this.stamina = Math.min(100, this.stamina + 0.05);
             }
 
-            // Target Acquisition & Re-evaluation
             let target = roster.find(s => s.id === this.targetId && !s.isEliminated);
             if (!target || Math.random() < 0.025) {
                 const enemies = roster.filter(s => s.id !== this.id && !s.isEliminated);
                 if (enemies.length) {
-                    // Pick closer enemy with lower stamina
+
                     enemies.sort((a, b) => {
                         const distA = Math.hypot(a.x - this.x, a.y - this.y);
                         const distB = Math.hypot(b.x - this.x, b.y - this.y);
@@ -1214,7 +1162,7 @@ LA Knight</textarea>
                     this.vy = (dy / dist) * this.speed;
                     this.walkPhase += 0.2;
                 } else {
-                    // Brawling & Grappling range
+
                     this.walkPhase += 0.1;
                     this.isStriking = 10;
                     this.vx = rnd(-1.2, 1.2);
@@ -1232,7 +1180,6 @@ LA Knight</textarea>
                         particles.push(new Particle(target.x, target.y, '#fff', 0.5));
                     }
 
-                    // Finisher Trigger!
                     const pace = combatPaceSelect.value;
                     const finisherChance = pace === 'chaos' ? 0.022 : (pace === 'ironman' ? 0.005 : 0.012);
 
@@ -1275,17 +1222,16 @@ LA Knight</textarea>
 
             let hitRopeIndex = -1;
 
-            if (this.y < t) hitRopeIndex = 0; // Top
-            else if (this.x > r) hitRopeIndex = 1; // Right
-            else if (this.y > b) hitRopeIndex = 2; // Bottom
-            else if (this.x < l) hitRopeIndex = 3; // Left
+            if (this.y < t) hitRopeIndex = 0;
+            else if (this.x > r) hitRopeIndex = 1;
+            else if (this.y > b) hitRopeIndex = 2;
+            else if (this.x < l) hitRopeIndex = 3;
 
             if (hitRopeIndex !== -1) {
-                // Rope vibration physics
+
                 ropes[hitRopeIndex].flex = 18;
                 sound.bounce();
 
-                // Elimination Calculation: High when tired, pushed hard, or light
                 const fatigueFactor = (100 - this.stamina) / 220;
                 const weightFactor = (100 - this.weight) / 300;
                 const eliminationProbability = 0.05 + fatigueFactor + weightFactor;
@@ -1293,7 +1239,7 @@ LA Knight</textarea>
                 if (Math.random() < eliminationProbability) {
                     this.eliminateMe(hitRopeIndex);
                 } else {
-                    // Rebound back into the ring with elastic energy
+
                     if (this.x < l) { this.x = l + 12; this.vx = Math.abs(this.vx) * 1.4; }
                     if (this.x > r) { this.x = r - 12; this.vx = -Math.abs(this.vx) * 1.4; }
                     if (this.y < t) { this.y = t + 12; this.vy = Math.abs(this.vy) * 1.4; }
@@ -1311,23 +1257,21 @@ LA Knight</textarea>
             this.startY = this.y;
             this.flightArcHeight = rnd(35, 60);
 
-            // Toss trajectory outward toward arena floor
             const distOut = rnd(65, 100);
-            if (ropeIndex === 0) { // Top
+            if (ropeIndex === 0) {
                 this.targetFlightX = this.x + rnd(-25, 25);
                 this.targetFlightY = RING_Y - distOut;
-            } else if (ropeIndex === 1) { // Right
+            } else if (ropeIndex === 1) {
                 this.targetFlightX = RING_X + RING_SIZE + distOut;
                 this.targetFlightY = this.y + rnd(-25, 25);
-            } else if (ropeIndex === 2) { // Bottom
+            } else if (ropeIndex === 2) {
                 this.targetFlightX = this.x + rnd(-25, 25);
                 this.targetFlightY = RING_Y + RING_SIZE + distOut;
-            } else { // Left
+            } else {
                 this.targetFlightX = RING_X - distOut;
                 this.targetFlightY = this.y + rnd(-25, 25);
             }
 
-            // Find eliminator
             const killer = superstars.find(s => !s.isEliminated && s.targetId === this.id);
             if (killer) {
                 killer.eliminations++;
@@ -1349,7 +1293,6 @@ LA Knight</textarea>
             CTX.save();
             const s = this.radius / 12;
 
-            // Soft shadow underneath
             CTX.beginPath();
             CTX.ellipse(this.x, this.y + 16 * s, 12 * s, 5 * s, 0, 0, Math.PI * 2);
             CTX.fillStyle = 'rgba(0, 0, 0, 0.45)';
@@ -1360,7 +1303,6 @@ LA Knight</textarea>
                 CTX.rotate(this.rotation);
             }
 
-            // Legs oscillation
             const legWalk = Math.sin(this.walkPhase) * 6 * s;
             CTX.lineWidth = Math.max(2, 3.5 * s);
             CTX.strokeStyle = '#222';
@@ -1371,18 +1313,15 @@ LA Knight</textarea>
             CTX.lineTo(5 * s, 14 * s - legWalk);
             CTX.stroke();
 
-            // Boots
             CTX.fillStyle = '#0a0a0f';
             CTX.fillRect(-8 * s, 12 * s + legWalk, 6 * s, 4 * s);
             CTX.fillRect(2 * s, 12 * s - legWalk, 6 * s, 4 * s);
 
-            // Wrestler Body Trunks
             CTX.fillStyle = this.color;
             CTX.beginPath();
             CTX.roundRect(-6 * s, -4 * s, 12 * s, 15 * s, 3 * s);
             CTX.fill();
 
-            // Arms (animated during strike)
             const strikeOffset = this.isStriking > 0 ? Math.sin(this.walkPhase * 3) * 6 : 0;
             CTX.strokeStyle = this.color;
             CTX.lineWidth = Math.max(2, 3.8 * s);
@@ -1393,19 +1332,16 @@ LA Knight</textarea>
             CTX.lineTo(12 * s, 6 * s - strikeOffset);
             CTX.stroke();
 
-            // Head & Skin
             CTX.beginPath();
             CTX.arc(0, -11 * s, 6.5 * s, 0, Math.PI * 2);
             CTX.fillStyle = '#f0c29f';
             CTX.fill();
 
-            // Hair / Mask
             CTX.beginPath();
             CTX.arc(0, -12.5 * s, 6.5 * s, Math.PI, Math.PI * 2);
             CTX.fillStyle = this.type === 'Giant' ? '#441111' : '#1a1a24';
             CTX.fill();
 
-            // Archetype Badge / Glow
             if (this.type === 'Giant') {
                 CTX.strokeStyle = 'rgba(255, 50, 50, 0.4)';
                 CTX.strokeRect(-8 * s, -6 * s, 16 * s, 18 * s);
@@ -1413,22 +1349,18 @@ LA Knight</textarea>
 
             CTX.restore();
 
-            // Health / Stamina Bar & Floating Name Tag
             if (!this.isFlyingOut) {
                 const barW = Math.max(28, 34 * s);
                 const barX = this.x - barW / 2;
                 const barY = this.y - 25 * s;
 
-                // Bar Background
                 CTX.fillStyle = 'rgba(0, 0, 0, 0.7)';
                 CTX.fillRect(barX - 1, barY - 1, barW + 2, 6);
 
-                // Stamina gradient
                 const stPercent = this.stamina / 100;
                 CTX.fillStyle = stPercent > 0.5 ? '#10b981' : (stPercent > 0.25 ? '#f59e0b' : '#ef4444');
                 CTX.fillRect(barX, barY, barW * stPercent, 4);
 
-                // Wrestler Name
                 CTX.font = "700 10px 'Plus Jakarta Sans', sans-serif";
                 CTX.fillStyle = '#ffffff';
                 CTX.textAlign = 'center';
@@ -1441,18 +1373,13 @@ LA Knight</textarea>
         }
     }
 
-    /* ==========================================================================
-       5. ARENA RENDERING (Spotlights, Ropes Physics, Ring Mat, Flashbulbs)
-       ========================================================================== */
     function drawArena(timestamp) {
-        // Clear full canvas
+
         CTX.clearRect(0, 0, CANVAS.width, CANVAS.height);
 
-        // 1. Crowd Stadium Background
         CTX.fillStyle = '#080a10';
         CTX.fillRect(0, 0, CANVAS.width, CANVAS.height);
 
-        // Random Stadium Camera Flashbulbs
         if (Math.random() < 0.22) {
             flashbulbs.push({
                 x: Math.random() < 0.5 ? rnd(10, RING_X - 15) : rnd(RING_X + RING_SIZE + 15, CANVAS.width - 10),
@@ -1478,7 +1405,6 @@ LA Knight</textarea>
             if (fb.alpha <= 0) flashbulbs.splice(i, 1);
         });
 
-        // Sweeping Stadium Spotlights
         const t = timestamp * 0.0008;
         const spotX1 = CANVAS.width / 2 + Math.cos(t) * 140;
         const spotY1 = CANVAS.height / 2 + Math.sin(t * 1.3) * 140;
@@ -1499,16 +1425,13 @@ LA Knight</textarea>
             CTX.restore();
         });
 
-        // 2. Ringside Security Apron & Shadow
         CTX.save();
         CTX.fillStyle = 'rgba(0, 0, 0, 0.55)';
         CTX.fillRect(RING_X - 25, RING_Y - 25, RING_SIZE + 50, RING_SIZE + 50);
 
-        // Ring Mat Platform
         CTX.fillStyle = '#1c2233';
         CTX.fillRect(RING_X, RING_Y, RING_SIZE, RING_SIZE);
 
-        // Center Ring Logo
         CTX.fillStyle = 'rgba(255, 255, 255, 0.04)';
         CTX.font = "900 64px 'Impact', sans-serif";
         CTX.textAlign = 'center';
@@ -1520,8 +1443,6 @@ LA Knight</textarea>
         CTX.fillText('MICZ THE MIKE ARENA', CANVAS.width / 2, CANVAS.height / 2 + 42);
         CTX.restore();
 
-        // 3. Elastic Ring Ropes Drawing
-        // Update rope vibration dampening
         ropes.forEach(r => {
             r.flex *= -0.82;
             if (Math.abs(r.flex) < 0.2) r.flex = 0;
@@ -1532,8 +1453,7 @@ LA Knight</textarea>
         const botFlex = ropes[2].flex;
         const leftFlex = ropes[3].flex;
 
-        // Draw Multi-layer Ring Ropes with Elastic Quadratic Curves
-        const ropeColors = ['#ff3344', '#ffffff', '#00f0ff']; // Red, White, Blue classic layers
+        const ropeColors = ['#ff3344', '#ffffff', '#00f0ff'];
         ropeColors.forEach((color, layerIdx) => {
             const inset = layerIdx * 3;
             CTX.save();
@@ -1543,25 +1463,21 @@ LA Knight</textarea>
             CTX.shadowColor = color;
             CTX.shadowBlur = layerIdx === 0 ? 6 : 0;
 
-            // Top Rope
             CTX.beginPath();
             CTX.moveTo(RING_X + inset, RING_Y + inset);
             CTX.quadraticCurveTo(RING_X + RING_SIZE / 2, RING_Y + inset - topFlex, RING_X + RING_SIZE - inset, RING_Y + inset);
             CTX.stroke();
 
-            // Right Rope
             CTX.beginPath();
             CTX.moveTo(RING_X + RING_SIZE - inset, RING_Y + inset);
             CTX.quadraticCurveTo(RING_X + RING_SIZE - inset + rightFlex, RING_Y + RING_SIZE / 2, RING_X + RING_SIZE - inset, RING_Y + RING_SIZE - inset);
             CTX.stroke();
 
-            // Bottom Rope
             CTX.beginPath();
             CTX.moveTo(RING_X + RING_SIZE - inset, RING_Y + RING_SIZE - inset);
             CTX.quadraticCurveTo(RING_X + RING_SIZE / 2, RING_Y + RING_SIZE - inset + botFlex, RING_X + inset, RING_Y + RING_SIZE - inset);
             CTX.stroke();
 
-            // Left Rope
             CTX.beginPath();
             CTX.moveTo(RING_X + inset, RING_Y + RING_SIZE - inset);
             CTX.quadraticCurveTo(RING_X + inset - leftFlex, RING_Y + RING_SIZE / 2, RING_X + inset, RING_Y + inset);
@@ -1570,17 +1486,16 @@ LA Knight</textarea>
             CTX.restore();
         });
 
-        // 4. Steel Ring Posts & Turnbuckles at 4 corners
         const corners = [
-            { x: RING_X, y: RING_Y, color: '#ff3344' }, // Top-Left
-            { x: RING_X + RING_SIZE, y: RING_Y, color: '#00f0ff' }, // Top-Right
-            { x: RING_X + RING_SIZE, y: RING_Y + RING_SIZE, color: '#ff3344' }, // Bottom-Right
-            { x: RING_X, y: RING_Y + RING_SIZE, color: '#ffcc00' }  // Bottom-Left
+            { x: RING_X, y: RING_Y, color: '#ff3344' },
+            { x: RING_X + RING_SIZE, y: RING_Y, color: '#00f0ff' },
+            { x: RING_X + RING_SIZE, y: RING_Y + RING_SIZE, color: '#ff3344' },
+            { x: RING_X, y: RING_Y + RING_SIZE, color: '#ffcc00' }
         ];
 
         corners.forEach(c => {
             CTX.save();
-            // Steel Base
+
             CTX.beginPath();
             CTX.arc(c.x, c.y, 8, 0, Math.PI * 2);
             CTX.fillStyle = '#0f172a';
@@ -1589,7 +1504,6 @@ LA Knight</textarea>
             CTX.lineWidth = 2;
             CTX.stroke();
 
-            // Turnbuckle Cushion Pad
             CTX.beginPath();
             CTX.arc(c.x, c.y, 5, 0, Math.PI * 2);
             CTX.fillStyle = c.color;
@@ -1598,9 +1512,6 @@ LA Knight</textarea>
         });
     }
 
-    /* ==========================================================================
-       6. LEADERBOARD & STATS UPDATE
-       ========================================================================== */
     function updateLeaderboard() {
         const sorted = superstars.slice().sort((a, b) => b.eliminations - a.eliminations);
         const topKillers = sorted.filter(s => s.eliminations > 0).slice(0, 4);
@@ -1624,9 +1535,6 @@ LA Knight</textarea>
         statEliminated.textContent = superstars.filter(s => s.isEliminated).length;
     }
 
-    /* ==========================================================================
-       7. MATCH LIFECYCLE & TIME LIMIT ELIMINATION
-       ========================================================================== */
     function startTimeLimitElimination(champ, roster) {
         if (timeLimitElimination || celebrationActive) return;
 
@@ -1694,7 +1602,6 @@ LA Knight</textarea>
         createBoom(champ.x, champ.y, '#ffd700', 60);
         applyScreenShake(15);
 
-        // Confetti explosion
         for (let i = 0; i < 180; i++) {
             confetti.push(new Confetti(CANVAS.width / 2 + rnd(-50, 50), CANVAS.height * 0.4 + rnd(-20, 20)));
         }
@@ -1756,13 +1663,9 @@ LA Knight</textarea>
         return true;
     }
 
-    /* ==========================================================================
-       8. MAIN GAME LOOP WITH TIME-STEP SPEED SCALING
-       ========================================================================== */
     function loop(timestamp) {
         if (!matchActive) return;
 
-        // Apply and dampen screen shake
         CTX.save();
         if (shakeIntensity > 0) {
             const rx = rnd(-shakeIntensity, shakeIntensity);
@@ -1774,7 +1677,6 @@ LA Knight</textarea>
 
         drawArena(timestamp);
 
-        // Time Limit Eviction Phase
         if (timeLimitElimination) {
             updateParticles();
             const champ = superstars.find(w => !w.isEliminated);
@@ -1798,7 +1700,6 @@ LA Knight</textarea>
             return;
         }
 
-        // Winner Celebration Mode
         if (celebrationActive && celebrationWinner) {
             const w = celebrationWinner;
             const dx = w.targetX - w.x;
@@ -1817,7 +1718,6 @@ LA Knight</textarea>
 
             updateParticles();
 
-            // Confetti loop
             for (let i = confetti.length - 1; i >= 0; i--) {
                 confetti[i].update();
                 confetti[i].draw();
@@ -1832,7 +1732,6 @@ LA Knight</textarea>
 
             w.draw();
 
-            // Winner Aura & Belt
             CTX.save();
             CTX.textAlign = 'center';
             CTX.font = "900 16px 'Plus Jakarta Sans', sans-serif";
@@ -1847,32 +1746,26 @@ LA Knight</textarea>
             return;
         }
 
-        // Match Simulation Ticks (scaled by simulationSpeed: 1x, 2x, 3x)
         const activeRoster = superstars.filter(s => !s.isEliminated);
 
         for (let step = 0; step < simulationSpeed; step++) {
             superstars.forEach(s => s.update(activeRoster));
         }
 
-        // Timer update
         timeRemaining = Math.max(0, matchTimeLimit - ((timestamp - matchStartTime) / 1000) * simulationSpeed);
         updateTimerDisplay();
 
-        // Render Superstars
         superstars.forEach(s => s.draw());
 
-        // Update FX
         updateParticles();
         updateStatsUI(activeRoster);
 
-        // Win Condition 1: Last Man Standing
         if (activeRoster.length === 1) {
             CTX.restore();
             finishMatch(activeRoster[0], 'last');
             return;
         }
 
-        // Win Condition 2: Time Limit Reached
         if (timeRemaining <= 0) {
             const sorted = activeRoster.slice().sort((a, b) => (b.stamina - a.stamina) || (b.eliminations - a.eliminations));
             CTX.restore();
@@ -1885,21 +1778,19 @@ LA Knight</textarea>
     }
 
     function updateParticles() {
-        // Shockwaves
+
         for (let i = shockwaves.length - 1; i >= 0; i--) {
             shockwaves[i].update();
             shockwaves[i].draw();
             if (shockwaves[i].alpha <= 0) shockwaves.splice(i, 1);
         }
 
-        // Sparks
         for (let i = particles.length - 1; i >= 0; i--) {
             particles[i].update();
             particles[i].draw();
             if (particles[i].alpha <= 0) particles.splice(i, 1);
         }
 
-        // Floating Action Text Popups
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
             floatingTexts[i].update();
             floatingTexts[i].draw();
@@ -1907,7 +1798,6 @@ LA Knight</textarea>
         }
     }
 
-    /* Controls Event Listeners */
     startBtn.addEventListener('click', () => {
         if (animationId) cancelAnimationFrame(animationId);
         if (setupMatch()) animationId = requestAnimationFrame(loop);
@@ -1924,7 +1814,6 @@ LA Knight</textarea>
         if (animationId) cancelAnimationFrame(animationId);
     });
 
-    // Initial render
     drawArena(0);
     updateTimerDisplay();
     </script>

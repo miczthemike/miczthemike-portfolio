@@ -8,29 +8,29 @@
   <style>
     :root { --primary: #4FC3F7; --secondary: #0288D1; --accent: #FFC107; --success: #4CAF50; }
     body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; background: #000; }
-    
+
     #game-container { position: relative; width: 100%; height: 100%; max-width: 500px; margin: 0 auto; background: #333; overflow: hidden; border-left: 1px solid #444; border-right: 1px solid #444; transition: max-width 0.3s ease; }
     .landscape-layout { max-width: 100% !important; border: none !important; }
-    
+
     #track-bg { position: absolute; top: 0; left: 0; width: 5000%; height: 100%; background-image: url('photo_2026-05-30_19-18-49.gif'); background-repeat: repeat-x; background-size: auto 100%; z-index: 1; transform: translate3d(0,0,0); }
-    
+
     .screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 100; background: linear-gradient(to bottom, var(--primary), var(--secondary)); }
     .screen.active { display: flex; }
     h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); color: white; text-shadow: 3px 3px 0px rgba(0,0,0,0.2); margin: 0 0 1.5rem 0; }
     .btn { background: var(--success); color: white; border: none; padding: 12px 30px; font-size: 1.2rem; font-weight: 900; border-radius: 12px; cursor: pointer; margin: 8px; box-shadow: 0 6px 0px #2E7D32; width: 220px; outline: none; transition: transform 0.1s, box-shadow 0.1s; }
     .btn:active { transform: translateY(3px); box-shadow: 0 3px 0px #2E7D32 !important; }
-    
+
     #names-input { width: 85%; height: 35%; background: rgba(255,255,255,0.95); border-radius: 12px; padding: 10px; margin-bottom: 10px; font-family: inherit; font-weight: bold; border: 2px solid #ddd; resize: none; white-space: pre; overflow-wrap: normal; overflow-x: auto; font-size: 1rem; }
     #character-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 15px; width: 85%; max-height: 120px; overflow-y: auto; background: rgba(255,255,255,0.95); padding: 10px; border-radius: 12px; border: 2px solid #ddd; }
     .char-label { display: flex; align-items: center; gap: 5px; font-size: 0.9rem; font-weight: bold; color: #333; cursor: pointer; background: #eee; padding: 5px 8px; border-radius: 8px; }
     .char-label img { width: 35px; height: 35px; object-fit: contain; border-radius: 4px; background: #ddd; }
-    
+
     #race-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; display: none; pointer-events: none; }
-    
+
     .racer { position: absolute; width: 110px; height: 110px; transform-origin: bottom center; display: flex; flex-direction: column; align-items: center; transition: transform 0.1s; }
     .racer-img { width: 100%; height: 100%; display: block; object-fit: contain; transition: filter 0.2s; }
     .name-tag { background: rgba(0,0,0,0.75); color: white; padding: 2px 6px; border-radius: 5px; font-size: 10px; white-space: nowrap; font-weight: 900; margin-bottom: 3px; transition: transform 0.2s; }
-    
+
     #leaderboard { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); padding: 12px; border-radius: 10px; color: white; font-size: 0.85rem; line-height: 1.5; min-width: 140px; border: 1px solid rgba(255,255,255,0.2); z-index: 90; display: none; }
     #race-timer { position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.8); padding: 10px 15px; border-radius: 10px; color: #4FC3F7; font-size: 1.5rem; font-family: monospace; font-weight: 900; z-index: 90; display: none; border: 2px solid #4FC3F7; box-shadow: 0 0 10px rgba(79, 195, 247, 0.5); }
     #countdown { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 10rem; color: white; font-weight: 900; text-shadow: 6px 6px 0 rgba(0,0,0,0.3); z-index: 95; pointer-events: none; }
@@ -44,7 +44,7 @@
     .boosted-racer .name-tag { color: cyan; transform: scale(1.2); }
     @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
     @keyframes pulseGold { 0%, 100% { text-shadow: 0 0 10px gold; transform: scale(1); } 50% { text-shadow: 0 0 25px gold; transform: scale(1.05); } }
-    
+
 #victory-screen h1 {
     animation: pulseGold 2s infinite;
 }
@@ -79,16 +79,16 @@
   <div id="leaderboard"></div>
   <div id="race-timer">00.00</div>
   <div id="countdown"></div>
-  
+
   <div id="loading-screen" class="screen">
     <div id="loading-racer"><img src="hg.gif" alt="Running"></div>
     <h1>LOADING...</h1>
     <div style="color:white; font-weight:bold;">Preparing Racoons</div>
   </div>
-  
+
   <div id="menu-screen" class="screen active">
     <h1>HerzGang Race</h1>
-    
+
     <div style="color:white; margin-bottom:5px; font-weight:bold;">Game Mode:</div>
     <select id="mode-select" style="width:200px; padding:8px; border-radius:8px; margin-bottom:15px; font-family:inherit; font-weight:bold; border:none; cursor:pointer;">
       <option value="laps">🏁 Normal Lap Race</option>
@@ -103,7 +103,7 @@
 
     <div style="color:white; margin-bottom:5px; font-weight:bold;">Players: <b id="p-count">8</b></div>
     <input type="range" id="p-slider" min="2" max="100" value="8" style="width:200px; margin-bottom:15px;">
-    
+
     <div id="time-settings" style="display:none;">
       <div style="color:white; margin-bottom:5px; font-weight:bold;">Race Timer: <b id="t-count">30</b>s</div>
       <input type="range" id="t-slider" min="10" max="300" step="5" value="30" style="width:200px; margin-bottom:20px;">
@@ -144,22 +144,22 @@
   var MAX_NAME_LENGTH = 40;
 
   var game = {
-    mode: 'laps', 
+    mode: 'laps',
     orientation: 'portrait',
     laps: 1,
-    lapDistance: 2500, 
+    lapDistance: 2500,
     finishX: 0,
     finishRank: 1,
     playerNames: [],
     playerCount: 8,
-    raceDuration: 30, 
+    raceDuration: 30,
     timeRemaining: 0,
     lastTime: 0,
     racers: [],
     cameraX: 0,
     raceActive: false,
     frameCounter: 0,
-    nextBoostTime: 0, 
+    nextBoostTime: 0,
     allGifs: [
       'hg.gif',
       'https://i.giphy.com/pnXGod6LmqiKhTL6iE.gif',
@@ -212,7 +212,7 @@
         document.getElementById('t-count').innerText = game.raceDuration;
       };
     }
-    
+
     var lSlider = document.getElementById('l-slider');
     if (lSlider) {
       lSlider.oninput = function(e) {
@@ -299,31 +299,31 @@
             } else {
                 self.finishX = self.lapDistance * self.laps;
                 fLine.style.display = 'block';
-                fLine.style.left = '75000px'; 
+                fLine.style.left = '75000px';
             }
             var layer = document.getElementById('race-layer');
             layer.innerHTML = '';
-            
+
             var startY = window.innerHeight * 0.26;
             var endY = window.innerHeight * 0.75;
             var trackHeight = endY - startY;
             var spacing = trackHeight / (self.playerCount - 1 || 1);
-            
+
             self.racers = [];
             for (var i = 0; i < self.playerCount; i++) {
               var div = document.createElement('div');
               div.className = 'racer';
               div.style.top = (startY + (i * spacing)) + 'px';
-              
+
               var img = document.createElement('img');
               var randomGif = self.activeGifs[Math.floor(Math.random() * self.activeGifs.length)];
-              img.src = randomGif + "?v=" + Math.random() + i; 
+              img.src = randomGif + "?v=" + Math.random() + i;
               img.className = 'racer-img';
-              
+
               var tag = document.createElement('div');
               tag.className = 'name-tag';
               tag.innerText = self.playerNames[i];
-              
+
               div.appendChild(tag);
               div.appendChild(img);
               layer.appendChild(div);
@@ -351,11 +351,11 @@
   game.showVictory = function(finalRanks) {
       document.getElementById('winner-name').innerText = "🥇 1st: " + finalRanks[0].name;
       var pauseLength = (this.mode === 'time') ? 2500 : 1200;
-      setTimeout(function() { 
-          game.setActive('victory-screen'); 
+      setTimeout(function() {
+          game.setActive('victory-screen');
           var vScreen = document.getElementById('victory-screen');
-          vScreen.style.animation = 'none'; vScreen.offsetHeight; vScreen.style.animation = null; 
-        }, pauseLength); 
+          vScreen.style.animation = 'none'; vScreen.offsetHeight; vScreen.style.animation = null;
+        }, pauseLength);
   };
 
   game.loop = function() {
@@ -365,17 +365,17 @@
     var frameScale = Math.min(dt, 0.05) * 60;
     this.lastTime = now;
     this.frameCounter++;
-    
+
     if (this.mode === 'time') {
         this.timeRemaining -= dt;
         if (this.timeRemaining <= 0) {
             this.timeRemaining = 0;
-            this.raceActive = false; 
+            this.raceActive = false;
             var finalRanks = this.racers.slice().sort(function(a,b) { return b.x - a.x; });
             var fLine = document.getElementById('finish-line');
             fLine.classList.add('finish-drop');
             this.showVictory(finalRanks);
-            return; 
+            return;
         }
         document.getElementById('race-timer').innerText = this.formatTime(this.timeRemaining);
     }
@@ -386,8 +386,8 @@
         if (eligible.length > 0) {
             eligible.sort(function(a, b) { return a.x - b.x; });
             var chosen = eligible[Math.floor(Math.pow(Math.random(), 2.5) * eligible.length)];
-            chosen.boostCountdown = 1.5; 
-            this.nextBoostTime = now + 800; 
+            chosen.boostCountdown = 1.5;
+            this.nextBoostTime = now + 800;
         }
     }
 
@@ -396,7 +396,7 @@
     for (var i = 0; i < this.racers.length; i++) {
       var r = this.racers[i];
       if (!r.finished) {
-          allDone = false; 
+          allDone = false;
           if (Math.random() < 1 - Math.pow(0.98, frameScale)) r.speed = 0.8 + Math.random() * 1.1;
           if (r.boostCountdown > 0) { r.boostCountdown -= dt; r.x += r.speed * 1.3 * frameScale; r.dom.classList.add('boosted-racer'); }
           else { r.x += r.speed * frameScale; r.dom.classList.remove('boosted-racer'); }
@@ -404,13 +404,13 @@
       }
       if (r.x > maxRacerX) maxRacerX = r.x;
     }
-    
+
     var containerWidth = document.getElementById('game-container').offsetWidth;
-	var racerWidth = 1; 
+	var racerWidth = 1;
 	var targetCenterOffset = (containerWidth / 2) - (racerWidth / 2);
 
     this.cameraX = Math.max(0, maxRacerX - targetCenterOffset);
-    
+
     for (var i = 0; i < this.racers.length; i++) {
         var r = this.racers[i];
         r.dom.style.left = (r.x - this.cameraX) + 'px';
@@ -420,9 +420,9 @@
     if (this.mode === 'laps') document.getElementById('finish-line').style.left = (this.finishX - this.cameraX) + 'px';
 
     if (this.frameCounter % 15 === 0) {
-        var sorted = this.racers.slice().sort(function(a,b) { 
+        var sorted = this.racers.slice().sort(function(a,b) {
             if (game.mode === 'laps') { if (a.finished && b.finished) return a.rank - b.rank; if (a.finished) return -1; if (b.finished) return 1; }
-            return b.x - a.x; 
+            return b.x - a.x;
         }).slice(0, 5);
         var leaderboard = document.getElementById('leaderboard');
         var heading = document.createElement('b');
@@ -440,7 +440,7 @@
         this.showVictory(this.racers.slice().sort(function(a,b) { return a.rank - b.rank; }));
         return;
     }
-    requestAnimationFrame(function() { game.loop(); }); 
+    requestAnimationFrame(function() { game.loop(); });
   };
 
   document.getElementById('btn-start').onclick = function() { game.startRace(); };
@@ -449,7 +449,7 @@
   document.getElementById('btn-play-again').onclick = function() { game.startRace(); };
   document.getElementById('btn-main-menu').onclick = function() { game.openMenu(); };
 
-  document.getElementById('btn-back-menu').onclick = function() { 
+  document.getElementById('btn-back-menu').onclick = function() {
     var ta = document.getElementById('names-input');
     var lines = ta.value.split('\n').map(function(n) { return n.trim(); }).filter(function(n) { return n !== ''; });
     if (lines.length < 2 || lines.length > MAX_PLAYERS) {
@@ -469,7 +469,7 @@
     game.activeGifs = [];
     checkboxes.forEach(function(cb) { if (cb.checked) game.activeGifs.push(cb.value); });
     if (game.activeGifs.length === 0) game.activeGifs = [game.allGifs[0]];
-    game.openMenu(); 
+    game.openMenu();
   };
 
   game.init();

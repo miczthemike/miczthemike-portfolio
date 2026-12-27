@@ -1,24 +1,7 @@
-/**
- * ============================================================================
- * THE ISLAND PALMS HOMESTAY - RESERVATION ENGINE & DOUBLE-BOOKING SHIELD
- * Google Apps Script Web App (Backend API)
- * ============================================================================
- * 
- * Features:
- *  - Concurrency Lock (LockService) to completely prevent race conditions.
- *  - Date Overlap Validation: Rejects booking if room is already Confirmed or Pending.
- *  - Automatic Booking Reference ID generation (IPH-2026-XXXX).
- *  - CORS-compliant JSON API for GET (check dates) and POST (submit booking).
- *  - Auto-initialization: Creates table headers if sheet is empty.
- */
+
 
 var SHEET_NAME = "Bookings";
 
-/**
- * Handle HTTP GET Requests:
- * Used by frontend to fetch already-booked date ranges per room to disable on calendar.
- * URL format: .../exec?action=getBookedDates&room=Deluxe+Queen+Room
- */
 function doGet(e) {
   try {
     var sheet = getOrCreateBookingsSheet();
@@ -31,7 +14,7 @@ function doGet(e) {
 
       for (var i = 1; i < rows.length; i++) {
         var row = rows[i];
-        if (!row[1]) continue; // Skip empty rows
+        if (!row[1]) continue;
         allBookings.push({
           timestamp: row[0] ? String(row[0]) : "",
           bookingRef: String(row[1] || ""),
@@ -66,12 +49,11 @@ function doGet(e) {
 
       for (var i = 1; i < rows.length; i++) {
         var row = rows[i];
-        var room = String(row[5] || "").trim(); // Col F: Selected Room
-        var checkInStr = formatDateISO(row[6]); // Col G: Check-in
-        var checkOutStr = formatDateISO(row[7]); // Col H: Check-out
-        var status = String(row[16] || "").trim(); // Col Q: Status
+        var room = String(row[5] || "").trim();
+        var checkInStr = formatDateISO(row[6]);
+        var checkOutStr = formatDateISO(row[7]);
+        var status = String(row[16] || "").trim();
 
-        // Only count Confirmed or Pending Deposit bookings (ignore Cancelled)
         if (status === "Confirmed" || status === "Pending Deposit") {
           if (!requestedRoom || room.toLowerCase() === requestedRoom.toLowerCase()) {
             bookedRanges.push({
@@ -92,7 +74,6 @@ function doGet(e) {
       });
     }
 
-    // Default health check
     return createJsonResponse({
       success: true,
       service: "The Island Palms Reservation API",
@@ -108,16 +89,12 @@ function doGet(e) {
   }
 }
 
-/**
- * Handle HTTP POST Requests:
- * Atomically checks for date collision and records reservation if available.
- */
 function doPost(e) {
-  // Concurrency Lock: Prevents two simultaneous requests from booking the same room at the same millisecond
+
   var lock = LockService.getScriptLock();
-  
+
   try {
-    // Wait up to 10 seconds to acquire atomic lock
+
     var acquired = lock.tryLock(10000);
     if (!acquired) {
       return createJsonResponse({
@@ -126,7 +103,6 @@ function doPost(e) {
       });
     }
 
-    // Parse incoming JSON body or form payload
     var payload;
     if (e.postData && e.postData.contents) {
       try {
@@ -138,7 +114,6 @@ function doPost(e) {
       payload = e.parameter || {};
     }
 
-    // Admin Action: Update Booking Status (e.g. Pending Deposit -> Confirmed / Verified)
     if (payload.action === "updateBookingStatus") {
       var targetRef = String(payload.bookingRef || "").trim();
       var targetStatus = String(payload.newStatus || "Confirmed").trim();
@@ -181,7 +156,6 @@ function doPost(e) {
     var paymentType   = String(payload.paymentType || "deposit").trim();
     var notes         = String(payload.notes || payload.guestNotes || "None").trim();
 
-    // Validation
     if (!checkInStr || !checkOutStr) {
       return createJsonResponse({
         success: false,
@@ -209,29 +183,24 @@ function doPost(e) {
     var sheet = getOrCreateBookingsSheet();
     var rows = sheet.getDataRange().getValues();
 
-    // ========================================================================
-    // DOUBLE-BOOKING COLLISION CHECK (Crucial Shield)
-    // Formula: New_CheckIn < Existing_CheckOut AND New_CheckOut > Existing_CheckIn
-    // ========================================================================
     for (var i = 1; i < rows.length; i++) {
       var row = rows[i];
       var existingRoom = String(row[5] || "").trim();
       var existingStatus = String(row[16] || "").trim();
 
-      // Only check against the same room type and active/pending statuses
       if (existingRoom.toLowerCase() === room.toLowerCase()) {
         if (existingStatus === "Confirmed" || existingStatus === "Pending Deposit") {
           var existIn = new Date(row[6]);
           var existOut = new Date(row[7]);
 
           if (!isNaN(existIn.getTime()) && !isNaN(existOut.getTime())) {
-            // Overlap condition
+
             if (newCheckIn < existOut && newCheckOut > existIn) {
               return createJsonResponse({
                 success: false,
                 isCollision: true,
-                error: "DATES UNAVAILABLE: " + room + " is already booked from " + 
-                       formatDateDisplay(existIn) + " to " + formatDateDisplay(existOut) + 
+                error: "DATES UNAVAILABLE: " + room + " is already booked from " +
+                       formatDateDisplay(existIn) + " to " + formatDateDisplay(existOut) +
                        ". Please select another date or room type."
               });
             }
@@ -240,36 +209,32 @@ function doPost(e) {
       }
     }
 
-    // ========================================================================
-    // NO COLLISION FOUND: Record Reservation Atomically
-    // ========================================================================
     var bookingRef = payload.bookingRef || ("IPH-" + Utilities.formatDate(new Date(), "Asia/Manila", "yyyy") + "-" + Math.floor(1000 + Math.random() * 9000));
     var timestamp = Utilities.formatDate(new Date(), "Asia/Manila", "yyyy-MM-dd HH:mm:ss");
     var initialStatus = (paymentType === "cash") ? "Pending Deposit" : "Pending Deposit";
 
     var newRow = [
-      timestamp,                    // Col A: Timestamp
-      bookingRef,                   // Col B: Booking Reference
-      fullName,                     // Col C: Guest Full Name
-      phone,                        // Col D: Phone Number
-      email,                        // Col E: Email Address
-      room,                         // Col F: Selected Room
-      checkInStr,                   // Col G: Check-in Date
-      checkOutStr,                  // Col H: Check-out Date
-      nights,                       // Col I: Nights
-      guests,                       // Col J: Guests
-      tourAddons,                   // Col K: Tours & Add-ons
-      grandTotal,                   // Col L: Grand Total
-      depositAmt,                   // Col M: Deposit Due
-      paymentMethod,                // Col N: Payment Method
-      paymentType,                  // Col O: Payment Type
-      notes,                        // Col P: Special Requests
-      initialStatus                 // Col Q: Booking Status
+      timestamp,
+      bookingRef,
+      fullName,
+      phone,
+      email,
+      room,
+      checkInStr,
+      checkOutStr,
+      nights,
+      guests,
+      tourAddons,
+      grandTotal,
+      depositAmt,
+      paymentMethod,
+      paymentType,
+      notes,
+      initialStatus
     ];
 
     sheet.appendRow(newRow);
 
-    // Optional: Format the newly added row
     var lastRow = sheet.getLastRow();
     sheet.getRange(lastRow, 1, 1, newRow.length).setVerticalAlignment("middle");
 
@@ -293,14 +258,11 @@ function doPost(e) {
       error: "Server Error: " + err.toString()
     });
   } finally {
-    // Always release lock so subsequent bookings can proceed
+
     lock.releaseLock();
   }
 }
 
-/**
- * Get or create the master 'Bookings' sheet with professional headers and formatting.
- */
 function getOrCreateBookingsSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME);
@@ -334,7 +296,7 @@ function getOrCreateBookingsSheet() {
                .setFontWeight("bold")
                .setFontSize(10)
                .setHorizontalAlignment("center");
-    
+
     sheet.setFrozenRows(1);
     sheet.autoResizeColumns(1, headers.length);
   }
@@ -342,17 +304,11 @@ function getOrCreateBookingsSheet() {
   return sheet;
 }
 
-/**
- * Helper to build JSON responses for client website
- */
 function createJsonResponse(data) {
   return ContentService.createTextOutput(JSON.stringify(data))
                        .setMimeType(ContentService.MimeType.JSON);
 }
 
-/**
- * Helper to format date object or string into YYYY-MM-DD
- */
 function formatDateISO(d) {
   if (!d) return "";
   if (typeof d === "string") {

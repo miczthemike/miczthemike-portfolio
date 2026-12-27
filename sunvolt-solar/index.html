@@ -46,7 +46,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Ambient background gradients */
     .bg-mesh {
       position: fixed;
       top: 0;
@@ -54,7 +53,7 @@
       right: 0;
       bottom: 0;
       z-index: -1;
-      background: 
+      background:
         radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
@@ -62,7 +61,6 @@
       pointer-events: none;
     }
 
-    /* Grid layout limits */
     .container {
       width: 100%;
       max-width: 1200px;
@@ -70,9 +68,6 @@
       padding: 0 1.25rem;
     }
 
-    /* ====================================================
-       DEMO TIER SWITCHER (STICKY FLOATING CONTROLLER)
-       ==================================================== */
     .tier-bar-wrapper {
       position: sticky;
       top: 0;
@@ -178,7 +173,6 @@
       background: rgba(56, 189, 248, 0.16);
     }
 
-    /* Top tier active banner indicator */
     .tier-status-banner {
       background: rgba(245, 158, 11, 0.1);
       border-bottom: 1px solid rgba(245, 158, 11, 0.2);
@@ -202,9 +196,6 @@
       color: #38bdf8;
     }
 
-    /* ====================================================
-       NAVIGATION HEADER
-       ==================================================== */
     .site-nav {
       padding: 1rem 0;
       border-bottom: 1px solid var(--border-color);
@@ -302,9 +293,6 @@
       transform: translateY(-1px);
     }
 
-    /* ====================================================
-       HERO SECTION
-       ==================================================== */
     .hero {
       padding: 3.5rem 0 2.5rem;
       position: relative;
@@ -450,7 +438,6 @@
       margin-top: 0.2rem;
     }
 
-    /* Hero Quick Card */
     .hero-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -522,9 +509,6 @@
       font-size: 1.2rem;
     }
 
-    /* ====================================================
-       INTERACTIVE SOLAR CALCULATOR (CORE FEATURE)
-       ==================================================== */
     .section-header {
       text-align: center;
       max-width: 680px;
@@ -603,7 +587,6 @@
       border-radius: 8px;
     }
 
-    /* Range input styling */
     .range-slider {
       width: 100%;
       height: 8px;
@@ -639,7 +622,6 @@
       color: var(--text-dim);
     }
 
-    /* System toggle pills */
     .system-types-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -680,7 +662,6 @@
       color: var(--text-dim);
     }
 
-    /* Calculator Results Card */
     .calc-results-card {
       background: linear-gradient(145deg, #0f192b, #091220);
       border: 1px solid rgba(245, 158, 11, 0.2);
@@ -757,7 +738,6 @@
       margin-top: 0.15rem;
     }
 
-    /* Payback Progress Bar */
     .roi-bar-container {
       margin-bottom: 1.5rem;
     }
@@ -787,7 +767,6 @@
       transition: width 0.4s ease;
     }
 
-    /* Lock Overlay for Tier Limitations */
     .tier-lock-overlay {
       position: absolute;
       top: 0;
@@ -840,9 +819,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* ====================================================
-       ROOF & ELECTRIC BILL UPLOAD (TIER 2+ FEATURE)
-       ==================================================== */
     .upload-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -937,9 +913,6 @@
       border-color: var(--solar-amber);
     }
 
-    /* ====================================================
-       SOLAR PACKAGES CATALOG (RESIDENTIAL 3kW - 10kW)
-       ==================================================== */
     .packages-section {
       padding: 4rem 0;
     }
@@ -1045,9 +1018,6 @@
       margin-top: 2px;
     }
 
-    /* ====================================================
-       TIER 3 EXCLUSIVE SECTIONS: C&I AUDIT & FINANCING
-       ==================================================== */
     .tier3-section {
       background: linear-gradient(180deg, rgba(2, 132, 199, 0.08) 0%, transparent 100%);
       border: 1px solid rgba(2, 132, 199, 0.2);
@@ -1077,9 +1047,6 @@
       margin-bottom: 0.4rem;
     }
 
-    /* ====================================================
-       EQUIPMENT & TIER-1 WARRANTIES
-       ==================================================== */
     .equipment-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1119,9 +1086,6 @@
       margin-top: 0.4rem;
     }
 
-    /* ====================================================
-       FOOTER & FLOATING CTA
-       ==================================================== */
     .site-footer {
       border-top: 1px solid var(--border-color);
       padding: 3rem 0 2rem;
@@ -1181,9 +1145,6 @@
       gap: 0.8rem;
     }
 
-    /* ====================================================
-       MODAL: TIER SPECIFICATION & PRICING MATRIX
-       ==================================================== */
     .modal-backdrop {
       position: fixed;
       top: 0;
@@ -1261,7 +1222,6 @@
       color: #64748b;
     }
 
-    /* Toast notification */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -1285,9 +1245,6 @@
       transform: translateY(0);
     }
 
-    /* ====================================================
-       RESPONSIVE ADAPTATIONS (MOBILE & TABLETS)
-       ==================================================== */
     @media (max-width: 992px) {
       .hero-grid {
         grid-template-columns: 1fr;
@@ -1343,10 +1300,7 @@
         padding: 1.4rem;
       }
     }
-  
-    /* ====================================================
-       LIGHT THEME & DUAL-THEME SYSTEM
-       ==================================================== */
+
     :root {
       --theme-transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1366,7 +1320,7 @@
     }
 
     [data-theme="light"] .bg-mesh {
-      background: 
+      background:
         radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.05) 0%, transparent 45%),
         radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.04) 0%, transparent 50%),
@@ -1392,7 +1346,6 @@
       color: #0f172a !important;
     }
 
-    /* Theme Toggle Button Style */
     .theme-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -1501,12 +1454,8 @@
 </head>
 <body>
 
-  <!-- Ambient background glow mesh -->
   <div class="bg-mesh"></div>
 
-  <!-- ====================================================
-       INTERACTIVE TIER SWITCHER DOCK (FLOATING DEMO CONTROL)
-       ==================================================== -->
   <aside class="tier-bar-wrapper" aria-label="Interactive Demo Controls">
     <div class="container">
       <div class="tier-bar">
@@ -1544,7 +1493,6 @@
     </div>
   </aside>
 
-  <!-- Dynamic Active Tier Status Banner -->
   <div class="tier-status-banner" id="tier-status-bar">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
       <span id="tier-status-text">
@@ -1554,9 +1502,6 @@
     </div>
   </div>
 
-  <!-- ====================================================
-       SITE NAVIGATION HEADER
-       ==================================================== -->
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="#" class="logo-wrapper">
@@ -1582,9 +1527,6 @@
     </div>
   </header>
 
-  <!-- ====================================================
-       HERO SECTION
-       ==================================================== -->
   <section class="hero">
     <div class="container">
       <div class="hero-grid">
@@ -1630,7 +1572,6 @@
           </div>
         </div>
 
-        <!-- Hero Quick Highlight Card -->
         <div class="hero-card">
           <div class="card-header-tag">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
@@ -1662,9 +1603,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       INTERACTIVE SOLAR SAVINGS & ROI CALCULATOR (CORE FEATURE)
-       ==================================================== -->
   <section class="calculator-section" id="calculator" style="padding: 4rem 0 2rem;">
     <div class="container">
       <div class="section-header">
@@ -1677,12 +1615,11 @@
 
       <div class="calc-container" id="calc-container-box">
 
-        <!-- TIER 1 LOCK OVERLAY (Visible only when in Tier 1 mode) -->
         <div class="tier-lock-overlay" id="calc-tier-lock">
           <div class="lock-icon-circle">🔒</div>
           <h3 class="lock-title">Solar ROI Calculator is a Tier 2+ Feature</h3>
           <p class="lock-desc">
-            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which includes a clean company profile and static packages. 
+            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which includes a clean company profile and static packages.
             Upgrade to <strong>Tier 2 Interactive (₱1,499/mo)</strong> to unlock this live dynamic calculator for your website visitors!
           </p>
           <button class="btn-primary" onclick="switchTier(2)">
@@ -1691,9 +1628,9 @@
         </div>
 
         <div class="calc-grid">
-          <!-- Inputs Column -->
+
           <div class="calc-inputs-col">
-            <!-- Monthly Bill Slider -->
+
             <div class="calc-input-group">
               <div class="input-label-row">
                 <span class="input-label">Average Monthly Electric Bill</span>
@@ -1708,7 +1645,6 @@
               </div>
             </div>
 
-            <!-- Daytime Usage Proportion -->
             <div class="calc-input-group">
               <div class="input-label-row">
                 <span class="input-label">Daytime Energy Consumption</span>
@@ -1722,7 +1658,6 @@
               </div>
             </div>
 
-            <!-- System Architecture Selector -->
             <div class="calc-input-group" style="margin-bottom: 0;">
               <span class="input-label">Select System Architecture</span>
               <div class="system-types-grid">
@@ -1742,7 +1677,6 @@
             </div>
           </div>
 
-          <!-- Calculated Output Column -->
           <div class="calc-results-card">
             <div>
               <div class="res-highlight-box">
@@ -1779,7 +1713,6 @@
                 </div>
               </div>
 
-              <!-- ROI Progress Bar -->
               <div class="roi-bar-container">
                 <div class="roi-bar-label">
                   <span>Payback Progress: <strong>Year 1 to Year 25</strong></span>
@@ -1801,14 +1734,10 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       INSTANT ROOF & ELECTRIC BILL UPLOAD FORM (TIER 2+ FEATURE)
-       ==================================================== -->
   <section class="upload-section" id="upload" style="padding: 2rem 0 4rem;">
     <div class="container">
       <div class="upload-card" id="upload-card-box">
 
-        <!-- TIER 1 LOCK OVERLAY FOR UPLOAD -->
         <div class="tier-lock-overlay" id="upload-tier-lock">
           <div class="lock-icon-circle">🔒</div>
           <h3 class="lock-title">Online Proposal Generator is a Tier 2+ Feature</h3>
@@ -1830,7 +1759,6 @@
               Upload a clear photo of your latest electric bill or your rooftop. Our licensed electrical engineers will generate a customized AutoCAD/HelioScope layout and 25-year financial projection within 24 hours.
             </p>
 
-            <!-- Dropzone -->
             <div class="dropzone-box" onclick="document.getElementById('file-upload-input').click()">
               <input type="file" id="file-upload-input" style="display: none;" accept="image/*,.pdf" onchange="handleFileSelect(event)">
               <div class="drop-icon">📤</div>
@@ -1843,7 +1771,6 @@
             </div>
           </div>
 
-          <!-- User Details Form -->
           <div class="form-inputs-group">
             <div class="form-row">
               <div>
@@ -1887,9 +1814,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       RESIDENTIAL PACKAGES CATALOG (3kW to 10kW)
-       ==================================================== -->
   <section class="packages-section" id="packages">
     <div class="container">
       <div class="section-header">
@@ -1901,7 +1825,7 @@
       </div>
 
       <div class="packages-grid">
-        <!-- 3.3 kWp Starter -->
+
         <div class="pkg-card">
           <div>
             <div class="pkg-capacity">3.3 <span>kWp Grid-Tie</span></div>
@@ -1930,7 +1854,6 @@
           <button class="btn-secondary" style="width: 100%; justify-content: center;" onclick="selectPackage('3.3 kWp')">Request Ocular</button>
         </div>
 
-        <!-- 5.5 kWp Most Popular -->
         <div class="pkg-card popular">
           <div class="popular-tag">Most Popular for Homes</div>
           <div>
@@ -1964,7 +1887,6 @@
           <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="selectPackage('5.5 kWp')">Choose This Package</button>
         </div>
 
-        <!-- 10 kWp Heavy Residential -->
         <div class="pkg-card">
           <div>
             <div class="pkg-capacity">10.4 <span>kWp 3-Phase</span></div>
@@ -1996,14 +1918,10 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       TIER 3 ENTERPRISE EXCLUSIVE: C&I AUDIT & FINANCING
-       ==================================================== -->
   <section class="tier3-section-wrapper" id="ci-audit">
     <div class="container">
       <div class="tier3-section" id="tier3-box">
 
-        <!-- TIER 1 & 2 LOCK OVERLAY FOR ENTERPRISE C&I -->
         <div class="tier-lock-overlay" id="tier3-lock">
           <div class="lock-icon-circle" style="border-color: #0284c7; color: #38bdf8;">🏢</div>
           <h3 class="lock-title">Commercial & Industrial (C&I) Audit is a Tier 3 Feature</h3>
@@ -2038,7 +1956,6 @@
             </div>
           </div>
 
-          <!-- Financing & 0% Installment Calculator -->
           <div class="ci-feature-box" style="display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
@@ -2080,9 +1997,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       EQUIPMENT & TIER-1 WARRANTIES
-       ==================================================== -->
   <section class="equipment-section" id="equipment" style="padding: 3rem 0;">
     <div class="container">
       <div class="section-header">
@@ -2125,9 +2039,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       FOOTER
-       ==================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -2175,13 +2086,10 @@
     </div>
   </footer>
 
-  <!-- ====================================================
-       INTERACTIVE TIER COMPARISON MATRIX MODAL
-       ==================================================== -->
   <div class="modal-backdrop" id="tier-modal">
     <div class="modal-dialog">
       <button class="modal-close-btn" onclick="closeTierModal()">&times;</button>
-      
+
       <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem;">
         <span class="tier-brand-tag">Plan Matrix</span>
         <h2 style="font-family: var(--font-heading); font-size: 1.5rem; color: #ffffff;">Compare All 3 Website Tiers</h2>
@@ -2264,32 +2172,25 @@
     </div>
   </div>
 
-  <!-- Interactive Toast Notification -->
   <div class="toast" id="toast-notification">
     <span id="toast-icon">⚡</span>
     <span id="toast-message">Plan switched successfully.</span>
   </div>
 
-  <!-- ====================================================
-       INTERACTIVE LOGIC (CALCULATOR & TIER SWITCHER ENGINE)
-       ==================================================== -->
   <script>
-    let currentTier = 2; // Default to Tier 2 (Interactive)
+    let currentTier = 2;
     let systemType = 'gridtie';
-    const ratePerKwh = 12.50; // Average Meralco residential rate PHP/kWh
+    const ratePerKwh = 12.50;
 
-    // Initialize Calculator on page load
     window.addEventListener('DOMContentLoaded', () => {
       updateCalculator();
       updateFinancing();
-      switchTier(2); // Set initial visual state to Tier 2
+      switchTier(2);
     });
 
-    // Tier Switcher Functionality
     function switchTier(tierNum) {
       currentTier = tierNum;
 
-      // Update button visual state
       document.querySelectorAll('.tier-btn').forEach(btn => btn.classList.remove('active', 'tier-1', 'tier-3'));
       const activeBtn = document.getElementById(`btn-tier-${tierNum}`);
       if (activeBtn) {
@@ -2298,7 +2199,6 @@
         if (tierNum === 3) activeBtn.classList.add('tier-3');
       }
 
-      // Update Status Banner
       const statusBar = document.getElementById('tier-status-bar');
       const statusText = document.getElementById('tier-status-text');
       statusBar.classList.remove('t1', 't3');
@@ -2308,7 +2208,7 @@
       const tier3Lock = document.getElementById('tier3-lock');
 
       if (tierNum === 1) {
-        // TIER 1: Starter (₱899/mo)
+
         statusBar.classList.add('t1');
         statusText.innerHTML = `<strong>Viewing: Tier 1 (₱899/mo Starter Plan)</strong> — Clean profile & packages. Calculator & Upload are locked.`;
         calcLock.classList.add('active');
@@ -2316,14 +2216,14 @@
         tier3Lock.classList.add('active');
         showToast("Switched to Tier 1 (₱899/mo Starter). Interactive features locked.");
       } else if (tierNum === 2) {
-        // TIER 2: Interactive (₱1,499/mo)
+
         statusText.innerHTML = `<strong>Viewing: Tier 2 (₱1,499/mo Interactive Plan)</strong> — Unlocks Solar ROI Calculator + Online Roof/Bill Upload.`;
         calcLock.classList.remove('active');
         uploadLock.classList.remove('active');
         tier3Lock.classList.add('active');
         showToast("Switched to Tier 2 (₱1,499/mo Interactive). Calculator & Upload active!");
       } else if (tierNum === 3) {
-        // TIER 3: Full EPC Enterprise (₱2,499/mo)
+
         statusBar.classList.add('t3');
         statusText.innerHTML = `<strong>Viewing: Tier 3 (₱2,499/mo Full EPC Plan)</strong> — All features unlocked including C&I Audit & 0% Bank Financing.`;
         calcLock.classList.remove('active');
@@ -2333,7 +2233,6 @@
       }
     }
 
-    // Solar Calculator Engine
     function updateCalculator() {
       const bill = parseFloat(document.getElementById('bill-slider').value);
       const daytimePercent = parseFloat(document.getElementById('daytime-slider').value) / 100;
@@ -2342,38 +2241,32 @@
       document.getElementById('daytime-display').innerText = Math.round(daytimePercent * 100) + '% Daytime';
       document.getElementById('inp-calc-sync').value = '₱' + bill.toLocaleString() + ' / month (Auto-synced)';
 
-      // Monthly kWh consumed
       const monthlyKwh = bill / ratePerKwh;
 
-      // Recommended Solar System Size (kWp)
-      // Philippines average peak sun hours: ~4.5 hours/day * 30 days = 135 kWh/kWp/month
-      let solarEfficiency = 135; 
+      let solarEfficiency = 135;
       let recommendedKwp = (monthlyKwh * daytimePercent) / solarEfficiency;
       if (recommendedKwp < 3) recommendedKwp = 3.3;
-      if (systemType === 'hybrid') recommendedKwp *= 1.25; // Hybrid captures more nighttime load
+      if (systemType === 'hybrid') recommendedKwp *= 1.25;
 
       recommendedKwp = Math.round(recommendedKwp * 10) / 10;
 
-      // Calculated Monthly Generation & Savings
       const generatedKwh = recommendedKwp * solarEfficiency;
       let monthlySavings = Math.min(bill * 0.88, generatedKwh * ratePerKwh);
       if (systemType === 'gridtie') {
         monthlySavings = bill * (0.45 + (daytimePercent * 0.40));
       } else if (systemType === 'hybrid') {
-        monthlySavings = bill * 0.85; // Up to 85% with battery storage
+        monthlySavings = bill * 0.85;
       }
       monthlySavings = Math.round(monthlySavings);
 
       const pctSavings = Math.min(88, Math.round((monthlySavings / bill) * 100));
 
-      // Estimated Cost & Payback Period
       let costPerKwp = systemType === 'hybrid' ? 68000 : 45000;
       const totalSystemCost = recommendedKwp * costPerKwp;
       const annualSavings = monthlySavings * 12;
       let paybackYears = (totalSystemCost / annualSavings).toFixed(1);
       if (paybackYears < 2.8) paybackYears = 2.8;
 
-      // 25-Year Lifetime Savings (Assuming conservative 4% annual Meralco grid rate increase)
       let lifetimeSavings = 0;
       let curAnnualSavings = annualSavings;
       for (let y = 1; y <= 25; y++) {
@@ -2382,11 +2275,9 @@
       }
       const lifetimeSavingsMillions = (lifetimeSavings / 1000000).toFixed(2);
 
-      // Panel count (550W panels)
       const panelCount = Math.ceil((recommendedKwp * 1000) / 550);
       const roofSpaceSqM = Math.round(panelCount * 2.6);
 
-      // Update UI elements
       document.getElementById('res-monthly-savings').innerHTML = '₱' + monthlySavings.toLocaleString() + ' <span>/ mo</span>';
       document.getElementById('res-pct-savings').innerText = pctSavings + '%';
       document.getElementById('res-system-size').innerText = recommendedKwp + ' kWp';
@@ -2395,12 +2286,10 @@
       document.getElementById('res-roof-space').innerText = `~${roofSpaceSqM} sq.m`;
       document.getElementById('res-lifetime-savings').innerText = `₱${lifetimeSavingsMillions}M`;
 
-      // ROI Progress bar
       const roiFillPercent = Math.min(100, Math.round((parseFloat(paybackYears) / 25) * 100));
       document.getElementById('roi-fill-bar').style.width = roiFillPercent + '%';
       document.getElementById('res-roi-text').innerText = `ROI in ~${paybackYears} yrs (Free power for remaining ${(25 - paybackYears).toFixed(1)} yrs)`;
 
-      // Update Financing section in Tier 3
       document.getElementById('fin-amount').innerText = '₱' + Math.round(totalSystemCost).toLocaleString();
       updateFinancing(totalSystemCost);
     }
@@ -2412,7 +2301,6 @@
       updateCalculator();
     }
 
-    // 0% Financing Calculator (Tier 3)
     function updateFinancing(customCost) {
       const months = parseInt(document.getElementById('fin-slider').value);
       const costText = document.getElementById('fin-amount').innerText.replace(/[^\d]/g, '');
@@ -2422,7 +2310,6 @@
       document.getElementById('fin-term').innerText = `${months} Months (0% Interest • ₱${monthlyInstallment.toLocaleString()}/mo)`;
     }
 
-    // File Upload Handler Simulation
     function handleFileSelect(e) {
       const file = e.target.files[0];
       if (file) {
@@ -2454,7 +2341,6 @@
       alert("Commercial & Industrial Audit request received! Our Senior Project Manager will contact you for facility drawings.");
     }
 
-    // Modal controls
     function openTierModal() {
       document.getElementById('tier-modal').classList.add('open');
     }
@@ -2471,10 +2357,7 @@
         toast.classList.remove('show');
       }, 3500);
     }
-  
-    /* ====================================================
-       THEME TOGGLE SYSTEM (DARK / LIGHT MODE)
-       ==================================================== */
+
     function initTheme() {
       const savedTheme = localStorage.getItem('demo_theme') || 'dark';
       applyTheme(savedTheme);

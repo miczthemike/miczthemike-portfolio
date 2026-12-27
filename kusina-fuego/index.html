@@ -46,7 +46,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Ambient background mesh */
     .bg-mesh {
       position: fixed;
       top: 0;
@@ -54,7 +53,7 @@
       right: 0;
       bottom: 0;
       z-index: -1;
-      background: 
+      background:
         radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 90% 40%, rgba(239, 68, 68, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 50% 80%, rgba(251, 191, 36, 0.05) 0%, transparent 50%),
@@ -69,9 +68,6 @@
       padding: 0 1.25rem;
     }
 
-    /* ====================================================
-       DEMO TIER SWITCHER (STICKY FLOATING CONTROLLER)
-       ==================================================== */
     .tier-bar-wrapper {
       position: sticky;
       top: 0;
@@ -177,7 +173,6 @@
       background: rgba(251, 191, 36, 0.16);
     }
 
-    /* Active Plan Status Banner */
     .tier-status-banner {
       background: rgba(249, 115, 22, 0.1);
       border-bottom: 1px solid rgba(249, 115, 22, 0.2);
@@ -201,9 +196,6 @@
       color: #c4b5fd;
     }
 
-    /* ====================================================
-       SITE NAVIGATION HEADER
-       ==================================================== */
     .site-nav {
       padding: 1.1rem 0;
       border-bottom: 1px solid var(--border-color);
@@ -334,9 +326,6 @@
       transform: translateY(-1px);
     }
 
-    /* ====================================================
-       HERO SECTION
-       ==================================================== */
     .hero {
       position: relative;
       padding: 5rem 0 4rem;
@@ -466,9 +455,6 @@
       color: var(--text-dim);
     }
 
-    /* ====================================================
-       SECTION COMMON STYLES
-       ==================================================== */
     .section-header {
       text-align: center;
       max-width: 680px;
@@ -504,9 +490,6 @@
       font-size: 0.98rem;
     }
 
-    /* ====================================================
-       MENU CATALOG WITH CATEGORY FILTER
-       ==================================================== */
     .menu-section {
       padding: 4.5rem 0 3rem;
     }
@@ -670,9 +653,6 @@
       box-shadow: 0 4px 14px var(--fuego-glow);
     }
 
-    /* ====================================================
-       INSTANT TABLE RESERVATION ENGINE (TIER 2+ FEATURE)
-       ==================================================== */
     .reservation-section {
       padding: 4rem 0;
       position: relative;
@@ -800,7 +780,6 @@
       color: #ffffff;
     }
 
-    /* Lock Overlay for Tier Limitations */
     .tier-lock-overlay {
       position: absolute;
       top: 0;
@@ -853,9 +832,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* ====================================================
-       TIER 3 EXCLUSIVE: PRIVATE BANQUETS & VIP CATERING
-       ==================================================== */
     .tier3-section {
       background: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, transparent 100%);
       border: 1px solid rgba(139, 92, 246, 0.25);
@@ -879,9 +855,6 @@
       margin-bottom: 1rem;
     }
 
-    /* ====================================================
-       INTERACTIVE CART SLIDE-OVER DRAWER
-       ==================================================== */
     .cart-drawer-backdrop {
       position: fixed;
       top: 0;
@@ -1009,9 +982,6 @@
       border-top: 1px dashed rgba(255, 255, 255, 0.1);
     }
 
-    /* ====================================================
-       FOOTER & LOCATION SECTION
-       ==================================================== */
     .location-section {
       padding: 4rem 0 2rem;
       border-top: 1px solid var(--border-color);
@@ -1061,9 +1031,6 @@
       color: var(--text-dim);
     }
 
-    /* ====================================================
-       MODAL: TIER SPECIFICATION & PRICING MATRIX
-       ==================================================== */
     .modal-backdrop {
       position: fixed;
       top: 0;
@@ -1141,7 +1108,6 @@
       color: #64748b;
     }
 
-    /* Toast notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1165,9 +1131,6 @@
       transform: translateY(0);
     }
 
-    /* ====================================================
-       RESPONSIVE ADAPTATIONS (MOBILE & TABLETS)
-       ==================================================== */
     @media (max-width: 992px) {
       .hero-title {
         font-size: 2.7rem;
@@ -1213,10 +1176,7 @@
         padding: 1.4rem;
       }
     }
-  
-    /* ====================================================
-       LIGHT THEME & DUAL-THEME SYSTEM
-       ==================================================== */
+
     :root {
       --theme-transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1236,7 +1196,7 @@
     }
 
     [data-theme="light"] .bg-mesh {
-      background: 
+      background:
         radial-gradient(circle at 15% 15%, rgba(249, 115, 22, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 85% 30%, rgba(239, 68, 68, 0.05) 0%, transparent 45%),
         #f8fafc !important;
@@ -1261,7 +1221,6 @@
       color: #0f172a !important;
     }
 
-    /* Theme Toggle Button Style */
     .theme-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -1373,12 +1332,8 @@
 </head>
 <body>
 
-  <!-- Ambient background mesh -->
   <div class="bg-mesh"></div>
 
-  <!-- ====================================================
-       INTERACTIVE TIER SWITCHER DOCK (FLOATING DEMO CONTROL)
-       ==================================================== -->
   <aside class="tier-bar-wrapper" aria-label="Interactive Demo Controls">
     <div class="container">
       <div class="tier-bar">
@@ -1416,7 +1371,6 @@
     </div>
   </aside>
 
-  <!-- Dynamic Active Tier Status Banner -->
   <div class="tier-status-banner" id="tier-status-bar">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
       <span id="tier-status-text">
@@ -1426,9 +1380,6 @@
     </div>
   </div>
 
-  <!-- ====================================================
-       SITE NAVIGATION HEADER
-       ==================================================== -->
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="#" class="logo-wrapper">
@@ -1461,9 +1412,6 @@
     </div>
   </header>
 
-  <!-- ====================================================
-       HERO SECTION
-       ==================================================== -->
   <section class="hero">
     <div class="container">
       <div class="hero-content">
@@ -1510,9 +1458,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       DIGITAL MENU SHOWCASE (CORE FEATURE)
-       ==================================================== -->
   <section class="menu-section" id="menu">
     <div class="container">
       <div class="section-header">
@@ -1523,7 +1468,6 @@
         </p>
       </div>
 
-      <!-- Category Filter Pills -->
       <div class="menu-filters">
         <button class="filter-btn active" onclick="filterMenu('all')">All Offerings</button>
         <button class="filter-btn" onclick="filterMenu('steaks')">🥩 Wood-Fired Meats</button>
@@ -1532,10 +1476,8 @@
         <button class="filter-btn" onclick="filterMenu('drinks')">🍸 Craft Cocktails</button>
       </div>
 
-      <!-- Menu Grid -->
       <div class="menu-grid">
 
-        <!-- Item 1 -->
         <div class="dish-card" data-category="steaks">
           <div class="dish-img-box">
             <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="14-Hour Smoked Angus Brisket" class="dish-img">
@@ -1560,7 +1502,6 @@
           </div>
         </div>
 
-        <!-- Item 2 -->
         <div class="dish-card" data-category="steaks">
           <div class="dish-img-box">
             <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" alt="Wood-Fired Ribeye Steak" class="dish-img">
@@ -1585,7 +1526,6 @@
           </div>
         </div>
 
-        <!-- Item 3 -->
         <div class="dish-card" data-category="pizzas">
           <div class="dish-img-box">
             <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80" alt="Fuego Brick Oven Sourdough Pizza" class="dish-img">
@@ -1610,7 +1550,6 @@
           </div>
         </div>
 
-        <!-- Item 4 -->
         <div class="dish-card" data-category="pastas">
           <div class="dish-img-box">
             <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="Handmade Truffle Tagliatelle" class="dish-img">
@@ -1635,7 +1574,6 @@
           </div>
         </div>
 
-        <!-- Item 5 -->
         <div class="dish-card" data-category="pastas">
           <div class="dish-img-box">
             <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Smoked Pork Belly Lechon Roll" class="dish-img">
@@ -1660,7 +1598,6 @@
           </div>
         </div>
 
-        <!-- Item 6 -->
         <div class="dish-card" data-category="drinks">
           <div class="dish-img-box">
             <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Smoked Cinnamon Old Fashioned" class="dish-img">
@@ -1689,19 +1626,15 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       INSTANT TABLE RESERVATION ENGINE (TIER 2+ FEATURE)
-       ==================================================== -->
   <section class="reservation-section" id="reserve">
     <div class="container">
       <div class="reserve-card" id="reserve-card-box">
 
-        <!-- TIER 1 LOCK OVERLAY (Locked in Tier 1) -->
         <div class="tier-lock-overlay" id="reserve-tier-lock">
           <div class="lock-icon-circle">🔒</div>
           <h3 class="lock-title">Online Table Reservations are a Tier 2+ Feature</h3>
           <p class="lock-desc">
-            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which directs customers to call or send a direct message. 
+            You are currently previewing the <strong>Tier 1 Starter Plan (₱899/mo)</strong>, which directs customers to call or send a direct message.
             Upgrade to <strong>Tier 2 Interactive (₱1,499/mo)</strong> to unlock this live automated table booking calendar!
           </p>
           <button class="btn-primary" onclick="switchTier(2)">
@@ -1710,7 +1643,7 @@
         </div>
 
         <div class="reserve-grid">
-          <!-- Reservation Inputs -->
+
           <div class="reserve-form-group">
             <div>
               <div class="section-pill">Real-time Table Booking</div>
@@ -1722,7 +1655,6 @@
               </p>
             </div>
 
-            <!-- Party Size Selector -->
             <div>
               <label class="form-label">Number of Guests</label>
               <div class="party-size-grid">
@@ -1735,7 +1667,6 @@
               </div>
             </div>
 
-            <!-- Date & Time Row -->
             <div class="form-row">
               <div>
                 <label class="form-label">Reservation Date</label>
@@ -1753,7 +1684,6 @@
               </div>
             </div>
 
-            <!-- Dining Area Preference -->
             <div>
               <label class="form-label">Preferred Dining Area</label>
               <select class="custom-input" id="res-area" onchange="updateReserveSummary()">
@@ -1764,7 +1694,6 @@
               </select>
             </div>
 
-            <!-- Guest Contact Details -->
             <div class="form-row">
               <div>
                 <label class="form-label">Contact Name</label>
@@ -1777,7 +1706,6 @@
             </div>
           </div>
 
-          <!-- Reservation Preview Box -->
           <div class="reserve-preview-box">
             <div>
               <span class="section-pill" style="margin-bottom: 0.5rem;">Booking Summary</span>
@@ -1823,14 +1751,10 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       TIER 3 EXCLUSIVE: PRIVATE BANQUETS & VIP FUNCTIONS
-       ==================================================== -->
   <section class="tier3-section-wrapper" id="banquets">
     <div class="container">
       <div class="tier3-section" id="tier3-box">
 
-        <!-- TIER 1 & 2 LOCK OVERLAY FOR BANQUETS -->
         <div class="tier-lock-overlay" id="tier3-lock">
           <div class="lock-icon-circle" style="border-color: #8b5cf6; color: #c4b5fd;">🍾</div>
           <h3 class="lock-title">Private Banquets & VIP Functions is a Tier 3 Feature</h3>
@@ -1875,7 +1799,6 @@
             </div>
           </div>
 
-          <!-- Event Scoping Form -->
           <div style="background: rgba(8, 12, 20, 0.7); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <span class="section-pill" style="background: rgba(139, 92, 246, 0.12); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.25);">Event Planner</span>
@@ -1919,9 +1842,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       LOCATION & OPERATING HOURS SECTION
-       ==================================================== -->
   <section class="location-section" id="location">
     <div class="container">
       <div class="loc-grid">
@@ -1973,7 +1893,6 @@
           </div>
         </div>
 
-        <!-- Simulated Map Box -->
         <div class="map-box">
           <div class="map-card-content">
             <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔥</div>
@@ -1992,9 +1911,6 @@
     </div>
   </section>
 
-  <!-- ====================================================
-       INTERACTIVE CART SLIDE-OVER DRAWER (TIER 2+ FEATURE)
-       ==================================================== -->
   <div class="cart-drawer-backdrop" id="cart-backdrop" onclick="toggleCartDrawer(false)"></div>
   <aside class="cart-drawer" id="cart-drawer-elem">
     <div class="cart-header">
@@ -2005,12 +1921,10 @@
       <button style="background: none; border: none; color: #ffffff; font-size: 1.3rem; cursor: pointer;" onclick="toggleCartDrawer(false)">&times;</button>
     </div>
 
-    <!-- Cart items container -->
     <div class="cart-items-body" id="cart-items-list">
-      <!-- Injected via JavaScript -->
+
     </div>
 
-    <!-- Cart Footer with Pricing & Checkout -->
     <div class="cart-footer">
       <div class="cart-calc-row">
         <span>Items Subtotal:</span>
@@ -2042,9 +1956,6 @@
     </div>
   </aside>
 
-  <!-- ====================================================
-       FOOTER
-       ==================================================== -->
   <footer class="site-footer">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 1rem;">
       <div>&copy; 2026 Kusina Fuego Craft Kitchen. All Rights Reserved.</div>
@@ -2052,13 +1963,10 @@
     </div>
   </footer>
 
-  <!-- ====================================================
-       MODAL: TIER COMPARISON MATRIX
-       ==================================================== -->
   <div class="modal-backdrop" id="tier-modal">
     <div class="modal-dialog">
       <button class="modal-close-btn" onclick="closeTierModal()">&times;</button>
-      
+
       <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem;">
         <span class="tier-brand-tag">Restaurant Matrix</span>
         <h2 style="font-family: var(--font-serif); font-size: 1.5rem; color: #ffffff;">Compare All 3 Website Tiers</h2>
@@ -2135,20 +2043,15 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast-notification">
     <span id="toast-icon">🔥</span>
     <span id="toast-message">Plan switched successfully.</span>
   </div>
 
-  <!-- ====================================================
-       INTERACTIVE JAVASCRIPT ENGINE
-       ==================================================== -->
   <script>
-    let currentTier = 2; // Default to Tier 2 Interactive
+    let currentTier = 2;
     let selectedParty = 2;
 
-    // In-memory cart items
     let cart = [
       { name: "14-Hour Smoked Angus Brisket", price: 980, qty: 1 },
       { name: "Truffle Prosciutto Pizza", price: 680, qty: 1 }
@@ -2156,10 +2059,9 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderCart();
-      switchTier(2); // Set default to Tier 2 Interactive
+      switchTier(2);
     });
 
-    // Tier Switcher Engine
     function switchTier(tierNum) {
       currentTier = tierNum;
 
@@ -2180,7 +2082,7 @@
       const cartBtn = document.getElementById('cart-nav-btn');
 
       if (tierNum === 1) {
-        // TIER 1: Starter (₱899/mo)
+
         statusBar.classList.add('t1');
         statusText.innerHTML = `<strong>Viewing: Tier 1 (₱899/mo Starter Plan)</strong> — Clean digital menu & contact. Online Table Reservation and Cart are locked.`;
         reserveLock.classList.add('active');
@@ -2188,14 +2090,14 @@
         cartBtn.style.opacity = '0.5';
         showToast("Switched to Tier 1 (₱899/mo). Ordering & Reservations locked.");
       } else if (tierNum === 2) {
-        // TIER 2: Interactive (₱1,499/mo)
+
         statusText.innerHTML = `<strong>Viewing: Tier 2 (₱1,499/mo Interactive Plan)</strong> — Unlocks Online Takeout Ordering Cart + Table Reservation Engine.`;
         reserveLock.classList.remove('active');
         tier3Lock.classList.add('active');
         cartBtn.style.opacity = '1';
         showToast("Switched to Tier 2 (₱1,499/mo). Table reservations & cart active!");
       } else if (tierNum === 3) {
-        // TIER 3: Full Platform (₱2,499/mo)
+
         statusBar.classList.add('t3');
         statusText.innerHTML = `<strong>Viewing: Tier 3 (₱2,499/mo Full Platform Plan)</strong> — All features unlocked including Private Banquets & VIP Functions.`;
         reserveLock.classList.remove('active');
@@ -2205,7 +2107,6 @@
       }
     }
 
-    // Menu category filter
     function filterMenu(category) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       event.target.classList.add('active');
@@ -2220,7 +2121,6 @@
       });
     }
 
-    // Cart Management
     function addToCart(dishName, price) {
       if (currentTier === 1) {
         showToast("Online ordering is locked on Tier 1. Upgrade to Tier 2!");
@@ -2312,13 +2212,12 @@
         text += `• ${item.qty}x ${item.name} (₱${(item.price * item.qty).toLocaleString()})%0A`;
       });
       text += `%0ATotal: ${total}%0A%0APlease confirm kitchen prep!`;
-      
+
       toggleCartDrawer(false);
       showToast("Order dispatched! Opening Viber / WhatsApp message...");
-      // In production: window.open(`https://wa.me/639491661887?text=${text}`, '_blank');
+
     }
 
-    // Reservation Management
     function setPartySize(size) {
       selectedParty = size;
       document.querySelectorAll('.party-btn').forEach(btn => btn.classList.remove('active'));
@@ -2353,7 +2252,6 @@
       showToast("Banquets inquiry submitted! Our Event Director will call you.");
     }
 
-    // Modal controls
     function openTierModal() {
       document.getElementById('tier-modal').classList.add('open');
     }
@@ -2370,10 +2268,7 @@
         toast.classList.remove('show');
       }, 3500);
     }
-  
-    /* ====================================================
-       THEME TOGGLE SYSTEM (DARK / LIGHT MODE)
-       ==================================================== */
+
     function initTheme() {
       const savedTheme = localStorage.getItem('demo_theme') || 'dark';
       applyTheme(savedTheme);

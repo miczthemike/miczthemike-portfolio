@@ -115,7 +115,7 @@
 </header>
 
 <main class="wrap">
-  <!-- DASHBOARD -->
+
   <section class="panel active" id="home">
     <div class="hero">
       <div>
@@ -143,7 +143,6 @@
     </div>
   </section>
 
-  <!-- ESTIMATOR -->
   <section class="panel" id="estimator">
     <div class="card">
       <h2>Annual Income Tax Estimator</h2>
@@ -184,7 +183,6 @@
     <div class="tip"><img src="taxman-croc.png" alt=""><p id="estTip"></p></div>
   </section>
 
-  <!-- PENALTY -->
   <section class="panel" id="penalty">
     <div class="card">
       <h2>Late Filing Penalty Calculator</h2>
@@ -199,7 +197,6 @@
     <div class="result" id="pResult" style="margin-top:16px"></div>
   </section>
 
-  <!-- DEADLINES -->
   <section class="panel" id="deadlines">
     <div class="card">
       <h2>BIR Deadline Calendar</h2>
@@ -228,7 +225,6 @@
     <div id="dList" style="margin-top:8px"></div>
   </section>
 
-  <!-- KNOWLEDGE -->
   <section class="panel" id="knowledge">
     <div class="card">
       <h2>Knowledge Hub</h2>
@@ -265,7 +261,6 @@
     set(k,v){ try{ localStorage.setItem('taxman.'+k, JSON.stringify(v)); }catch(e){} }
   };
 
-  /* ---------- Tabs ---------- */
   function show(id){
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab===id));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id===id));
@@ -275,7 +270,6 @@
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
 
-  /* ---------- Tax engine (same rules as the Android app) ---------- */
   function graduatedTax(t){
     if (t <= 250000) return 0;
     if (t <= 400000) return (t-250000)*0.15;
@@ -331,7 +325,6 @@
   [gross,ptype,itemized].forEach(el => el.addEventListener('input', renderEstimate));
   document.querySelectorAll('#dedSeg button').forEach(b => b.addEventListener('click', () => { ded=b.dataset.ded; renderEstimate(); }));
 
-  /* ---------- Penalty ---------- */
   const iso = d => d.toISOString().slice(0,10);
   const today = new Date(); today.setHours(0,0,0,0);
   function compromise(t){
@@ -366,7 +359,6 @@
   }
   [pTax,pDue,pPay,pW].forEach(el => el.addEventListener('input', renderPenalty));
 
-  /* ---------- Deadlines ---------- */
   const dYear=$('#dYear'), dRegime=$('#dRegime'), dVat=$('#dVat');
   const cy = today.getFullYear();
   [cy-1,cy,cy+1].forEach(y => { const o=document.createElement('option'); o.value=y; o.textContent=y; dYear.appendChild(o); });
@@ -408,7 +400,7 @@
       <div class="date">${MON[x.due.getMonth()]}<b>${x.due.getDate()}</b>${x.due.getFullYear()}</div>
       <div class="info"><strong>${x.form} · ${x.title}</strong><small>${x.period} · ${x.desc}</small></div>
       ${status(x.due)}</div>`).join('');
-    // Next deadline across this year and next
+
     const all = deadlines(cy-1, dRegime.value, dVat.value).concat(deadlines(cy, dRegime.value, dVat.value), deadlines(cy+1, dRegime.value, dVat.value));
     const nx = all.filter(x => x.due >= today).sort((a,b)=>a.due-b.due)[0];
     $('#nextDeadline').innerHTML = nx ? `<div class="days">${daysTo(nx.due)}<div style="font-size:.8rem;color:var(--text2);font-weight:600">days left</div></div>
@@ -416,7 +408,6 @@
   }
   [dYear,dRegime,dVat].forEach(el => el.addEventListener('input', renderDeadlines));
 
-  /* ---------- Knowledge Hub ---------- */
   const FAQ = [
     {q:'What is the Optional Standard Deduction (OSD)?', a:'The OSD is a BIR option that lets eligible taxpayers under graduated rates claim a flat 40% deduction instead of itemizing actual business expenses. For self-employed individuals and professionals, the 40% is computed on gross sales or gross receipts. You do not need expense receipts to support it, which keeps bookkeeping simple.', t:'osd deduction 40% expenses optional standard'},
     {q:'What is BIR Form 2307 and why does it matter?', a:'Form 2307 is the Certificate of Creditable Tax Withheld at Source. When clients withhold 1%, 2%, 5%, or 10% from your payment, they issue this form to you. It works like a cash credit that reduces your income tax payable on Form 1701Q and your annual return.', t:'2307 withholding credit creditable'},
@@ -454,7 +445,6 @@
     say(v, true); $('#chatIn').value=''; setTimeout(() => say(reply(v)), 250);
   });
 
-  /* ---------- Init ---------- */
   renderEstimate(); renderPenalty(); renderDeadlines(); renderFaq();
   const h = location.hash.slice(1); if (h && document.getElementById(h)) show(h);
 })();

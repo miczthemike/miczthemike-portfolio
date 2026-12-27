@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miczthemike-v16';
+const CACHE_NAME = 'miczthemike-v17';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
@@ -20,7 +20,6 @@ const PRECACHE_ASSETS = [
     '/photo_2026-05-30_19-18-49.jpg'
 ];
 
-// Install: Cache core assets and activate immediately
 self.addEventListener('install', (event) => {
     self.skipWaiting();
     event.waitUntil(
@@ -32,7 +31,6 @@ self.addEventListener('install', (event) => {
     );
 });
 
-// Activate: Delete old caches and take control
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((keys) => {
@@ -47,16 +45,13 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// Fetch: Robust strategy ensuring valid Response is always returned
 self.addEventListener('fetch', (event) => {
     const request = event.request;
 
-    // Only handle GET requests over HTTP/HTTPS
     if (request.method !== 'GET' || !request.url.startsWith('http')) {
         return;
     }
 
-    // 1. Navigation requests (HTML pages): Network-first with cache fallback
     if (request.mode === 'navigate') {
         event.respondWith(
             fetch(request)
@@ -82,11 +77,10 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // 2. Static Assets: Cache-first, then network, with background cache update
     event.respondWith(
         caches.match(request).then((cachedResponse) => {
             if (cachedResponse) {
-                // Fetch in background for next time if on same origin
+
                 if (request.url.startsWith(self.location.origin)) {
                     fetch(request).then((networkResponse) => {
                         if (networkResponse && networkResponse.ok) {
@@ -97,7 +91,6 @@ self.addEventListener('fetch', (event) => {
                 return cachedResponse;
             }
 
-            // Not in cache, fetch from network
             return fetch(request).then((networkResponse) => {
                 if (networkResponse && networkResponse.ok && request.url.startsWith(self.location.origin)) {
                     const copy = networkResponse.clone();
