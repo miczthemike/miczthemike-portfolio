@@ -35,8 +35,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
 :root{
   --paper:#EEEBE3;--paper-2:#E4E0D5;--paper-3:#D6D1C3;--card:#F6F4EE;
@@ -1968,7 +1968,7 @@ Offline    : Service Worker active with resilient shell caching.`;
             if (!cmd) return;
 
             if (cmd === 'clear') {
-                termScreen.innerHTML = '';
+                termScreen.replaceChildren();
                 return;
             }
 
@@ -1997,6 +1997,7 @@ Offline    : Service Worker active with resilient shell caching.`;
         if (termInput) {
             termInput.addEventListener('keydown', e => {
                 if (e.key === 'Enter') {
+                    if (e.isComposing || e.keyCode === 229) return;
                     execCommand(termInput.value);
                     termInput.value = '';
                 }

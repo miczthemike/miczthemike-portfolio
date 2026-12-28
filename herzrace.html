@@ -302,7 +302,7 @@
                 fLine.style.left = '75000px';
             }
             var layer = document.getElementById('race-layer');
-            layer.innerHTML = '';
+            layer.replaceChildren();
 
             var startY = window.innerHeight * 0.26;
             var endY = window.innerHeight * 0.75;
@@ -371,7 +371,7 @@
         if (this.timeRemaining <= 0) {
             this.timeRemaining = 0;
             this.raceActive = false;
-            var finalRanks = this.racers.slice().sort(function(a,b) { return b.x - a.x; });
+            var finalRanks = this.racers.toSorted(function(a,b) { return b.x - a.x; });
             var fLine = document.getElementById('finish-line');
             fLine.classList.add('finish-drop');
             this.showVictory(finalRanks);
@@ -420,7 +420,7 @@
     if (this.mode === 'laps') document.getElementById('finish-line').style.left = (this.finishX - this.cameraX) + 'px';
 
     if (this.frameCounter % 15 === 0) {
-        var sorted = this.racers.slice().sort(function(a,b) {
+        var sorted = this.racers.toSorted(function(a,b) {
             if (game.mode === 'laps') { if (a.finished && b.finished) return a.rank - b.rank; if (a.finished) return -1; if (b.finished) return 1; }
             return b.x - a.x;
         }).slice(0, 5);
@@ -437,7 +437,7 @@
 
     if (this.mode === 'laps' && allDone) {
         this.raceActive = false;
-        this.showVictory(this.racers.slice().sort(function(a,b) { return a.rank - b.rank; }));
+        this.showVictory(this.racers.toSorted(function(a,b) { return a.rank - b.rank; }));
         return;
     }
     requestAnimationFrame(function() { game.loop(); });

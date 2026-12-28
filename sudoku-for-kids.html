@@ -408,7 +408,7 @@ function newGame(){
 
 function buildBoard(){
   var n = state.n;
-  boardEl.innerHTML = '';
+  boardEl.replaceChildren();
   boardEl.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
   for(var r=0;r<n;r++){
     for(var c=0;c<n;c++){
@@ -501,7 +501,7 @@ function paintPadCounts(){
 
 function buildPad(){
   var n = state.n;
-  padEl.innerHTML = '';
+  padEl.replaceChildren();
   padEl.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
   for(var v=1;v<=n;v++){
     var btn = document.createElement('button');

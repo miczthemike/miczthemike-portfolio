@@ -329,7 +329,7 @@
     const container = document.getElementById('roomsContainer');
     if (!container) return;
 
-    container.innerHTML = '';
+    container.replaceChildren();
 
     const filteredRooms = state.rooms.filter(room => {
       if (filter === 'all') return true;
@@ -451,9 +451,9 @@
 
     if (!boatsContainer || !activitiesContainer || !foodContainer) return;
 
-    boatsContainer.innerHTML = '';
-    activitiesContainer.innerHTML = '';
-    foodContainer.innerHTML = '';
+    boatsContainer.replaceChildren();
+    activitiesContainer.replaceChildren();
+    foodContainer.replaceChildren();
 
     state.addonsCatalog.forEach(addon => {
       const card = document.createElement('div');
@@ -604,7 +604,7 @@
         </div>
       `;
     } else {
-      listContainer.innerHTML = '';
+      listContainer.replaceChildren();
       selectedKeys.forEach(key => {
         const itemState = state.selectedAddons[key];
         const addon = state.addonsCatalog.find(a => a.id === key);
@@ -1474,6 +1474,7 @@ function toggleTheme() {
 }
 
 function applyTheme(theme) {
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme === 'dark' ? 'dark' : 'light');
   const root = document.documentElement;
   const icon = document.getElementById('themeToggleIcon');
   const text = document.getElementById('themeToggleText');

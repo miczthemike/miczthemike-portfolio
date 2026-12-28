@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
   <title>CarePoint Pharmacy & Wellness | Trusted Neighborhood Healthcare</title>
   <meta name="description" content="Check live medicine stock inventory, upload doctor prescriptions (Rx), calculate Senior/PWD discounts, and reserve maintenance medicines for fast express store pickup.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2042,6 +2043,7 @@
     }
 
     function applyTheme(theme) {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme === 'light' ? 'light' : 'dark');
       const root = document.documentElement;
       const icon = document.getElementById('themeToggleIcon');
       const text = document.getElementById('themeToggleText');

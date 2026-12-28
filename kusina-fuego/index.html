@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
   <title>Kusina Fuego | Modern Wood-Fired Kitchen & Craft Smokehouse</title>
   <meta name="description" content="Experience artisanal wood-fired steaks, smoked lechon belly, handcrafted brick oven pizzas, and signature cocktails at Kusina Fuego. Reserve a table or order online.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2161,7 +2162,7 @@
       }
 
       let subtotal = 0;
-      container.innerHTML = '';
+      container.replaceChildren();
       cart.forEach((item, idx) => {
         subtotal += item.price * item.qty;
         container.innerHTML += `
@@ -2284,6 +2285,7 @@
     }
 
     function applyTheme(theme) {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme === 'light' ? 'light' : 'dark');
       const root = document.documentElement;
       const icon = document.getElementById('themeToggleIcon');
       const text = document.getElementById('themeToggleText');

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
   <title>St. Augustine International Academy | Excellence in Faith, Character, & Leadership</title>
   <meta name="description" content="DepEd Accredited K-12 Private Preparatory School. Calculate tuition installments, schedule a private campus tour, and apply online for School Year 2026-2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1856,6 +1857,7 @@
     }
 
     function applyTheme(theme) {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme === 'light' ? 'light' : 'dark');
       const root = document.documentElement;
       const icon = document.getElementById('themeToggleIcon');
       const text = document.getElementById('themeToggleText');

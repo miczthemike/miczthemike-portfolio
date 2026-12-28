@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spin the Wheel - MicztheMike</title>
     <link rel="icon" href="miczthemike.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" integrity="sha384-HAH79XdRvHr6axVGh4xQWVCp14kcd32bNk4Xu0sHDHtFQ42n6BAM8ykvB47dGz6D" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
         :root {
             --primary-color: #ffd700;
@@ -1399,7 +1399,7 @@ Prize 6</textarea>
             const palette = currentPalette(), box = $('swatches');
             let inputs = [...box.querySelectorAll('input')];
             if (inputs.length !== palette.length) {
-                box.innerHTML = '';
+                box.replaceChildren();
                 inputs = palette.map((_, i) => {
                     const input = document.createElement('input');
                     input.type = 'color';
@@ -1422,7 +1422,7 @@ Prize 6</textarea>
         function surpriseMe() {
             const pick = key => { const keys = Object.keys(options[key]).filter(k => k !== 'custom'); return keys[Math.floor(Math.random() * keys.length)]; };
             const theme = pick('theme');
-            const bright = [...wheelThemes[theme]].sort((a, b) => Math.max(...rgb(b)) - Math.max(...rgb(a)));
+            const bright = wheelThemes[theme].toSorted((a, b) => Math.max(...rgb(b)) - Math.max(...rgb(a)));
             const accent = mix(bright[0], '#ffffff', 0.35);
             changeDesign({
                 titleFont: ['chunky', 'heavy', 'cartoon', 'match'][Math.floor(Math.random() * 4)], titleStyle: 'embossed', titleMode: 'auto',
@@ -1840,7 +1840,7 @@ Prize 6</textarea>
             lastWinnerIndex = winningIndex;
             const winColor = sliceColor(winningIndex, numSegments);
             $('winnerModal').style.setProperty('--win', Math.max(...rgb(winColor)) < 110 ? config.accent : winColor);
-            $('winnerLogoContainer').innerHTML = '';
+            $('winnerLogoContainer').replaceChildren();
             if (config.winLogo) {
                 const logo = new Image();
                 logo.src = $('logoImg').src;
@@ -1967,7 +1967,7 @@ Prize 6</textarea>
         function openModal(id) {
             document.getElementById(id).style.display = 'flex';
             if (id === 'settingsModal') {
-                designBefore = JSON.parse(JSON.stringify(config));
+                designBefore = structuredClone(config);
                 document.body.classList.add('design-open');
                 if (window.matchMedia('(orientation: portrait) and (max-width: 900px)').matches) document.querySelector('.wheel-container').scrollIntoView({ block: 'start' });
                 document.querySelector('.studio-tabs [aria-selected="true"]').focus({ preventScroll: true });

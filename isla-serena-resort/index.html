@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
   <title>Isla Serena Beach Resort & Private Villas | Barefoot Coastal Luxury</title>
   <meta name="description" content="Pristine white-sand escape with private pool villas, al fresco dining, and sunset ocean views. Book your villa stay or day tour with real-time rate calculations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1695,6 +1696,7 @@
     }
 
     function applyTheme(theme) {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme === 'light' ? 'light' : 'dark');
       const root = document.documentElement;
       const icon = document.getElementById('themeToggleIcon');
       const text = document.getElementById('themeToggleText');

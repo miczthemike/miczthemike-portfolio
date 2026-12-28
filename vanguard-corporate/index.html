@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
   <title>Vanguard Solutions Group | Enterprise Technology & Advisory</title>
   <meta name="description" content="Driving enterprise transformation through cloud architecture, cybersecurity compliance, AI integrations, and digital transformation. Calculate your project scope and schedule an executive consultation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1610,6 +1611,7 @@
     }
 
     function applyTheme(theme) {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme === 'light' ? 'light' : 'dark');
       const root = document.documentElement;
       const icon = document.getElementById('themeToggleIcon');
       const text = document.getElementById('themeToggleText');

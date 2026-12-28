@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   document.querySelector("[data-close-booking]")?.addEventListener("click", () => dialog?.close());
-  dialog?.addEventListener("click", (event) => {
+  if (!("closedBy" in HTMLDialogElement.prototype)) dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
   document.querySelector("[data-call]")?.addEventListener("click", (event) => {

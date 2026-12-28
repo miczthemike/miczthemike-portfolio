@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
   <title>SunVolt Energy Philippines | Tier-1 Solar Engineering & Installation</title>
   <meta name="description" content="Turn high Meralco bills into zero shock. Calculate your solar savings, roof size, and payback ROI with SunVolt Energy Philippines.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2373,6 +2374,7 @@
     }
 
     function applyTheme(theme) {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme === 'light' ? 'light' : 'dark');
       const root = document.documentElement;
       const icon = document.getElementById('themeToggleIcon');
       const text = document.getElementById('themeToggleText');

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700;800&family=Impact&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <style>
         :root {
@@ -386,12 +386,18 @@
             font-size: 0.75rem;
         }
 
-        #ticker-box::-webkit-scrollbar {
-            width: 4px;
+        #ticker-box {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
         }
-        #ticker-box::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 4px;
+        @supports not (scrollbar-color: auto) {
+            #ticker-box::-webkit-scrollbar {
+                width: 4px;
+            }
+            #ticker-box::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 4px;
+            }
         }
 
         .ticker-entry {
@@ -1513,7 +1519,7 @@ LA Knight</textarea>
     }
 
     function updateLeaderboard() {
-        const sorted = superstars.slice().sort((a, b) => b.eliminations - a.eliminations);
+        const sorted = superstars.toSorted((a, b) => b.eliminations - a.eliminations);
         const topKillers = sorted.filter(s => s.eliminations > 0).slice(0, 4);
 
         if (topKillers.length === 0) {
@@ -1646,7 +1652,7 @@ LA Knight</textarea>
         matchActive = true;
 
         winnerBanner.style.display = 'none';
-        tickerBox.innerHTML = '';
+        tickerBox.replaceChildren();
         statStatus.textContent = 'Live Battle';
         ringStatusText.textContent = `Live Action • ${superstars.length} Entrants`;
 
@@ -1767,7 +1773,7 @@ LA Knight</textarea>
         }
 
         if (timeRemaining <= 0) {
-            const sorted = activeRoster.slice().sort((a, b) => (b.stamina - a.stamina) || (b.eliminations - a.eliminations));
+            const sorted = activeRoster.toSorted((a, b) => (b.stamina - a.stamina) || (b.eliminations - a.eliminations));
             CTX.restore();
             startTimeLimitElimination(sorted[0], activeRoster);
             return;
