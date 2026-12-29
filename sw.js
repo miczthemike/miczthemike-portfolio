@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miczthemike-v21';
+const CACHE_NAME = 'miczthemike-v22';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (event) => {
                     if (indexFallback) return indexFallback;
                     const rootFallback = await caches.match('/');
                     if (rootFallback) return rootFallback;
-                    return new Response('Offline - Micz The Mike Portfolio', {
+                    return new Response('Offline - miczthemike Portfolio', {
                         headers: { 'Content-Type': 'text/html' }
                     });
                 })

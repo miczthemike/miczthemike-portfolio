@@ -1,6 +1,6 @@
-# 🌐 Micz The Mike — Professional Portfolio & Static Site
+# 🌐 miczthemike — Professional Portfolio & Static Site
 
-> Official portfolio of **Michael Joseph (MiczTheMike)** — Systems Administrator, Ruijie Certified Network Associate (RCNA), Cisco Cybersecurity Specialist, and Application Developer.
+> Official portfolio of **Michael Joseph (miczthemike)** — Systems Administrator, Ruijie Certified Network Associate (RCNA), Cisco Cybersecurity Specialist, and Application Developer.
 > Hosted statically via **GitHub Pages** for domain: **[miczthemike.online](https://miczthemike.online)**.
 
 ---
