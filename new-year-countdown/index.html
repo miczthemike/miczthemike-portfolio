@@ -44,10 +44,10 @@
     <img id="logoRight" class="side-logo right" src="assets/logo-right.png" alt="Right side logo" title="Drag to move this logo anywhere" tabindex="0" draggable="false">
 
     <section class="center" aria-labelledby="headline">
-      <p class="eyebrow" id="eyebrow">Countdown to</p>
-      <h1 class="headline" id="headline">New Year 2027</h1>
+      <p class="eyebrow movable" id="eyebrow" title="Drag to move anywhere" tabindex="0">Countdown to</p>
+      <h1 class="headline movable" id="headline" title="Drag to move anywhere" tabindex="0">New Year 2027</h1>
 
-      <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Time remaining until New Year">
+      <div class="countdown movable" id="countdown" role="timer" aria-live="off" aria-label="Time remaining until New Year" title="Drag to move anywhere" tabindex="0">
         <div class="unit">
           <span class="num" id="days">00</span>
           <span class="label">Days</span>
@@ -66,12 +66,12 @@
         </div>
       </div>
 
-      <p class="party" id="party" hidden>Happy New Year!</p>
-      <p class="subtitle" id="subtitle">Here&rsquo;s to a bright and prosperous year ahead.</p>
+      <p class="party movable" id="party" hidden title="Drag to move anywhere" tabindex="0">Happy New Year!</p>
+      <p class="subtitle movable" id="subtitle" title="Drag to move anywhere" tabindex="0">Here&rsquo;s to a bright and prosperous year ahead.</p>
     </section>
   </main>
 
-  <p class="hint" aria-hidden="true">Drag logos to move them anywhere &middot; Press F for fullscreen</p>
+  <p class="hint" aria-hidden="true">Drag logos, text &amp; numbers to move them anywhere &middot; Press F for fullscreen</p>
   <p class="signature" aria-label="Signature">© 2026 Michael Joseph Paned · miczthemike.online</p>
 
   <dialog id="settings" aria-labelledby="settings-title" closedby="any">
@@ -175,6 +175,10 @@
         <div class="field">
           <label for="subtitleInput">Message below the countdown</label>
           <input type="text" id="subtitleInput" maxlength="140" placeholder="Here's to a bright and prosperous year ahead." autocomplete="off">
+        </div>
+        <p class="help">Just close this window, then drag the small heading, main heading, countdown numbers, or message anywhere on the screen. Their positions are saved automatically. Arrow keys can nudge a selected item, Shift + arrows moves faster, and Home returns it to the center.</p>
+        <div class="field">
+          <button type="button" class="btn btn-small btn-ghost" id="textPositionsReset">Reset text &amp; number positions</button>
         </div>
       </fieldset>
 

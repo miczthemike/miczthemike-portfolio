@@ -67,6 +67,7 @@
     logoRightFile: $('logoRightFile'),
     logoRightClear: $('logoRightClear'),
     logoPositionsReset: $('logoPositionsReset'),
+    textPositionsReset: $('textPositionsReset'),
     testFinale: $('testFinale'),
     resetBtn: $('resetBtn'),
     doneBtn: $('doneBtn'),
@@ -108,6 +109,10 @@
       target: toLocalInputValue(target),
       logoLeftPos: null,
       logoRightPos: null,
+      eyebrowPos: null,
+      headlinePos: null,
+      countdownPos: null,
+      subtitlePos: null,
       scaleHeadline: 100,
       scaleNumbers: 100,
       scaleEyebrow: 100,
@@ -155,6 +160,10 @@
       target: pick('target', base.target, (v) => isString(v) && !Number.isNaN(new Date(v).getTime())),
       logoLeftPos: pick('logoLeftPos', null, isPosition),
       logoRightPos: pick('logoRightPos', null, isPosition),
+      eyebrowPos: pick('eyebrowPos', null, isPosition),
+      headlinePos: pick('headlinePos', null, isPosition),
+      countdownPos: pick('countdownPos', null, isPosition),
+      subtitlePos: pick('subtitlePos', null, isPosition),
       scaleHeadline: clampNumber(pick('scaleHeadline', base.scaleHeadline, isNum), 50, 300, base.scaleHeadline),
       scaleNumbers: clampNumber(pick('scaleNumbers', base.scaleNumbers, isNum), 50, 300, base.scaleNumbers),
       scaleEyebrow: clampNumber(pick('scaleEyebrow', base.scaleEyebrow, isNum), 50, 250, base.scaleEyebrow),
@@ -290,7 +299,7 @@
     if (img.getAttribute('src') !== value) img.src = value;
   }
 
-  function applyLogoPosition(img, pos) {
+  function applyFreePosition(img, pos) {
     if (isPosition(pos)) {
       img.classList.add('placed');
       img.style.left = `${pos.x}%`;
@@ -307,11 +316,20 @@
   function applyLogos() {
     applyLogo(el.logoLeft, assets.logoLeft, 'Left side logo');
     applyLogo(el.logoRight, assets.logoRight, 'Right side logo');
-    applyLogoPosition(el.logoLeft, state.logoLeftPos);
-    applyLogoPosition(el.logoRight, state.logoRightPos);
+    applyMovablePositions();
     const root = document.documentElement.style;
     root.setProperty('--logo-h', `${state.logoHeight}px`);
     root.setProperty('--logo-opacity', (state.logoOpacity / 100).toFixed(2));
+  }
+
+  function applyMovablePositions() {
+    applyFreePosition(el.logoLeft, state.logoLeftPos);
+    applyFreePosition(el.logoRight, state.logoRightPos);
+    applyFreePosition(el.eyebrow, state.eyebrowPos);
+    applyFreePosition(el.headline, state.headlinePos);
+    applyFreePosition(el.countdown, state.countdownPos);
+    applyFreePosition(el.party, state.countdownPos);
+    applyFreePosition(el.subtitle, state.subtitlePos);
   }
 
   function applyTextScales() {
@@ -1000,9 +1018,15 @@
     // Put both logos back on the sides.
     el.logoPositionsReset.addEventListener('click', () => {
       update({ logoLeftPos: null, logoRightPos: null });
-      applyLogoPosition(el.logoLeft, null);
-      applyLogoPosition(el.logoRight, null);
+      applyMovablePositions();
       setStatus('Logo positions reset to the sides.');
+    });
+
+    // Put all text and number blocks back in the center.
+    el.textPositionsReset.addEventListener('click', () => {
+      update({ eyebrowPos: null, headlinePos: null, countdownPos: null, subtitlePos: null });
+      applyMovablePositions();
+      setStatus('Text and number positions reset to the center.');
     });
 
     // Preview finale (closes the dialog so the show is visible)
@@ -1040,7 +1064,7 @@
     };
   }
 
-  function wireLogoDrag(img, key) {
+  function wireFreeDrag(img, key) {
     let drag = null;
 
     const setPosition = (pos) => {
@@ -1121,7 +1145,7 @@
       else if (event.key === 'Home') {
         event.preventDefault();
         update({ [key]: null });
-        applyLogoPosition(img, null);
+        applyMovablePositions();
         return;
       }
       if (!next) return;
@@ -1214,8 +1238,13 @@
     wireDialog();
     wireSettings();
     wireTopBar();
-    wireLogoDrag(el.logoLeft, 'logoLeftPos');
-    wireLogoDrag(el.logoRight, 'logoRightPos');
+    wireFreeDrag(el.logoLeft, 'logoLeftPos');
+    wireFreeDrag(el.logoRight, 'logoRightPos');
+    wireFreeDrag(el.eyebrow, 'eyebrowPos');
+    wireFreeDrag(el.headline, 'headlinePos');
+    wireFreeDrag(el.countdown, 'countdownPos');
+    wireFreeDrag(el.party, 'countdownPos');
+    wireFreeDrag(el.subtitle, 'subtitlePos');
 
     await loadAssets();
     targetDate = readTarget();

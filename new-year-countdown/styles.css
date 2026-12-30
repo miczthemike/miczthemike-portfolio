@@ -483,6 +483,55 @@ body.finale-flash .bg-tint {
   100% { filter: brightness(1); }
 }
 
+/* ---------- Movable text & number blocks ---------- */
+
+.movable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: 2px dashed transparent;
+  outline-offset: 8px;
+  border-radius: 12px;
+  transition: outline-color 0.2s ease;
+}
+
+.movable:hover {
+  outline-color: rgba(255, 215, 106, 0.38);
+}
+
+.movable:focus-visible {
+  outline-color: var(--gold);
+}
+
+.movable.dragging {
+  cursor: grabbing;
+  outline-color: var(--gold);
+}
+
+/* Free placement: left/top are set inline as viewport percentages (class .placed). */
+.movable.placed {
+  position: fixed;
+  margin: 0 !important;
+  width: max-content;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.eyebrow.placed {
+  max-width: 92vw;
+}
+
+.countdown.placed {
+  max-width: 94vw;
+}
+
+/* When the countdown is moved, the midnight greeting takes its place there. */
+.party.placed {
+  max-width: 94vw;
+  animation: party-shimmer 5s linear infinite;
+}
+
 /* ---------- Small footer hint ---------- */
 
 .hint {
