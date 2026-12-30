@@ -30,6 +30,7 @@
   - **HandyMen — Home Services Marketplace** *(Ongoing)*: Android marketplace connecting customers with nearby home-service professionals such as plumbers, electricians, carpenters, cleaners, and general helpers. Customers can submit location-based job requests with details and optional photos, coordinate through in-app chat, and arrange payment directly with providers. Providers manage skill profiles and bookings, while map-based discovery, ratings, document review, and admin approval and support tools help manage the service lifecycle. Its backend is deployed on Google Cloud.
   - **Spin & Win**: Physics-based interactive prize wheel ([Web App](spinthewheel.html)) — also published on [Google Play](https://play.google.com/store/apps/details?id=com.miczthemike.spinthewheel&pcampaignid=web_share).
   - **Royal Rumble Extreme**: Real-time battle royale elimination simulation (`bugbugan.html`).
+  - **New Year Countdown** ([Web App](new-year-countdown/)): Customizable fullscreen countdown with canvas fireworks, a midnight finale, draggable logos, editable text and sizes, and six background themes.
 
 - **✨ Production-Ready GitHub Pages Setup**:
   - Includes `CNAME` pre-configured for `miczthemike.online`.
@@ -55,6 +56,7 @@ miczthemike-portfolio/
 ├── herzrace.html                   # HerzGang Race web game
 ├── spinthewheel.html               # Spin & Win interactive wheel
 ├── bugbugan.html                   # Royal Rumble battle simulator
+├── new-year-countdown/              # Customizable New Year countdown with fireworks
 ├── privacy.html                    # Privacy policy document
 └── README.md                       # Deployment & configuration documentation
 ```
