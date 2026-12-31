@@ -91,7 +91,9 @@
 
   function nextNewYearDate() {
     const now = new Date();
-    return new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+    // On New Year's Day keep today's midnight, so a reload keeps celebrating.
+    const newYearsDay = now.getMonth() === 0 && now.getDate() === 1;
+    return new Date(now.getFullYear() + (newYearsDay ? 0 : 1), 0, 1, 0, 0, 0, 0);
   }
 
   function defaultState() {
@@ -425,6 +427,11 @@
     if (el.hours.textContent !== h) el.hours.textContent = h;
     if (el.minutes.textContent !== m) el.minutes.textContent = m;
     if (el.seconds.textContent !== s) el.seconds.textContent = s;
+
+    // A unit disappears once it and every larger unit have reached zero.
+    el.days.parentElement.hidden = days === 0;
+    el.hours.parentElement.hidden = days === 0 && hours === 0;
+    el.minutes.parentElement.hidden = days === 0 && hours === 0 && minutes === 0;
   }
 
   function tick() {
@@ -440,7 +447,8 @@
 
     if (celebrating) endCelebration();
 
-    const totalSeconds = Math.floor(diff / 1000);
+    // Round up, so the count ends on 1 and never sits on 00 before midnight.
+    const totalSeconds = Math.ceil(diff / 1000);
     const days = Math.floor(totalSeconds / 86400);
     const hours = Math.floor((totalSeconds % 86400) / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -1178,11 +1186,37 @@
     }
   }
 
+  // In fullscreen, hide the buttons and the mouse pointer after a short pause.
+  let idleTimer = 0;
+
+  function showControls() {
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    if (!document.fullscreenElement) return;
+    idleTimer = setTimeout(() => {
+      if (!el.dialog.open) document.body.classList.add('idle');
+    }, 3000);
+  }
+
+  // Keep the screen from sleeping while the countdown is visible.
+  let wakeLock = null;
+
+  async function keepScreenAwake() {
+    if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+    if (wakeLock && !wakeLock.released) return;
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+    } catch {
+      /* not allowed right now, such as on battery saver */
+    }
+  }
+
   function syncFullscreenButton() {
     const active = Boolean(document.fullscreenElement);
     document.body.classList.toggle('is-fullscreen', active);
     el.fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
     el.fsBtn.title = active ? 'Exit fullscreen (F)' : 'Fullscreen (F)';
+    showControls();
   }
 
   function wireTopBar() {
@@ -1196,6 +1230,13 @@
     el.fsBtn.addEventListener('click', toggleFullscreen);
     document.addEventListener('fullscreenchange', syncFullscreenButton);
     syncFullscreenButton();
+
+    ['pointermove', 'pointerdown', 'keydown'].forEach((type) => {
+      document.addEventListener(type, showControls, { passive: true });
+    });
+    document.addEventListener('visibilitychange', keepScreenAwake);
+    document.addEventListener('pointerdown', keepScreenAwake, { passive: true });
+    keepScreenAwake();
 
     document.addEventListener('keydown', (event) => {
       if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
