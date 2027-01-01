@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+Custom Timer
+© 2026 Michael Joseph Paned · miczthemike.online
+All rights reserved. Do not copy, republish or redistribute without written permission.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a18">
+<meta name="author" content="Michael Joseph Paned · miczthemike.online">
+<meta name="copyright" content="© 2026 Michael Joseph Paned · miczthemike.online">
+<meta name="description" content="A fully customizable timer and countdown for any occasion.">
+<title>Custom Timer</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="bg" class="bg" aria-hidden="true"></div>
+<video id="bgVideo" class="bg-video" muted loop playsinline hidden aria-hidden="true"></video>
+<div id="shade" class="shade" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header class="topbar">
+<span class="brand" id="brand"></span>
+<div class="top-actions">
+<button type="button" id="soundBtn" class="icon-btn" aria-pressed="false" aria-label="Sound: off" title="Sound">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+<path class="wave-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/>
+<path class="wave-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+</svg>
+</button>
+<button type="button" id="fsBtn" class="icon-btn" aria-label="Enter fullscreen" title="Fullscreen (F)">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+</button>
+<button type="button" id="settingsBtn" class="icon-btn" aria-label="Customize" title="Customize (C)">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/>
+<circle cx="16" cy="7" r="2.1"/><circle cx="8" cy="17" r="2.1"/>
+</svg>
+</button>
+</div>
+</header>
+<main class="stage">
+<img id="img1" class="pic left" alt="First picture" hidden tabindex="0" draggable="false">
+<img id="img2" class="pic right" alt="Second picture" hidden tabindex="0" draggable="false">
+<section class="center" aria-labelledby="headline">
+<p id="eyebrow" class="eyebrow movable" tabindex="0"></p>
+<h1 id="headline" class="headline movable" tabindex="0"></h1>
+<div id="timer" class="timer movable" role="timer" aria-live="off" tabindex="0"></div>
+<p id="done" class="done movable" hidden tabindex="0"></p>
+<div id="runControls" class="run" hidden>
+<button type="button" class="btn btn-primary" id="startBtn">Start</button>
+<button type="button" class="btn" id="restartBtn">Reset</button>
+</div>
+<p id="message" class="message movable" tabindex="0"></p>
+</section>
+</main>
+<p class="hint" id="hint" aria-hidden="true">Drag anything to move it · C customize · F fullscreen</p>
+<p class="signature">© 2026 Michael Joseph Paned · miczthemike.online</p>
+<dialog id="settings" aria-labelledby="settingsTitle" closedby="any">
+<div class="dialog-head">
+<h2 id="settingsTitle">Customize</h2>
+<button type="button" class="icon-btn" id="closeBtn" aria-label="Close settings">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+<div class="tabs" id="tabList" role="tablist" aria-label="Settings sections"></div>
+<div class="panels" id="panels"></div>
+<div class="dialog-foot">
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<button type="button" class="btn btn-primary" id="doneBtn">Done</button>
+</div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

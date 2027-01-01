@@ -1,0 +1,10 @@
+{
+  "name": "Custom Timer",
+  "short_name": "Timer",
+  "description": "A fully customizable timer and countdown for any occasion. © 2026 Michael Joseph Paned · miczthemike.online",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#0b0a18",
+  "theme_color": "#0b0a18",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

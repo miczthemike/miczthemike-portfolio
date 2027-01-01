@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miczthemike-v26';
+const CACHE_NAME = 'miczthemike-v27';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
@@ -7,7 +7,10 @@ const PRECACHE_ASSETS = [
     '/herzrace.html',
     '/spinthewheel.html',
     '/sudoku-for-kids.html',
-    '/new-year-countdown/',
+    '/custom-timer/',
+    '/custom-timer/app.js',
+    '/custom-timer/styles.css',
+    '/custom-timer/icon.svg',
     '/manifest.json',
     '/miczthemike.ico',
     '/micz-corner-wheel-logo.webp',
